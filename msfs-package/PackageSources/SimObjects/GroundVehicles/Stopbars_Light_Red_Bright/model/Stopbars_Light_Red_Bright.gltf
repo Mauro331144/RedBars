@@ -1,0 +1,217 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "ivao-stopbars"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "Stopbars_Light_Red_Bright",
+   "mesh": 0,
+   "children": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "StopbarBeam_A",
+   "translation": [
+    0,
+    0.008,
+    -0.08
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0,
+      0
+     ],
+     "cone_angle": 55,
+     "day_night_cycle": false,
+     "flare_enabled": false,
+     "flare_only": false,
+     "flash_duration": 0.2,
+     "flash_frequency": 0,
+     "flash_phase": 0,
+     "has_symmetry": false,
+     "intensity": 1200,
+     "random_phase": true,
+     "rotation_phase": 0,
+     "rotation_speed": 0
+    }
+   }
+  },
+  {
+   "name": "StopbarBeam_B",
+   "translation": [
+    0,
+    0.008,
+    -0.08
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0,
+      0
+     ],
+     "cone_angle": 55,
+     "day_night_cycle": false,
+     "flare_enabled": false,
+     "flare_only": false,
+     "flash_duration": 0.2,
+     "flash_frequency": 0,
+     "flash_phase": 0,
+     "has_symmetry": false,
+     "intensity": 4800,
+     "random_phase": true,
+     "rotation_phase": 0,
+     "rotation_speed": 0
+    }
+   }
+  },
+  {
+   "name": "StopbarBeam_C",
+   "translation": [
+    0,
+    0.008,
+    -0.08
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0,
+      0
+     ],
+     "cone_angle": 55,
+     "day_night_cycle": false,
+     "flare_enabled": false,
+     "flare_only": false,
+     "flash_duration": 0.2,
+     "flash_frequency": 0,
+     "flash_phase": 0,
+     "has_symmetry": false,
+     "intensity": 16000,
+     "random_phase": true,
+     "rotation_phase": 0,
+     "rotation_speed": 0
+    }
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "LensOn",
+   "emissiveFactor": [
+    48000.0,
+    0.0,
+    0.0
+   ],
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "roughnessFactor": 0.0
+   }
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 4,
+   "type": "VEC3",
+   "min": [
+    -0.07,
+    0.003699867367239362,
+    0.025019946946895747
+   ],
+   "max": [
+    0.07,
+    0.011499867367239364,
+    0.04451994694689574
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 4,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 4,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 6,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 48,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 48,
+   "byteLength": 48,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 96,
+   "byteLength": 32,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 128,
+   "byteLength": 12,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "Stopbars_Light_Red_Bright.bin",
+   "byteLength": 140
+  }
+ ],
+ "extensionsUsed": [
+  "ASOBO_street_light"
+ ]
+}

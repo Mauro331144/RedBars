@@ -1,0 +1,16 @@
+# RedBar: HTTPS/WSS in front of the server (Caddy gets and renews the Let's Encrypt certificate by itself).
+# The line with the server name(s) below is filled in by tools/setup_tls.py (for example "redbar.duckdns.org").
+{NAMES} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:5080
+}
+
+# Transition: clients that still use the plain address http://<IP>/ keep working until they are updated.
+:80 {
+	reverse_proxy 127.0.0.1:5080
+}

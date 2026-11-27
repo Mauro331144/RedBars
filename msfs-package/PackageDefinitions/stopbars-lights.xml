@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetPackage Name="stopbars-lights" Version="0.1.0">
+  <ItemSettings>
+    <ContentType>MISC</ContentType>
+    <Title>IVAO Stopbars Lights</Title>
+    <Manufacturer></Manufacturer>
+    <Creator>IVAO Stopbars</Creator>
+    <PackageOrderHint>CUSTOM_SIMOBJECTS</PackageOrderHint>
+  </ItemSettings>
+  <Flags>
+    <VisibleInStore>false</VisibleInStore>
+    <CanBeReferenced>false</CanBeReferenced>
+  </Flags>
+  <AssetGroups>
+    <AssetGroup Name="SimObjects">
+      <Type>SimObject</Type>
+      <Flags>
+        <FSXCompatibility>false</FSXCompatibility>
+      </Flags>
+      <AssetDir>PackageSources\SimObjects\GroundVehicles\Stopbars_Light_Red\</AssetDir>
+      <OutputDir>SimObjects\GroundVehicles\Stopbars_Light_Red\</OutputDir>
+    </AssetGroup>
+    <AssetGroup Name="SimObjectsBase">
+      <Type>SimObject</Type>
+      <Flags>
+        <FSXCompatibility>false</FSXCompatibility>
+      </Flags>
+      <AssetDir>PackageSources\SimObjects\GroundVehicles\Stopbars_Lamp_Base\</AssetDir>
+      <OutputDir>SimObjects\GroundVehicles\Stopbars_Lamp_Base\</OutputDir>
+    </AssetGroup>
+  </AssetGroups>
+</AssetPackage>

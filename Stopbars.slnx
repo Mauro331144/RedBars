@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Stopbars.Aurora/Stopbars.Aurora.csproj" />
+    <Project Path="src/Stopbars.Controller.Core/Stopbars.Controller.Core.csproj" />
+    <Project Path="src/Stopbars.Controller/Stopbars.Controller.csproj" />
+    <Project Path="src/Stopbars.UI/Stopbars.UI.csproj" />
+    <Project Path="src/Stopbars.Pilot.Core/Stopbars.Pilot.Core.csproj" />
+    <Project Path="src/Stopbars.Pilot.Msfs/Stopbars.Pilot.Msfs.csproj" />
+    <Project Path="src/Stopbars.Protocol/Stopbars.Protocol.csproj" />
+    <Project Path="src/Stopbars.Server/Stopbars.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Stopbars.Aurora.Tests/Stopbars.Aurora.Tests.csproj" />
+    <Project Path="tests/Stopbars.Controller.Tests/Stopbars.Controller.Tests.csproj" />
+    <Project Path="tests/Stopbars.Pilot.Tests/Stopbars.Pilot.Tests.csproj" />
+    <Project Path="tests/Stopbars.Protocol.Tests/Stopbars.Protocol.Tests.csproj" />
+    <Project Path="tests/Stopbars.Server.Tests/Stopbars.Server.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/AuroraMock/AuroraMock.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{9A2E4C71-5B3D-4F86-8E1A-6C0D7B2F3A15}" version="1.1">
+	<LODS>
+		<LOD minSize="0.0" ModelFile="Stopbars_Light_Red_Day.gltf"/>
+	</LODS>
+</ModelInfo>

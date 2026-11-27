@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{3F6C1B52-8A1D-4C7E-9B0A-5D2E7A41C9F3}" version="1.1">
+	<LODS>
+		<LOD minSize="0.0" ModelFile="Stopbars_Light_Red.gltf"/>
+	</LODS>
+</ModelInfo>

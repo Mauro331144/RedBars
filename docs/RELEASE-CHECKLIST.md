@@ -1,0 +1,57 @@
+# Checkliste vor der Veröffentlichung (RedBar)
+
+Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
+
+## Entscheidungen (getroffen)
+- [x] Name: **RedBar** (ohne IVAO im Namen; Entscheidung vom 2026-11-27). Prüfe vor dem Release selbst, ob der Name als Domain/GitHub-Name frei ist.
+- [x] Lotsen-Login über IVAOs öffentliche Online-Liste (TWR, GND, APP, CTR); APP nur ohne TWR/GND, CTR nur ohne TWR/GND/APP online. Kein Token mehr in den Paketen.
+- [x] Lizenz: MIT (`LICENSE`). Drittanbieter-Hinweise: `THIRD-PARTY-NOTICES.txt`.
+- [x] Verschlüsselung: DuckDNS zuerst, späterer Umzug auf eigene Domain ist einfach (`docs/ENCRYPTION-SETUP.md`).
+- [x] Sprache: alles Englisch. Verteilung (GitHub, FlightSim.to, Forum): macht der Nutzer. Abstimmung mit IVAO: macht der Nutzer.
+- [x] Signatur: erst ohne, später SignPath Foundation prüfen. Hosting: 3 Monate gesichert.
+
+## Stand der Qualität und Sicherheit (2026-11-27)
+- 121 automatische Tests grün (Protokoll, Server, Aurora, Controller, Pilot, Sonnenstand, OSM-Importer, Missbrauch, Download-Sicherheit).
+- Sicherheitsprüfung des Servers: ein echter Fehler gefunden und behoben (Nachricht ohne Typ beendete die Verbindung); Verbindungs-, Nachrichten-, Import- und
+  Warteschlangen-Limits; X-Forwarded-For nur von lokalem Proxy; Header (nosniff, CSP, kein Server-Banner); atomares Schreiben; Clients prüfen heruntergeladene Dateien
+  (ICAO strikt A-Z, Größe, passender Inhalt). Details: `SECURITY.md`.
+- NuGet-Schwachstellenprüfung: keine bekannten Schwachstellen.
+- Rauchtest der gebauten Pakete: Server (34 Flughäfen, Header), Pilot (Log, Lampenpaket installiert), Controller mit Aurora-Mock (erkennt EDDM_TWR). Der neue Controller meldet sich gegen den alten Server mit „unauthorized", wie erwartet, bis der neue Server läuft.
+- Repository sauber für die Veröffentlichung: keine Geheimnisse, Server-Adresse nur in `tools/host.txt` (nicht committet), interne Pläne ausgelagert, `README.md`, `SECURITY.md`, `CHANGELOG.md`, `LICENSE`, `THIRD-PARTY-NOTICES.txt`.
+
+## Offen, braucht dich
+- [x] SSH-Zugang: mit deinem Einverständnis über den vorhandenen Schlüssel `aurora_vps` (Server ist deployt, `python tools/deploy.py --key ~/.ssh/aurora_vps`).
+- [ ] **Du** DuckDNS-Name anlegen (Schritte in `docs/ENCRYPTION-SETUP.md`). Port 443 ist offen (geprüft). Danach stelle ich alles auf `wss://` um.
+- [ ] **Du** München-Test: Lampen aus dem Cockpit/von außen sichtbar, rot mit Mock-Lotse (`EDDM_TWR`), Schalten im Controller, 20-s-Relight, 400-m-Filter. Ergebnis an mich (Ausrichtung `lampHeadingOffset`, Helligkeit `lampBrightness`/`dayLampLevel`).
+- [ ] **Du** Test mit echtem Aurora: Rufzeichen und Flughafen werden erkannt, Karte erscheint (Screenshot).
+- [ ] **Du** Test des automatischen Karten-Imports mit einem Flughafen ohne Datei.
+- [ ] **Du** X-Plane 12 (`RedBar-XPlane.zip`) und MSFS 2020 testen, falls beides in Version 1 dabei sein soll (beides ungeprüft im echten Sim).
+- [ ] **Du** IVAO fragen (Namen, Nutzung der öffentlichen Online-Liste, Hinweis in der Anleitung). Vorsicht: Der Server fragt die Liste alle 30 s ab.
+- [ ] **Du** Kontaktadresse festlegen (eigene Projekt-E-Mail, siehe unten) und in die Anleitung aufnehmen.
+- [ ] **Du** Repository auf GitHub anlegen und freigeben. Sag Bescheid, dann lege ich `git init` und den ersten Commit an (`.gitignore` ist fertig).
+
+## Erledigt von mir
+- [x] Rollhalt-Auslese im echten MSFS 2024 bestätigt (27 Rollhalte in München gelesen, 21 von 31 Stopbars darauf gesetzt).
+- [x] Lampen-Ausrichtung als Einstellung (`lampHeadingOffset`, Standard 180 = zum Piloten, nicht zur Piste) und Helligkeit nach Sonnenstand (`lampBrightness`: auto/night/day/bright).
+- [x] Autostart mit Windows (`startWithWindows`).
+- [x] Automatischer Karten-Import aus OpenStreetMap, einmal pro Flughafen, danach für alle (Server + Controller + Pilot).
+- [x] Alle Stopbar-Flughäfen Europas importiert, soweit OSM Rollhalte hat (Import läuft, siehe `data/airports/_index.json`, Quellen in `docs/STOPBARS-EUROPE.md`).
+- [x] X-Plane-Plugin auf Stand der MSFS-Version: 400-m-Filter, Gehäuse plus rotes Licht, Lampen-Ausrichtung, automatischer Download neuer Flughäfen, Statusfenster, `wss://` über WinHTTP. Getestet mit Prüfstand gegen den echten Server.
+- [x] MSFS 2020: Installer findet die 2020-Community-Ordner (Steam und Store), gleiche Pakete und SimConnect-Weg. Ungetestet.
+- [x] Server-Härtung: systemd-Unit mit Sandbox (`deploy/redbar.service`), Caddy-Vorlage (`deploy/Caddyfile.template`), `tools/setup_tls.py` mit Rollback (noch nicht auf der VPS eingespielt).
+- [x] Missbrauchsschutz: max. 40 Verbindungen pro Adresse, max. 50 Nachrichten pro Sekunde, ein neuer Flughafen pro Adresse alle 30 s, Nachrichten max. 16 KB.
+- [x] Logdateien neben den Programmen (`RedBar-Pilot.log`, `RedBar-Controller.log`), Versionsprüfung beim Start (`/api/version`).
+- [x] Anleitungen (Pilot, Controller, X-Plane, Server), MIT-Lizenz, Drittanbieter-Hinweise (inkl. OpenStreetMap ODbL), Haftungs- und Datenschutzhinweise in den Anleitungen.
+- [x] Fehlerprotokoll/Stopbar-Liste Europa: `docs/STOPBARS-EUROPE.md`.
+
+## Offen, kann ich später tun
+- [ ] Stopbar-Positionen gegen die AIP-Karten prüfen (nur Stichproben möglich; Daten sind ein OSM-Entwurf).
+- [ ] Erkennung „Flugzeug hat die Stopbar passiert" statt des 20-s-Timers.
+- [ ] Hold-Point-Auslese für X-Plane (nur aus Standard-Szenerie möglich; Payware-Szenerien sind tabu).
+- [ ] Italien/Griechenland/weitere Länder in der Stopbar-Liste (AIP-PDFs verschlüsselt).
+- [ ] Update-Mechanismus, der Programme selbst ersetzt (aktuell nur Hinweis „neue Version").
+
+## Hinweise
+- **Wichtig, Lizenz:** Die Bibliothek *SimConnect.NET* (Verbindung zu MSFS) stammt vom BARS-Projekt (MIT-Lizenz, „Copyright 2025 BARS"). Es ist eine eigenständige, frei lizenzierte Bibliothek, kein BARS-Programmcode, aber ihr Lizenztext muss mit ausgeliefert werden (steht in `THIRD-PARTY-NOTICES.txt`). Wenn du das nicht möchtest, ersetze ich sie durch eigene SimConnect-Aufrufe (Aufwand: ein paar Stunden).
+- **Projekt-E-Mail:** Eine Adresse wie `support@redbar.com` geht nur mit einer eigenen Domain (ca. 1-3 EUR/Monat; dann kostenlose Weiterleitung, z. B. über den Domainanbieter oder Cloudflare Email Routing). Kostenlos ohne eigene Domain geht eine Adresse bei Proton Mail (z. B. `redbar-support@proton.me`) oder bei GitHub nur „Issues". Für die DuckDNS-Phase empfehle ich GitHub Issues oder eine Proton-Adresse.
+- **Fälschungsrisiko:** Die IVAO-Liste zeigt nur Rufzeichen. Wer ein online gemeldetes Rufzeichen kennt, könnte sich als dieser Lotse ausgeben. Folge: er könnte Stopbars in der Simulation schalten, mehr nicht. Eine Gegenmaßnahme wäre die IVAO-Kennung (VID) aus Aurora; ich kann prüfen, ob Aurora sie liefert.

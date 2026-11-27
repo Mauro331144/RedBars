@@ -1,0 +1,31 @@
+[Unit]
+Description=RedBar stopbar server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=stopbars
+WorkingDirectory=/opt/stopbars
+ExecStart=/opt/stopbars/Stopbars.Server
+Environment=DOTNET_BUNDLE_EXTRACT_BASE_DIR=/opt/stopbars/.net
+Environment=DOTNET_EnableDiagnostics=0
+Restart=always
+RestartSec=3
+# Hardening: the server needs the network and its own folder, nothing else
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/stopbars
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryMax=512M
+TasksMax=256
+
+[Install]
+WantedBy=multi-user.target

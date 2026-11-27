@@ -1,0 +1,27 @@
+bin/
+obj/
+.vs/
+
+xplane-plugin/out/
+msfs-package/_PackageInt/
+msfs-package/PackagesMetadata/
+xplane-plugin/harness/*.exe
+xplane-plugin/harness/*.obj
+xplane-plugin/harness/*.lib
+xplane-plugin/harness/*.exp
+dist/
+
+# local files, never committed
+.remember/
+.claude/
+graphify-out/
+*.log
+*.tmp
+generated/
+data/airports-draft/
+stopbars.json
+stopbars-server.json
+xplane-plugin/*.obj
+third_party/
+tools/host.txt
+docs/internal/
