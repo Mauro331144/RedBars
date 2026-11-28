@@ -28,7 +28,7 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 - [ ] **Du** X-Plane 12 (`RedBar-XPlane.zip`) und MSFS 2020 testen, falls beides in Version 1 dabei sein soll (beides ungeprüft im echten Sim).
 - [ ] **Du** IVAO fragen (Namen, Nutzung der öffentlichen Online-Liste, Hinweis in der Anleitung). Vorsicht: Der Server fragt die Liste alle 30 s ab.
 - [ ] **Du** Kontaktadresse festlegen (eigene Projekt-E-Mail, siehe unten) und in die Anleitung aufnehmen.
-- [ ] **Du** Repository auf GitHub anlegen und freigeben. Sag Bescheid, dann lege ich `git init` und den ersten Commit an (`.gitignore` ist fertig).
+- [x] Repository privat auf GitHub (Mauro331144/RedBars), erster Push erledigt; öffentlich stellen entscheidest du.
 
 ## Erledigt von mir
 - [x] Rollhalt-Auslese im echten MSFS 2024 bestätigt (27 Rollhalte in München gelesen, 21 von 31 Stopbars darauf gesetzt).
