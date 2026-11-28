@@ -56,6 +56,11 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 - Struktur der Dateien: keine doppelten IDs, alle Stopbars mit mindestens 3 Lampen, alle Typ "runway". Pistenzuordnung unbekannt ("?") bei EDDH 8, EGLL 4, LFPG 6, EHAM 8 von je 24-62 Stopbars (funktioniert, nur die Anzeige im Controller ist dort ohne Pistenname).
 - Nicht prüfbar ohne Sim/Karten: einzelne Positionen (Rollkarten sind Bilder).
 
+## Abgleich mit der Realität (2026-11-28)
+- Entfernt (AIP nennt keine Pistenstopbars): EDDH (nur Vorfeld 4), EDDL (nur Checkpoint 1/2 auf TWY M und Vorfeld B), EDDV, EDDG, EDDR, EDJA, EDLP. Die Dateien bleiben mit leerer Stopbar-Liste bestehen, damit der Server sie nicht erneut aus OSM erzeugt. Server deployt, Tests grün.
+- Behalten: EDDB (AIP nennt CAT-III-Rollhalte, kein NIL), EDDW/EDLV (AIP erwähnt Verfahren bei Ausfall von Stopbars).
+- Nicht möglich ohne Karten/Sim: Vorfeld-Stopbars (EDDH Apron 4, EDDL Checkpoints) und die genaue Lage/Anzahl einzelner Stopbars an den übrigen Flughäfen.
+
 ## Hinweise
 - **Wichtig, Lizenz:** Die Bibliothek *SimConnect.NET* (Verbindung zu MSFS) stammt vom BARS-Projekt (MIT-Lizenz, „Copyright 2025 BARS"). Es ist eine eigenständige, frei lizenzierte Bibliothek, kein BARS-Programmcode, aber ihr Lizenztext muss mit ausgeliefert werden (steht in `THIRD-PARTY-NOTICES.txt`). Wenn du das nicht möchtest, ersetze ich sie durch eigene SimConnect-Aufrufe (Aufwand: ein paar Stunden).
 - **Projekt-E-Mail:** Eine Adresse wie `support@redbar.com` geht nur mit einer eigenen Domain (ca. 1-3 EUR/Monat; dann kostenlose Weiterleitung, z. B. über den Domainanbieter oder Cloudflare Email Routing). Kostenlos ohne eigene Domain geht eine Adresse bei Proton Mail (z. B. `redbar-support@proton.me`) oder bei GitHub nur „Issues". Für die DuckDNS-Phase empfehle ich GitHub Issues oder eine Proton-Adresse.

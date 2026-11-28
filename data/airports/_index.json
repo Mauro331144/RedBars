@@ -1,1212 +1,1212 @@
 {
-  "EDDM": {
-    "status": "ok",
-    "stopbars": 31,
-    "stopbarsMentionedInSources": true,
-    "source": "Munich Airport aerodrome documentation: stopbars at CAT II/III holding positions",
-    "note": "EDDM: 31 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDM.json",
-    "seconds": 447,
-    "stopbarsInAip": "yes",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDM 1-30: CAT II/III holding positions equipped with stop bars"
-  },
-  "EDDB": {
-    "status": "ok",
-    "stopbars": 26,
-    "stopbarsMentionedInSources": true,
-    "source": "BER airline safety briefing: movements are controlled by stopbars",
-    "note": "EDDB: 26 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDB.json",
-    "seconds": 1791,
-    "stopbarsInAip": "not-found",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): no stop bar text found in AD 2 (other source: airline briefing says stop bars)"
-  },
-  "EDDN": {
-    "status": "ok",
-    "stopbars": 6,
-    "stopbarsMentionedInSources": true,
-    "source": "AIP Germany extract 2018: lighted stopbars at CAT II/III holding points A, B, F, J",
-    "note": "EDDN: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDN.json",
-    "seconds": 77,
-    "stopbarsInAip": "yes",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDN 1-15: CAT II/III holding on TWY A, B, F, J has a lighted stop bar"
-  },
-  "EDDE": {
-    "status": "ok",
-    "stopbars": 6,
-    "stopbarsMentionedInSources": true,
-    "source": "AIP Germany extract: stopbars at CAT II/III holding positions",
-    "note": "EDDE: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDE.json",
-    "seconds": 80,
-    "stopbarsInAip": "yes",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDE 1-10: taxi guidance by centre line lights and stop bars"
-  },
-  "EDDH": {
-    "status": "ok",
-    "stopbars": 24,
-    "stopbarsMentionedInSources": false,
-    "source": "assumed: CAT II/III airport, no public source found",
-    "note": "EDDH: 24 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDH.json",
-    "seconds": 140,
-    "stopbarsInAip": "apron-only",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDH 1-14: stop bars only described for apron 4 (intermediate hold); no runway stop bars stated"
-  },
-  "EDDL": {
-    "status": "ok",
-    "stopbars": 21,
-    "stopbarsMentionedInSources": false,
-    "source": "assumed: CAT II/III airport, no public source found",
-    "note": "EDDL: 21 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDL.json",
-    "seconds": 139,
-    "stopbarsInAip": "unclear",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDL 1-17: clearance bars / stop bars on TWY M and apron B below CAT I; runway stop bars not stated"
-  },
-  "EDDK": {
-    "status": "ok",
-    "stopbars": 21,
-    "stopbarsMentionedInSources": false,
-    "source": "assumed: CAT II/III airport, no public source found",
-    "note": "EDDK: 21 stopbars drafted, 2 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDK.json",
-    "seconds": 83,
-    "stopbarsInAip": "yes",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDK 1-21: stop bars at CAT II/III holding points"
-  },
-  "EDDS": {
-    "status": "ok",
-    "stopbars": 12,
-    "stopbarsMentionedInSources": false,
-    "source": "assumed: CAT II/III airport, no public source found",
-    "note": "EDDS: 12 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDS.json",
-    "seconds": 71,
-    "stopbarsInAip": "yes",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDS 1-23: stop bars at CAT II/III holding positions"
-  },
-  "EDDV": {
-    "status": "ok",
-    "stopbars": 19,
-    "stopbarsMentionedInSources": false,
-    "source": "assumed: CAT II/III airport, no public source found",
-    "note": "EDDV: 19 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDV.json",
-    "seconds": 775,
-    "stopbarsInAip": "not-found",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): no stop bar text found in AD 2"
-  },
-  "EDDW": {
-    "status": "ok",
-    "stopbars": 7,
-    "stopbarsMentionedInSources": false,
-    "source": "assumed: CAT II/III airport, no public source found",
-    "note": "EDDW: 7 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDW.json",
-    "seconds": 594,
-    "stopbarsInAip": "implied",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDW 1-13: procedure for failure of taxiway lights or stop bars"
-  },
-  "EDDP": {
-    "status": "ok",
-    "stopbars": 26,
-    "stopbarsMentionedInSources": false,
-    "source": "assumed: CAT II/III airport, no public source found",
-    "note": "EDDP: 26 stopbars drafted, 2 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDP.json",
-    "seconds": 81,
-    "stopbarsInAip": "yes",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDP 1-21: taxiway centre line lighting and stop bars"
-  },
-  "EDDC": {
-    "status": "ok",
-    "stopbars": 5,
-    "stopbarsMentionedInSources": false,
-    "source": "assumed: CAT II/III airport, no public source found",
-    "note": "EDDC: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDC.json",
-    "seconds": 83,
-    "stopbarsInAip": "yes",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDC 1-15: switched-on stop bars during LVP"
-  },
-  "EDDG": {
-    "status": "ok",
-    "stopbars": 5,
-    "stopbarsMentionedInSources": false,
-    "source": "assumed: CAT II/III airport, no public source found",
-    "note": "EDDG: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDG.json",
-    "seconds": 348,
-    "stopbarsInAip": "not-found",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): no stop bar text found in AD 2 (RWY guard lights only)"
-  },
-  "EDLW": {
-    "status": "ok",
-    "stopbars": 4,
-    "stopbarsMentionedInSources": false,
-    "source": "assumed: CAT II/III airport, no public source found",
-    "note": "EDLW: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDLW.json",
-    "seconds": 779,
-    "stopbarsInAip": "yes",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDLW 1-10: stop bar lighting at CAT II holding positions"
-  },
-  "EDLP": {
-    "status": "ok",
-    "stopbars": 5,
-    "stopbarsMentionedInSources": false,
-    "source": "assumed: CAT II/III airport, no public source found",
-    "note": "EDLP: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDLP.json",
-    "seconds": 133,
-    "stopbarsInAip": "not-found",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): no stop bar text found in AD 2"
-  },
-  "EDFH": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "assumed: CAT II/III airport, no public source found",
-    "note": "failed",
-    "seconds": 0,
-    "stopbarsInAip": "yes",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDFH 1-09: taxiway centre line lights and stop bars installed"
-  },
-  "EDDR": {
-    "status": "ok",
-    "stopbars": 3,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EDDR: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDR.json",
-    "seconds": 73,
-    "stopbarsInAip": "not-found",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): no stop bar text found in AD 2"
-  },
-  "EDSB": {
-    "status": "ok",
-    "stopbars": 6,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EDSB: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDSB.json",
-    "seconds": 75,
-    "stopbarsInAip": "yes",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDSB 1-10: taxiway centre line lights and stop bars installed"
-  },
-  "EDJA": {
-    "status": "ok",
-    "stopbars": 8,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EDJA: 8 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDJA.json",
-    "seconds": 1648,
-    "stopbarsInAip": "not-found",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): no stop bar text found in AD 2"
-  },
-  "EDLV": {
-    "status": "ok",
-    "stopbars": 8,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EDLV: 8 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDLV.json",
-    "seconds": 563,
-    "stopbarsInAip": "implied",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDLV 1-12: procedure for failure of stop bar lighting"
-  },
-  "EDNY": {
-    "status": "ok",
-    "stopbars": 9,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EDNY: 9 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDNY.json",
-    "seconds": 405,
-    "stopbarsInAip": "yes",
-    "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDNY 1-10: stop bars at CAT II/III holding positions and taxiway junctions"
-  },
-  "EGLL": {
-    "status": "ok",
-    "stopbars": 46,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGLL: 46 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGLL.json",
-    "seconds": 312
-  },
-  "EGKK": {
-    "status": "ok",
-    "stopbars": 33,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGKK: 33 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGKK.json",
-    "seconds": 46
-  },
-  "EGSS": {
-    "status": "ok",
-    "stopbars": 16,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGSS: 16 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGSS.json",
-    "seconds": 81
-  },
-  "EGLC": {
-    "status": "ok",
-    "stopbars": 12,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGLC: 12 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGLC.json",
-    "seconds": 73
-  },
-  "EGGW": {
-    "status": "ok",
-    "stopbars": 4,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGGW: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGGW.json",
-    "seconds": 59
-  },
-  "EGCC": {
-    "status": "ok",
-    "stopbars": 24,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGCC: 24 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGCC.json",
-    "seconds": 56
-  },
-  "EGBB": {
-    "status": "ok",
-    "stopbars": 10,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGBB: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGBB.json",
-    "seconds": 62
-  },
-  "EGPH": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 554
-  },
-  "EGPF": {
-    "status": "ok",
-    "stopbars": 8,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGPF: 8 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGPF.json",
-    "seconds": 69
-  },
-  "EGNX": {
-    "status": "ok",
-    "stopbars": 6,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGNX: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGNX.json",
-    "seconds": 63
-  },
-  "EGGD": {
-    "status": "ok",
-    "stopbars": 3,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGGD: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGGD.json",
-    "seconds": 1007
-  },
-  "EGNT": {
-    "status": "ok",
-    "stopbars": 3,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGNT: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGNT.json",
-    "seconds": 60
-  },
-  "EGGP": {
-    "status": "ok",
-    "stopbars": 5,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGGP: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGGP.json",
-    "seconds": 83
-  },
-  "EGPK": {
-    "status": "ok",
-    "stopbars": 6,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGPK: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGPK.json",
-    "seconds": 76
-  },
-  "EGAA": {
-    "status": "ok",
-    "stopbars": 1,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGAA: 1 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGAA.json",
-    "seconds": 139
-  },
-  "EGPD": {
-    "status": "ok",
-    "stopbars": 15,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGPD: 15 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/EGPD.json",
-    "seconds": 600
-  },
-  "EGHI": {
-    "status": "ok",
-    "stopbars": 2,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGHI: 2 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGHI.json",
-    "seconds": 1362
-  },
-  "EGNM": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 66
-  },
-  "EGNJ": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 68
-  },
-  "EGFF": {
-    "status": "ok",
-    "stopbars": 5,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGFF: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGFF.json",
-    "seconds": 1115
-  },
-  "EGPE": {
-    "status": "ok",
-    "stopbars": 3,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGPE: 3 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/EGPE.json",
-    "seconds": 409
-  },
-  "EGAC": {
-    "status": "ok",
-    "stopbars": 5,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGAC: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGAC.json",
-    "seconds": 84
-  },
-  "EGJJ": {
-    "status": "ok",
-    "stopbars": 6,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGJJ: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGJJ.json",
-    "seconds": 80
-  },
-  "EGJB": {
-    "status": "ok",
-    "stopbars": 4,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGJB: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGJB.json",
-    "seconds": 1979
-  },
-  "EGMC": {
-    "status": "ok",
-    "stopbars": 5,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGMC: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGMC.json",
-    "seconds": 109
-  },
-  "EGLF": {
-    "status": "ok",
-    "stopbars": 10,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGLF: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGLF.json",
-    "seconds": 554
-  },
-  "EGPB": {
-    "status": "ok",
-    "stopbars": 11,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGPB: 11 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/EGPB.json",
-    "seconds": 232
-  },
-  "EGHH": {
-    "status": "ok",
-    "stopbars": 7,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGHH: 7 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGHH.json",
-    "seconds": 68
-  },
-  "EGTE": {
-    "status": "ok",
-    "stopbars": 5,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGTE: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGTE.json",
-    "seconds": 559
-  },
-  "EGSH": {
-    "status": "ok",
-    "stopbars": 4,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EGSH: 4 stopbars drafted, 2 holding points skipped (no taxiway/runway nearby) -> data/airports/EGSH.json",
-    "seconds": 235
-  },
-  "EGNR": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 861
-  },
-  "EIDW": {
-    "status": "ok",
-    "stopbars": 30,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EIDW: 30 stopbars drafted, 4 holding points skipped (no taxiway/runway nearby) -> data/airports/EIDW.json",
-    "seconds": 339
-  },
-  "EICK": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 600
-  },
-  "EINN": {
-    "status": "ok",
-    "stopbars": 4,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EINN: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EINN.json",
-    "seconds": 1991
-  },
-  "EIKN": {
-    "status": "ok",
-    "stopbars": 2,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EIKN: 2 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EIKN.json",
-    "seconds": 557
-  },
-  "LFPG": {
-    "status": "ok",
-    "stopbars": 62,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LFPG: 62 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFPG.json",
-    "seconds": 949
-  },
-  "LFPO": {
-    "status": "ok",
-    "stopbars": 24,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LFPO: 24 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFPO.json",
-    "seconds": 346
-  },
-  "LFLL": {
-    "status": "ok",
-    "stopbars": 16,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LFLL: 16 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFLL.json",
-    "seconds": 344
-  },
-  "LFMN": {
-    "status": "ok",
-    "stopbars": 32,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LFMN: 32 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFMN.json",
-    "seconds": 91
-  },
-  "LFML": {
-    "status": "ok",
-    "stopbars": 18,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LFML: 18 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFML.json",
-    "seconds": 85
-  },
-  "LFBO": {
-    "status": "ok",
-    "stopbars": 24,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LFBO: 24 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFBO.json",
-    "seconds": 671
-  },
-  "LFSB": {
-    "status": "ok",
-    "stopbars": 15,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LFSB: 15 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFSB.json",
-    "seconds": 470
-  },
-  "LFBD": {
-    "status": "ok",
-    "stopbars": 10,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LFBD: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFBD.json",
-    "seconds": 2053
-  },
-  "LFQQ": {
-    "status": "ok",
-    "stopbars": 4,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LFQQ: 4 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/LFQQ.json",
-    "seconds": 538
-  },
-  "LFST": {
-    "status": "ok",
-    "stopbars": 10,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LFST: 10 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/LFST.json",
-    "seconds": 129
-  },
-  "LFOB": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 65
-  },
-  "EBBR": {
-    "status": "ok",
-    "stopbars": 38,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EBBR: 38 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EBBR.json",
-    "seconds": 430
-  },
-  "EBCI": {
-    "status": "ok",
-    "stopbars": 6,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EBCI: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EBCI.json",
-    "seconds": 957
-  },
-  "EBLG": {
-    "status": "ok",
-    "stopbars": 2,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EBLG: 2 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EBLG.json",
-    "seconds": 1373
-  },
-  "EBOS": {
-    "status": "ok",
-    "stopbars": 6,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EBOS: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EBOS.json",
-    "seconds": 466
-  },
-  "ELLX": {
-    "status": "ok",
-    "stopbars": 11,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "ELLX: 11 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ELLX.json",
-    "seconds": 86
-  },
-  "EHAM": {
-    "status": "ok",
-    "stopbars": 59,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EHAM: 59 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EHAM.json",
-    "seconds": 879
-  },
-  "EHBK": {
-    "status": "ok",
-    "stopbars": 3,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EHBK: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EHBK.json",
-    "seconds": 1062
-  },
-  "LOWW": {
-    "status": "ok",
-    "stopbars": 25,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LOWW: 25 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LOWW.json",
-    "seconds": 1268
-  },
-  "LOWS": {
-    "status": "ok",
-    "stopbars": 5,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LOWS: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LOWS.json",
-    "seconds": 784
-  },
-  "LOWG": {
-    "status": "ok",
-    "stopbars": 5,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LOWG: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LOWG.json",
-    "seconds": 400
-  },
-  "LOWI": {
-    "status": "ok",
-    "stopbars": 4,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LOWI: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LOWI.json",
-    "seconds": 409
-  },
-  "LOWK": {
-    "status": "ok",
-    "stopbars": 2,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LOWK: 2 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LOWK.json",
-    "seconds": 293
-  },
-  "LOWL": {
-    "status": "ok",
-    "stopbars": 3,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LOWL: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LOWL.json",
-    "seconds": 76
-  },
-  "LEMD": {
-    "status": "ok",
-    "stopbars": 39,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LEMD: 39 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEMD.json",
-    "seconds": 1155
-  },
-  "LEBL": {
-    "status": "ok",
-    "stopbars": 47,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LEBL: 47 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEBL.json",
-    "seconds": 74
-  },
-  "LEPA": {
-    "status": "ok",
-    "stopbars": 13,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LEPA: 13 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEPA.json",
-    "seconds": 363
-  },
-  "LEMG": {
-    "status": "ok",
-    "stopbars": 12,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LEMG: 12 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEMG.json",
-    "seconds": 763
-  },
-  "LEAL": {
-    "status": "ok",
-    "stopbars": 7,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LEAL: 7 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEAL.json",
-    "seconds": 742
-  },
-  "LEVC": {
-    "status": "ok",
-    "stopbars": 11,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LEVC: 11 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEVC.json",
-    "seconds": 68
-  },
-  "LEZL": {
-    "status": "ok",
-    "stopbars": 10,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LEZL: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEZL.json",
-    "seconds": 471
-  },
-  "LEBB": {
-    "status": "ok",
-    "stopbars": 12,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LEBB: 12 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEBB.json",
-    "seconds": 763
-  },
-  "LEAS": {
-    "status": "ok",
-    "stopbars": 3,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LEAS: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEAS.json",
-    "seconds": 560
-  },
-  "LEIB": {
-    "status": "ok",
-    "stopbars": 8,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LEIB: 8 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEIB.json",
-    "seconds": 67
-  },
-  "LEGE": {
-    "status": "ok",
-    "stopbars": 3,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LEGE: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEGE.json",
-    "seconds": 585
-  },
-  "LEXJ": {
-    "status": "ok",
-    "stopbars": 3,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LEXJ: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEXJ.json",
-    "seconds": 76
-  },
-  "GCLP": {
-    "status": "ok",
-    "stopbars": 15,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "GCLP: 15 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/GCLP.json",
-    "seconds": 57
-  },
-  "GCFV": {
-    "status": "ok",
-    "stopbars": 10,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "GCFV: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/GCFV.json",
-    "seconds": 74
-  },
-  "LPPT": {
-    "status": "ok",
-    "stopbars": 10,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LPPT: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LPPT.json",
-    "seconds": 704
-  },
-  "LPPR": {
-    "status": "ok",
-    "stopbars": 11,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LPPR: 11 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LPPR.json",
-    "seconds": 949
-  },
-  "LPFR": {
-    "status": "ok",
-    "stopbars": 4,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LPFR: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LPFR.json",
-    "seconds": 79
-  },
-  "LPMA": {
-    "status": "ok",
-    "stopbars": 2,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LPMA: 2 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LPMA.json",
-    "seconds": 78
-  },
-  "LPPD": {
-    "status": "ok",
-    "stopbars": 6,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LPPD: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LPPD.json",
-    "seconds": 1018
-  },
-  "LSZH": {
-    "status": "ok",
-    "stopbars": 47,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LSZH: 47 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LSZH.json",
-    "seconds": 79
-  },
-  "LSGG": {
-    "status": "ok",
-    "stopbars": 15,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LSGG: 15 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LSGG.json",
-    "seconds": 1075
-  },
-  "LSZR": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 83
-  },
-  "EKCH": {
-    "status": "ok",
-    "stopbars": 41,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EKCH: 41 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EKCH.json",
-    "seconds": 73
-  },
-  "EKBI": {
-    "status": "ok",
-    "stopbars": 7,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EKBI: 7 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EKBI.json",
-    "seconds": 77
-  },
-  "EKAH": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 284
-  },
-  "ESSA": {
-    "status": "ok",
-    "stopbars": 14,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "ESSA: 14 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ESSA.json",
-    "seconds": 349
-  },
-  "ESGG": {
-    "status": "ok",
-    "stopbars": 7,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "ESGG: 7 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ESGG.json",
-    "seconds": 107
-  },
-  "ESMS": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 164
-  },
-  "ESSB": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 57
-  },
-  "ESOK": {
-    "status": "ok",
-    "stopbars": 4,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "ESOK: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ESOK.json",
-    "seconds": 68
-  },
-  "ESKN": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 58
-  },
-  "ENGM": {
-    "status": "ok",
-    "stopbars": 21,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "ENGM: 21 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ENGM.json",
-    "seconds": 1008
-  },
-  "ENBR": {
-    "status": "ok",
-    "stopbars": 9,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "ENBR: 9 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ENBR.json",
-    "seconds": 452
-  },
-  "ENVA": {
-    "status": "ok",
-    "stopbars": 8,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "ENVA: 8 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ENVA.json",
-    "seconds": 840
-  },
-  "ENZV": {
-    "status": "ok",
-    "stopbars": 15,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "ENZV: 15 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ENZV.json",
-    "seconds": 68
-  },
-  "ENAL": {
-    "status": "ok",
-    "stopbars": 2,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "ENAL: 2 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ENAL.json",
-    "seconds": 54
-  },
-  "ENTO": {
-    "status": "ok",
-    "stopbars": 7,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "ENTO: 7 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ENTO.json",
-    "seconds": 64
-  },
-  "ENRY": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 852
-  },
-  "EFHK": {
-    "status": "ok",
-    "stopbars": 38,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EFHK: 38 stopbars drafted, 8 holding points skipped (no taxiway/runway nearby) -> data/airports/EFHK.json",
-    "seconds": 277
-  },
-  "BIKF": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 71
-  },
-  "EETN": {
-    "status": "ok",
-    "stopbars": 10,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EETN: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EETN.json",
-    "seconds": 63
-  },
-  "EVRA": {
-    "status": "ok",
-    "stopbars": 8,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EVRA: 8 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EVRA.json",
-    "seconds": 79
-  },
-  "EYVI": {
-    "status": "ok",
-    "stopbars": 6,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EYVI: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EYVI.json",
-    "seconds": 79
-  },
-  "EYKA": {
-    "status": "ok",
-    "stopbars": 3,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EYKA: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EYKA.json",
-    "seconds": 87
-  },
-  "EYPA": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 81
-  },
-  "EYSA": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 65
-  },
-  "LKPR": {
-    "status": "ok",
-    "stopbars": 17,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LKPR: 17 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LKPR.json",
-    "seconds": 443
-  },
-  "LKMT": {
-    "status": "ok",
-    "stopbars": 6,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LKMT: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LKMT.json",
-    "seconds": 79
-  },
-  "LHBP": {
-    "status": "ok",
-    "stopbars": 10,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LHBP: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LHBP.json",
-    "seconds": 91
-  },
-  "LJLJ": {
-    "status": "ok",
-    "stopbars": 6,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LJLJ: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LJLJ.json",
-    "seconds": 71
-  },
-  "EPWA": {
-    "status": "ok",
-    "stopbars": 23,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EPWA: 23 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EPWA.json",
-    "seconds": 64
-  },
-  "EPKK": {
-    "status": "ok",
-    "stopbars": 4,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EPKK: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EPKK.json",
-    "seconds": 155
-  },
-  "EPGD": {
-    "status": "ok",
-    "stopbars": 10,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EPGD: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EPGD.json",
-    "seconds": 88
-  },
-  "EPWR": {
-    "status": "ok",
-    "stopbars": 4,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EPWR: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EPWR.json",
-    "seconds": 570
-  },
-  "EPPO": {
-    "status": "ok",
-    "stopbars": 6,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EPPO: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EPPO.json",
-    "seconds": 1058
-  },
-  "EPKT": {
-    "status": "ok",
-    "stopbars": 4,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EPKT: 4 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/EPKT.json",
-    "seconds": 84
-  },
-  "EPRZ": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 383
-  },
-  "EPBY": {
-    "status": "ok",
-    "stopbars": 5,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "EPBY: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EPBY.json",
-    "seconds": 61
-  },
-  "EPLB": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 1895
-  },
-  "LYBE": {
-    "status": "ok",
-    "stopbars": 5,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LYBE: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LYBE.json",
-    "seconds": 114
-  },
-  "LYKV": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 460
-  },
-  "LWSK": {
-    "status": "failed",
-    "stopbars": 0,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "no runway holding positions in OSM",
-    "seconds": 874
-  },
-  "LMML": {
-    "status": "ok",
-    "stopbars": 19,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LMML: 19 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LMML.json",
-    "seconds": 1466
-  },
-  "LTAC": {
-    "status": "ok",
-    "stopbars": 22,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LTAC: 22 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LTAC.json",
-    "seconds": 1399
-  },
-  "LTAI": {
-    "status": "ok",
-    "stopbars": 26,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LTAI: 26 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LTAI.json",
-    "seconds": 270
-  },
-  "LTBJ": {
-    "status": "ok",
-    "stopbars": 20,
-    "stopbarsMentionedInSources": false,
-    "source": "imported on request from OpenStreetMap, stopbar use not checked",
-    "note": "LTBJ: 20 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LTBJ.json",
-    "seconds": 61
-  }
+ "EDDM": {
+  "status": "ok",
+  "stopbars": 31,
+  "stopbarsMentionedInSources": true,
+  "source": "Munich Airport aerodrome documentation: stopbars at CAT II/III holding positions",
+  "note": "EDDM: 31 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDM.json",
+  "seconds": 447,
+  "stopbarsInAip": "yes",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDM 1-30: CAT II/III holding positions equipped with stop bars"
+ },
+ "EDDB": {
+  "status": "ok",
+  "stopbars": 26,
+  "stopbarsMentionedInSources": true,
+  "source": "BER airline safety briefing: movements are controlled by stopbars",
+  "note": "EDDB: 26 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDB.json",
+  "seconds": 1791,
+  "stopbarsInAip": "not-found",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): no stop bar text found in AD 2 (other source: airline briefing says stop bars)"
+ },
+ "EDDN": {
+  "status": "ok",
+  "stopbars": 6,
+  "stopbarsMentionedInSources": true,
+  "source": "AIP Germany extract 2018: lighted stopbars at CAT II/III holding points A, B, F, J",
+  "note": "EDDN: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDN.json",
+  "seconds": 77,
+  "stopbarsInAip": "yes",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDN 1-15: CAT II/III holding on TWY A, B, F, J has a lighted stop bar"
+ },
+ "EDDE": {
+  "status": "ok",
+  "stopbars": 6,
+  "stopbarsMentionedInSources": true,
+  "source": "AIP Germany extract: stopbars at CAT II/III holding positions",
+  "note": "EDDE: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDE.json",
+  "seconds": 80,
+  "stopbarsInAip": "yes",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDE 1-10: taxi guidance by centre line lights and stop bars"
+ },
+ "EDDH": {
+  "status": "ok",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "assumed: CAT II/III airport, no public source found",
+  "note": "EDDH: 24 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDH.json",
+  "seconds": 140,
+  "stopbarsInAip": "apron-only",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDH 1-14: stop bars only described for apron 4 (intermediate hold); no runway stop bars stated | 24 draft runway stopbars removed 2026-11-28 (not in reality)."
+ },
+ "EDDL": {
+  "status": "ok",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "assumed: CAT II/III airport, no public source found",
+  "note": "EDDL: 21 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDL.json",
+  "seconds": 139,
+  "stopbarsInAip": "unclear",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDL 1-17: clearance bars / stop bars on TWY M and apron B below CAT I; runway stop bars not stated | 21 draft runway stopbars removed 2026-11-28 (not in reality)."
+ },
+ "EDDK": {
+  "status": "ok",
+  "stopbars": 21,
+  "stopbarsMentionedInSources": false,
+  "source": "assumed: CAT II/III airport, no public source found",
+  "note": "EDDK: 21 stopbars drafted, 2 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDK.json",
+  "seconds": 83,
+  "stopbarsInAip": "yes",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDK 1-21: stop bars at CAT II/III holding points"
+ },
+ "EDDS": {
+  "status": "ok",
+  "stopbars": 12,
+  "stopbarsMentionedInSources": false,
+  "source": "assumed: CAT II/III airport, no public source found",
+  "note": "EDDS: 12 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDS.json",
+  "seconds": 71,
+  "stopbarsInAip": "yes",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDS 1-23: stop bars at CAT II/III holding positions"
+ },
+ "EDDV": {
+  "status": "ok",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "assumed: CAT II/III airport, no public source found",
+  "note": "EDDV: 19 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDV.json",
+  "seconds": 775,
+  "stopbarsInAip": "not-found",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): no stop bar text found in AD 2 | 19 draft runway stopbars removed 2026-11-28 (not in reality)."
+ },
+ "EDDW": {
+  "status": "ok",
+  "stopbars": 7,
+  "stopbarsMentionedInSources": false,
+  "source": "assumed: CAT II/III airport, no public source found",
+  "note": "EDDW: 7 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDW.json",
+  "seconds": 594,
+  "stopbarsInAip": "implied",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDW 1-13: procedure for failure of taxiway lights or stop bars"
+ },
+ "EDDP": {
+  "status": "ok",
+  "stopbars": 26,
+  "stopbarsMentionedInSources": false,
+  "source": "assumed: CAT II/III airport, no public source found",
+  "note": "EDDP: 26 stopbars drafted, 2 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDP.json",
+  "seconds": 81,
+  "stopbarsInAip": "yes",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDP 1-21: taxiway centre line lighting and stop bars"
+ },
+ "EDDC": {
+  "status": "ok",
+  "stopbars": 5,
+  "stopbarsMentionedInSources": false,
+  "source": "assumed: CAT II/III airport, no public source found",
+  "note": "EDDC: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDC.json",
+  "seconds": 83,
+  "stopbarsInAip": "yes",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDDC 1-15: switched-on stop bars during LVP"
+ },
+ "EDDG": {
+  "status": "ok",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "assumed: CAT II/III airport, no public source found",
+  "note": "EDDG: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDG.json",
+  "seconds": 348,
+  "stopbarsInAip": "not-found",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): no stop bar text found in AD 2 (RWY guard lights only) | 5 draft runway stopbars removed 2026-11-28 (not in reality)."
+ },
+ "EDLW": {
+  "status": "ok",
+  "stopbars": 4,
+  "stopbarsMentionedInSources": false,
+  "source": "assumed: CAT II/III airport, no public source found",
+  "note": "EDLW: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDLW.json",
+  "seconds": 779,
+  "stopbarsInAip": "yes",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDLW 1-10: stop bar lighting at CAT II holding positions"
+ },
+ "EDLP": {
+  "status": "ok",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "assumed: CAT II/III airport, no public source found",
+  "note": "EDLP: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDLP.json",
+  "seconds": 133,
+  "stopbarsInAip": "not-found",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): no stop bar text found in AD 2 | 5 draft runway stopbars removed 2026-11-28 (not in reality)."
+ },
+ "EDFH": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "assumed: CAT II/III airport, no public source found",
+  "note": "failed",
+  "seconds": 0,
+  "stopbarsInAip": "yes",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDFH 1-09: taxiway centre line lights and stop bars installed"
+ },
+ "EDDR": {
+  "status": "ok",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EDDR: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDDR.json",
+  "seconds": 73,
+  "stopbarsInAip": "not-found",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): no stop bar text found in AD 2 | 3 draft runway stopbars removed 2026-11-28 (not in reality)."
+ },
+ "EDSB": {
+  "status": "ok",
+  "stopbars": 6,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EDSB: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDSB.json",
+  "seconds": 75,
+  "stopbarsInAip": "yes",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDSB 1-10: taxiway centre line lights and stop bars installed"
+ },
+ "EDJA": {
+  "status": "ok",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EDJA: 8 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDJA.json",
+  "seconds": 1648,
+  "stopbarsInAip": "not-found",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): no stop bar text found in AD 2 | 8 draft runway stopbars removed 2026-11-28 (not in reality)."
+ },
+ "EDLV": {
+  "status": "ok",
+  "stopbars": 8,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EDLV: 8 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDLV.json",
+  "seconds": 563,
+  "stopbarsInAip": "implied",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDLV 1-12: procedure for failure of stop bar lighting"
+ },
+ "EDNY": {
+  "status": "ok",
+  "stopbars": 9,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EDNY: 9 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EDNY.json",
+  "seconds": 405,
+  "stopbarsInAip": "yes",
+  "aipNote": "DFS AIP IFR Germany, effective 29 OCT 2026, AD 2 (read by OCR, 2026-11-25): AD 2 EDNY 1-10: stop bars at CAT II/III holding positions and taxiway junctions"
+ },
+ "EGLL": {
+  "status": "ok",
+  "stopbars": 46,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGLL: 46 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGLL.json",
+  "seconds": 312
+ },
+ "EGKK": {
+  "status": "ok",
+  "stopbars": 33,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGKK: 33 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGKK.json",
+  "seconds": 46
+ },
+ "EGSS": {
+  "status": "ok",
+  "stopbars": 16,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGSS: 16 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGSS.json",
+  "seconds": 81
+ },
+ "EGLC": {
+  "status": "ok",
+  "stopbars": 12,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGLC: 12 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGLC.json",
+  "seconds": 73
+ },
+ "EGGW": {
+  "status": "ok",
+  "stopbars": 4,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGGW: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGGW.json",
+  "seconds": 59
+ },
+ "EGCC": {
+  "status": "ok",
+  "stopbars": 24,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGCC: 24 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGCC.json",
+  "seconds": 56
+ },
+ "EGBB": {
+  "status": "ok",
+  "stopbars": 10,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGBB: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGBB.json",
+  "seconds": 62
+ },
+ "EGPH": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 554
+ },
+ "EGPF": {
+  "status": "ok",
+  "stopbars": 8,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGPF: 8 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGPF.json",
+  "seconds": 69
+ },
+ "EGNX": {
+  "status": "ok",
+  "stopbars": 6,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGNX: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGNX.json",
+  "seconds": 63
+ },
+ "EGGD": {
+  "status": "ok",
+  "stopbars": 3,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGGD: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGGD.json",
+  "seconds": 1007
+ },
+ "EGNT": {
+  "status": "ok",
+  "stopbars": 3,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGNT: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGNT.json",
+  "seconds": 60
+ },
+ "EGGP": {
+  "status": "ok",
+  "stopbars": 5,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGGP: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGGP.json",
+  "seconds": 83
+ },
+ "EGPK": {
+  "status": "ok",
+  "stopbars": 6,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGPK: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGPK.json",
+  "seconds": 76
+ },
+ "EGAA": {
+  "status": "ok",
+  "stopbars": 1,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGAA: 1 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGAA.json",
+  "seconds": 139
+ },
+ "EGPD": {
+  "status": "ok",
+  "stopbars": 15,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGPD: 15 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/EGPD.json",
+  "seconds": 600
+ },
+ "EGHI": {
+  "status": "ok",
+  "stopbars": 2,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGHI: 2 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGHI.json",
+  "seconds": 1362
+ },
+ "EGNM": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 66
+ },
+ "EGNJ": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 68
+ },
+ "EGFF": {
+  "status": "ok",
+  "stopbars": 5,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGFF: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGFF.json",
+  "seconds": 1115
+ },
+ "EGPE": {
+  "status": "ok",
+  "stopbars": 3,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGPE: 3 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/EGPE.json",
+  "seconds": 409
+ },
+ "EGAC": {
+  "status": "ok",
+  "stopbars": 5,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGAC: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGAC.json",
+  "seconds": 84
+ },
+ "EGJJ": {
+  "status": "ok",
+  "stopbars": 6,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGJJ: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGJJ.json",
+  "seconds": 80
+ },
+ "EGJB": {
+  "status": "ok",
+  "stopbars": 4,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGJB: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGJB.json",
+  "seconds": 1979
+ },
+ "EGMC": {
+  "status": "ok",
+  "stopbars": 5,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGMC: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGMC.json",
+  "seconds": 109
+ },
+ "EGLF": {
+  "status": "ok",
+  "stopbars": 10,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGLF: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGLF.json",
+  "seconds": 554
+ },
+ "EGPB": {
+  "status": "ok",
+  "stopbars": 11,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGPB: 11 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/EGPB.json",
+  "seconds": 232
+ },
+ "EGHH": {
+  "status": "ok",
+  "stopbars": 7,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGHH: 7 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGHH.json",
+  "seconds": 68
+ },
+ "EGTE": {
+  "status": "ok",
+  "stopbars": 5,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGTE: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EGTE.json",
+  "seconds": 559
+ },
+ "EGSH": {
+  "status": "ok",
+  "stopbars": 4,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EGSH: 4 stopbars drafted, 2 holding points skipped (no taxiway/runway nearby) -> data/airports/EGSH.json",
+  "seconds": 235
+ },
+ "EGNR": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 861
+ },
+ "EIDW": {
+  "status": "ok",
+  "stopbars": 30,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EIDW: 30 stopbars drafted, 4 holding points skipped (no taxiway/runway nearby) -> data/airports/EIDW.json",
+  "seconds": 339
+ },
+ "EICK": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 600
+ },
+ "EINN": {
+  "status": "ok",
+  "stopbars": 4,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EINN: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EINN.json",
+  "seconds": 1991
+ },
+ "EIKN": {
+  "status": "ok",
+  "stopbars": 2,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EIKN: 2 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EIKN.json",
+  "seconds": 557
+ },
+ "LFPG": {
+  "status": "ok",
+  "stopbars": 62,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LFPG: 62 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFPG.json",
+  "seconds": 949
+ },
+ "LFPO": {
+  "status": "ok",
+  "stopbars": 24,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LFPO: 24 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFPO.json",
+  "seconds": 346
+ },
+ "LFLL": {
+  "status": "ok",
+  "stopbars": 16,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LFLL: 16 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFLL.json",
+  "seconds": 344
+ },
+ "LFMN": {
+  "status": "ok",
+  "stopbars": 32,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LFMN: 32 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFMN.json",
+  "seconds": 91
+ },
+ "LFML": {
+  "status": "ok",
+  "stopbars": 18,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LFML: 18 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFML.json",
+  "seconds": 85
+ },
+ "LFBO": {
+  "status": "ok",
+  "stopbars": 24,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LFBO: 24 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFBO.json",
+  "seconds": 671
+ },
+ "LFSB": {
+  "status": "ok",
+  "stopbars": 15,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LFSB: 15 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFSB.json",
+  "seconds": 470
+ },
+ "LFBD": {
+  "status": "ok",
+  "stopbars": 10,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LFBD: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LFBD.json",
+  "seconds": 2053
+ },
+ "LFQQ": {
+  "status": "ok",
+  "stopbars": 4,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LFQQ: 4 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/LFQQ.json",
+  "seconds": 538
+ },
+ "LFST": {
+  "status": "ok",
+  "stopbars": 10,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LFST: 10 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/LFST.json",
+  "seconds": 129
+ },
+ "LFOB": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 65
+ },
+ "EBBR": {
+  "status": "ok",
+  "stopbars": 38,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EBBR: 38 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EBBR.json",
+  "seconds": 430
+ },
+ "EBCI": {
+  "status": "ok",
+  "stopbars": 6,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EBCI: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EBCI.json",
+  "seconds": 957
+ },
+ "EBLG": {
+  "status": "ok",
+  "stopbars": 2,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EBLG: 2 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EBLG.json",
+  "seconds": 1373
+ },
+ "EBOS": {
+  "status": "ok",
+  "stopbars": 6,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EBOS: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EBOS.json",
+  "seconds": 466
+ },
+ "ELLX": {
+  "status": "ok",
+  "stopbars": 11,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "ELLX: 11 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ELLX.json",
+  "seconds": 86
+ },
+ "EHAM": {
+  "status": "ok",
+  "stopbars": 59,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EHAM: 59 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EHAM.json",
+  "seconds": 879
+ },
+ "EHBK": {
+  "status": "ok",
+  "stopbars": 3,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EHBK: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EHBK.json",
+  "seconds": 1062
+ },
+ "LOWW": {
+  "status": "ok",
+  "stopbars": 25,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LOWW: 25 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LOWW.json",
+  "seconds": 1268
+ },
+ "LOWS": {
+  "status": "ok",
+  "stopbars": 5,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LOWS: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LOWS.json",
+  "seconds": 784
+ },
+ "LOWG": {
+  "status": "ok",
+  "stopbars": 5,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LOWG: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LOWG.json",
+  "seconds": 400
+ },
+ "LOWI": {
+  "status": "ok",
+  "stopbars": 4,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LOWI: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LOWI.json",
+  "seconds": 409
+ },
+ "LOWK": {
+  "status": "ok",
+  "stopbars": 2,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LOWK: 2 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LOWK.json",
+  "seconds": 293
+ },
+ "LOWL": {
+  "status": "ok",
+  "stopbars": 3,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LOWL: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LOWL.json",
+  "seconds": 76
+ },
+ "LEMD": {
+  "status": "ok",
+  "stopbars": 39,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LEMD: 39 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEMD.json",
+  "seconds": 1155
+ },
+ "LEBL": {
+  "status": "ok",
+  "stopbars": 47,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LEBL: 47 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEBL.json",
+  "seconds": 74
+ },
+ "LEPA": {
+  "status": "ok",
+  "stopbars": 13,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LEPA: 13 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEPA.json",
+  "seconds": 363
+ },
+ "LEMG": {
+  "status": "ok",
+  "stopbars": 12,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LEMG: 12 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEMG.json",
+  "seconds": 763
+ },
+ "LEAL": {
+  "status": "ok",
+  "stopbars": 7,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LEAL: 7 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEAL.json",
+  "seconds": 742
+ },
+ "LEVC": {
+  "status": "ok",
+  "stopbars": 11,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LEVC: 11 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEVC.json",
+  "seconds": 68
+ },
+ "LEZL": {
+  "status": "ok",
+  "stopbars": 10,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LEZL: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEZL.json",
+  "seconds": 471
+ },
+ "LEBB": {
+  "status": "ok",
+  "stopbars": 12,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LEBB: 12 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEBB.json",
+  "seconds": 763
+ },
+ "LEAS": {
+  "status": "ok",
+  "stopbars": 3,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LEAS: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEAS.json",
+  "seconds": 560
+ },
+ "LEIB": {
+  "status": "ok",
+  "stopbars": 8,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LEIB: 8 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEIB.json",
+  "seconds": 67
+ },
+ "LEGE": {
+  "status": "ok",
+  "stopbars": 3,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LEGE: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEGE.json",
+  "seconds": 585
+ },
+ "LEXJ": {
+  "status": "ok",
+  "stopbars": 3,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LEXJ: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LEXJ.json",
+  "seconds": 76
+ },
+ "GCLP": {
+  "status": "ok",
+  "stopbars": 15,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "GCLP: 15 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/GCLP.json",
+  "seconds": 57
+ },
+ "GCFV": {
+  "status": "ok",
+  "stopbars": 10,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "GCFV: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/GCFV.json",
+  "seconds": 74
+ },
+ "LPPT": {
+  "status": "ok",
+  "stopbars": 10,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LPPT: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LPPT.json",
+  "seconds": 704
+ },
+ "LPPR": {
+  "status": "ok",
+  "stopbars": 11,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LPPR: 11 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LPPR.json",
+  "seconds": 949
+ },
+ "LPFR": {
+  "status": "ok",
+  "stopbars": 4,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LPFR: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LPFR.json",
+  "seconds": 79
+ },
+ "LPMA": {
+  "status": "ok",
+  "stopbars": 2,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LPMA: 2 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LPMA.json",
+  "seconds": 78
+ },
+ "LPPD": {
+  "status": "ok",
+  "stopbars": 6,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LPPD: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LPPD.json",
+  "seconds": 1018
+ },
+ "LSZH": {
+  "status": "ok",
+  "stopbars": 47,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LSZH: 47 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LSZH.json",
+  "seconds": 79
+ },
+ "LSGG": {
+  "status": "ok",
+  "stopbars": 15,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LSGG: 15 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LSGG.json",
+  "seconds": 1075
+ },
+ "LSZR": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 83
+ },
+ "EKCH": {
+  "status": "ok",
+  "stopbars": 41,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EKCH: 41 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EKCH.json",
+  "seconds": 73
+ },
+ "EKBI": {
+  "status": "ok",
+  "stopbars": 7,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EKBI: 7 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EKBI.json",
+  "seconds": 77
+ },
+ "EKAH": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 284
+ },
+ "ESSA": {
+  "status": "ok",
+  "stopbars": 14,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "ESSA: 14 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ESSA.json",
+  "seconds": 349
+ },
+ "ESGG": {
+  "status": "ok",
+  "stopbars": 7,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "ESGG: 7 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ESGG.json",
+  "seconds": 107
+ },
+ "ESMS": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 164
+ },
+ "ESSB": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 57
+ },
+ "ESOK": {
+  "status": "ok",
+  "stopbars": 4,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "ESOK: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ESOK.json",
+  "seconds": 68
+ },
+ "ESKN": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 58
+ },
+ "ENGM": {
+  "status": "ok",
+  "stopbars": 21,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "ENGM: 21 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ENGM.json",
+  "seconds": 1008
+ },
+ "ENBR": {
+  "status": "ok",
+  "stopbars": 9,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "ENBR: 9 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ENBR.json",
+  "seconds": 452
+ },
+ "ENVA": {
+  "status": "ok",
+  "stopbars": 8,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "ENVA: 8 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ENVA.json",
+  "seconds": 840
+ },
+ "ENZV": {
+  "status": "ok",
+  "stopbars": 15,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "ENZV: 15 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ENZV.json",
+  "seconds": 68
+ },
+ "ENAL": {
+  "status": "ok",
+  "stopbars": 2,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "ENAL: 2 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ENAL.json",
+  "seconds": 54
+ },
+ "ENTO": {
+  "status": "ok",
+  "stopbars": 7,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "ENTO: 7 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/ENTO.json",
+  "seconds": 64
+ },
+ "ENRY": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 852
+ },
+ "EFHK": {
+  "status": "ok",
+  "stopbars": 38,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EFHK: 38 stopbars drafted, 8 holding points skipped (no taxiway/runway nearby) -> data/airports/EFHK.json",
+  "seconds": 277
+ },
+ "BIKF": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 71
+ },
+ "EETN": {
+  "status": "ok",
+  "stopbars": 10,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EETN: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EETN.json",
+  "seconds": 63
+ },
+ "EVRA": {
+  "status": "ok",
+  "stopbars": 8,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EVRA: 8 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EVRA.json",
+  "seconds": 79
+ },
+ "EYVI": {
+  "status": "ok",
+  "stopbars": 6,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EYVI: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EYVI.json",
+  "seconds": 79
+ },
+ "EYKA": {
+  "status": "ok",
+  "stopbars": 3,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EYKA: 3 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EYKA.json",
+  "seconds": 87
+ },
+ "EYPA": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 81
+ },
+ "EYSA": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 65
+ },
+ "LKPR": {
+  "status": "ok",
+  "stopbars": 17,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LKPR: 17 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LKPR.json",
+  "seconds": 443
+ },
+ "LKMT": {
+  "status": "ok",
+  "stopbars": 6,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LKMT: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LKMT.json",
+  "seconds": 79
+ },
+ "LHBP": {
+  "status": "ok",
+  "stopbars": 10,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LHBP: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LHBP.json",
+  "seconds": 91
+ },
+ "LJLJ": {
+  "status": "ok",
+  "stopbars": 6,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LJLJ: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LJLJ.json",
+  "seconds": 71
+ },
+ "EPWA": {
+  "status": "ok",
+  "stopbars": 23,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EPWA: 23 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EPWA.json",
+  "seconds": 64
+ },
+ "EPKK": {
+  "status": "ok",
+  "stopbars": 4,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EPKK: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EPKK.json",
+  "seconds": 155
+ },
+ "EPGD": {
+  "status": "ok",
+  "stopbars": 10,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EPGD: 10 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EPGD.json",
+  "seconds": 88
+ },
+ "EPWR": {
+  "status": "ok",
+  "stopbars": 4,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EPWR: 4 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EPWR.json",
+  "seconds": 570
+ },
+ "EPPO": {
+  "status": "ok",
+  "stopbars": 6,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EPPO: 6 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EPPO.json",
+  "seconds": 1058
+ },
+ "EPKT": {
+  "status": "ok",
+  "stopbars": 4,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EPKT: 4 stopbars drafted, 1 holding points skipped (no taxiway/runway nearby) -> data/airports/EPKT.json",
+  "seconds": 84
+ },
+ "EPRZ": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 383
+ },
+ "EPBY": {
+  "status": "ok",
+  "stopbars": 5,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "EPBY: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/EPBY.json",
+  "seconds": 61
+ },
+ "EPLB": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 1895
+ },
+ "LYBE": {
+  "status": "ok",
+  "stopbars": 5,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LYBE: 5 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LYBE.json",
+  "seconds": 114
+ },
+ "LYKV": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 460
+ },
+ "LWSK": {
+  "status": "failed",
+  "stopbars": 0,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "no runway holding positions in OSM",
+  "seconds": 874
+ },
+ "LMML": {
+  "status": "ok",
+  "stopbars": 19,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LMML: 19 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LMML.json",
+  "seconds": 1466
+ },
+ "LTAC": {
+  "status": "ok",
+  "stopbars": 22,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LTAC: 22 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LTAC.json",
+  "seconds": 1399
+ },
+ "LTAI": {
+  "status": "ok",
+  "stopbars": 26,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LTAI: 26 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LTAI.json",
+  "seconds": 270
+ },
+ "LTBJ": {
+  "status": "ok",
+  "stopbars": 20,
+  "stopbarsMentionedInSources": false,
+  "source": "imported on request from OpenStreetMap, stopbar use not checked",
+  "note": "LTBJ: 20 stopbars drafted, 0 holding points skipped (no taxiway/runway nearby) -> data/airports/LTBJ.json",
+  "seconds": 61
+ }
 }
