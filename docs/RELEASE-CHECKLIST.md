@@ -20,7 +20,7 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 - Repository sauber für die Veröffentlichung: keine Geheimnisse, Server-Adresse nur in `tools/host.txt` (nicht committet), interne Pläne ausgelagert, `README.md`, `SECURITY.md`, `CHANGELOG.md`, `LICENSE`, `THIRD-PARTY-NOTICES.txt`.
 
 ## Offen, braucht dich
-- [x] SSH-Zugang: mit deinem Einverständnis über den vorhandenen Schlüssel `aurora_vps` (Server ist deployt, `python tools/deploy.py --key ~/.ssh/aurora_vps`).
+- [x] SSH-Zugang: mit deinem Einverständnis (Server ist deployt, `python tools/deploy.py --key <Schlüsselpfad>`).
 - [ ] **Du** DuckDNS-Name anlegen (Schritte in `docs/ENCRYPTION-SETUP.md`). Port 443 ist offen (geprüft). Danach stelle ich alles auf `wss://` um.
 - [ ] **Du** München-Test: Lampen aus dem Cockpit/von außen sichtbar, rot mit Mock-Lotse (`EDDM_TWR`), Schalten im Controller, 20-s-Relight, 400-m-Filter. Ergebnis an mich (Ausrichtung `lampHeadingOffset`, Helligkeit `lampBrightness`/`dayLampLevel`).
 - [ ] **Du** Test mit echtem Aurora: Rufzeichen und Flughafen werden erkannt, Karte erscheint (Screenshot).
