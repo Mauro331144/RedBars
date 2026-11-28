@@ -21,12 +21,12 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 
 ## Offen, braucht dich
 - [x] SSH-Zugang: mit deinem Einverständnis (Server ist deployt, `python tools/deploy.py --key <Schlüsselpfad>`).
-- [ ] **Du** DuckDNS-Name anlegen (Schritte in `docs/ENCRYPTION-SETUP.md`). Port 443 ist offen (geprüft). Danach stelle ich alles auf `wss://` um.
+- [x] DuckDNS `redbars.duckdns.org` eingerichtet, Caddy + Zertifikat + gehärtete systemd-Unit auf der VPS, `wss://redbars.duckdns.org/ws` getestet (101 Switching Protocols). Pakete in dist/ zeigen darauf.
 - [ ] **Du** München-Test: Lampen aus dem Cockpit/von außen sichtbar, rot mit Mock-Lotse (`EDDM_TWR`), Schalten im Controller, 20-s-Relight, 400-m-Filter. Ergebnis an mich (Ausrichtung `lampHeadingOffset`, Helligkeit `lampBrightness`/`dayLampLevel`).
 - [ ] **Du** Test mit echtem Aurora: Rufzeichen und Flughafen werden erkannt, Karte erscheint (Screenshot).
 - [ ] **Du** Test des automatischen Karten-Imports mit einem Flughafen ohne Datei.
 - [ ] **Du** X-Plane 12 (`RedBar-XPlane.zip`) und MSFS 2020 testen, falls beides in Version 1 dabei sein soll (beides ungeprüft im echten Sim).
-- [ ] **Du** IVAO fragen (Namen, Nutzung der öffentlichen Online-Liste, Hinweis in der Anleitung). Vorsicht: Der Server fragt die Liste alle 30 s ab.
+- [x] IVAO: Nutzung von Aurora und öffentlicher Liste in Ordnung (Nutzer). Der Name IVAO soll nicht im Produktnamen/Paket auftauchen (entfernt; nur sachliche Hinweise bleiben).
 - [ ] **Du** Kontaktadresse festlegen (eigene Projekt-E-Mail, siehe unten) und in die Anleitung aufnehmen.
 - [x] Repository privat auf GitHub (Mauro331144/RedBars), erster Push erledigt; öffentlich stellen entscheidest du.
 

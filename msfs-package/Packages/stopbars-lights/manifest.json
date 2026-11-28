@@ -1,9 +1,9 @@
 {
   "dependencies": [],
   "content_type": "MISC",
-  "title": "IVAO Stopbars Lights",
+  "title": "RedBar Lights",
   "manufacturer": "",
-  "creator": "IVAO Stopbars",
+  "creator": "RedBar",
   "package_version": "0.1.0",
   "minimum_game_version": "1.9.24",
   "minimum_compatibility_version": "9.21.0.251",
@@ -16,5 +16,5 @@
       "OlderHistory": ""
     }
   },
-  "total_package_size": "00000000000000016135"
+  "total_package_size": "00000000000000015261"
 }

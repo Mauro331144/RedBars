@@ -19,7 +19,7 @@ def overpass(query):
     for attempt in range(5):
         for url in ENDPOINTS:
             try:
-                req = urllib.request.Request(url + "?" + urllib.parse.urlencode({"data": query}), headers={"User-Agent": "ivao-stopbars-import/0.1"})
+                req = urllib.request.Request(url + "?" + urllib.parse.urlencode({"data": query}), headers={"User-Agent": "redbar-import/0.1"})
                 print(f'  querying {url.split("/")[2]} ...', file=sys.stderr, flush=True)
                 with urllib.request.urlopen(req, timeout=240) as r:
                     return json.load(r)

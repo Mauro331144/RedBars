@@ -2,7 +2,7 @@ RedBar - Pilot client for Microsoft Flight Simulator 2024 / 2020
 ================================================================
 
 What it does
-  Shows the red runway stopbars in the simulator and switches them off and on as the air traffic controller (IVAO TWR, GND, APP or CTR)
+  Shows the red runway stopbars in the simulator and switches them off and on as the air traffic controller (TWR, GND, APP or CTR)
   releases them. A stopbar that was released switches itself on again after 20 seconds. Without a controller online all stopbars stay dark.
   Radio clearance always counts. RedBar is a training aid for flight simulation, not for real aviation.
 

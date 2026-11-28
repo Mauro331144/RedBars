@@ -87,7 +87,7 @@ def write_object(name, parts, materials, nodes, guid):
             {"bufferView": add_view(b"".join(struct.pack("<ff", *v) for v in p["uv"]), 34962), "componentType": 5126, "count": cnt, "type": "VEC2"},
             {"bufferView": add_view(b"".join(struct.pack("<H", i) for i in p["idx"]), 34963), "componentType": 5123, "count": len(p["idx"]), "type": "SCALAR"}]
         prims.append({"attributes": {"POSITION": a, "NORMAL": a + 1, "TEXCOORD_0": a + 2}, "indices": a + 3, "material": mat})
-    g = {"asset": {"version": "2.0", "generator": "ivao-stopbars"}, "scene": 0, "scenes": [{"nodes": [0]}],
+    g = {"asset": {"version": "2.0", "generator": "redbar"}, "scene": 0, "scenes": [{"nodes": [0]}],
          "nodes": nodes, "meshes": [{"primitives": prims}], "materials": materials,
          "accessors": accessors, "bufferViews": views, "buffers": [{"uri": f"{name}.bin", "byteLength": len(blob)}]}
     if any("extensions" in n for n in nodes):

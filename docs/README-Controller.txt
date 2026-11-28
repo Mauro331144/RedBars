@@ -1,4 +1,4 @@
-RedBar - Controller (for IVAO air traffic controllers)
+RedBar - Controller (for online air traffic controllers)
 =======================================================
 
 What it does
