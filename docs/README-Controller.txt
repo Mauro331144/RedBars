@@ -29,3 +29,4 @@ Troubleshooting
 
 Privacy: the server keeps your callsign only in memory while you are connected. Nothing is stored.
 Map data (c) OpenStreetMap contributors (ODbL). See LICENSE and THIRD-PARTY-NOTICES.txt.
+Support: support@lineupandwait.de or GitHub Issues (https://github.com/Mauro331144/RedBars/issues). Please attach the program's log file.

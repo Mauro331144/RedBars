@@ -27,7 +27,7 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 - [ ] **Du** Test des automatischen Karten-Imports mit einem Flughafen ohne Datei.
 - [ ] **Du** X-Plane 12 (`RedBar-XPlane.zip`) und MSFS 2020 testen, falls beides in Version 1 dabei sein soll (beides ungeprüft im echten Sim).
 - [x] IVAO: Nutzung von Aurora und öffentlicher Liste in Ordnung (Nutzer). Der Name IVAO soll nicht im Produktnamen/Paket auftauchen (entfernt; nur sachliche Hinweise bleiben).
-- [ ] **Du** Kontaktadresse festlegen (eigene Projekt-E-Mail, siehe unten) und in die Anleitung aufnehmen.
+- [x] Kontakt: support@lineupandwait.de plus GitHub Issues, in README, SECURITY und allen Anleitungen.
 - [x] Repository privat auf GitHub (Mauro331144/RedBars), erster Push erledigt; öffentlich stellen entscheidest du.
 
 ## Erledigt von mir
