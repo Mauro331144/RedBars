@@ -45,7 +45,7 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 - [x] Fehlerprotokoll/Stopbar-Liste Europa: `docs/STOPBARS-EUROPE.md`.
 
 ## Offen, kann ich später tun
-- [ ] Stopbar-Positionen gegen die AIP-Karten prüfen (nur Stichproben möglich; Daten sind ein OSM-Entwurf).
+- [ ] Stopbar-Positionen gegen die AIP-Karten prüfen. Stand: Der AIP-Text (EDDM AD 2.22/2.23) bestätigt Stopbars an CAT-II/III-Rollhalten, Kreuzungen und Abschnitten, nennt aber keine einzelnen Positionen; die stehen nur auf den Rollkarten (Bilder). Einzelpositionen daher nur per Sichtprüfung im Sim möglich (München: 27 Rollhalte vom Sim gelesen, 21 von 31 Stopbars darauf eingerastet). Daten bleiben ein OSM-Entwurf.
 - [ ] Erkennung „Flugzeug hat die Stopbar passiert" statt des 20-s-Timers.
 - [ ] Hold-Point-Auslese für X-Plane (nur aus Standard-Szenerie möglich; Payware-Szenerien sind tabu).
 - [ ] Italien/Griechenland/weitere Länder in der Stopbar-Liste (AIP-PDFs verschlüsselt).
