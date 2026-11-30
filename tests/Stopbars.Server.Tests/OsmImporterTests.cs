@@ -60,6 +60,16 @@ public class OsmImporterTests
         Assert.Equal(9, doc.RootElement.GetProperty("stopbars")[0].GetProperty("lights").GetArrayLength());   // 27 m / 3 m = 9 lamps
     }
 
+    [Theory]
+    [InlineData("-6")] [InlineData("0")] [InlineData("NaN")] [InlineData("abc")] [InlineData("1")]
+    public async Task NonsenseTaxiwayWidth_StillGivesAtLeastThreeLights(string width)
+    {
+        using var http = Client(q => (HttpStatusCode.OK, q.Contains("aerodrome") ? Centre : Data.Replace("\"width\":\"20\"", $"\"width\":\"{width}\"")), out _);
+        var r = await OsmImporter.ImportAsync("EDXX", http, CancellationToken.None, TimeSpan.Zero);
+        using var doc = JsonDocument.Parse(r.Json);
+        Assert.True(doc.RootElement.GetProperty("stopbars")[0].GetProperty("lights").GetArrayLength() >= 3);   // a bar without lamps would crash the clients
+    }
+
     [Fact]
     public async Task AirportWithoutHoldingPositions_GivesZeroStopbars()
     {

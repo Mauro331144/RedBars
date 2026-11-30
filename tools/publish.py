@@ -65,7 +65,7 @@ def main():
     if os.path.isdir(package):
         shutil.copytree(package, os.path.join(stage, "RedBar-Pilot", "package", "stopbars-lights"))
     assemble(server, "Stopbars.Server.exe", "RedBar Server.exe", os.path.join(stage, "RedBar-Server"),
-             "stopbars-server.json", {"url": "http://0.0.0.0:5080", "controllerToken": token, "graceSeconds": 30, "relightSeconds": 20, "dataDir": ""})
+             "stopbars-server.json", {"url": "http://0.0.0.0:5080", "controllerToken": "", "graceSeconds": 30, "relightSeconds": 20, "dataDir": ""})
     if a.linux_server:
         lin = publish("Stopbars.Server", "server-linux", "linux-x64")
         folder = os.path.join(stage, "RedBar-Server-Linux")

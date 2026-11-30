@@ -92,14 +92,14 @@ public sealed class ControllerCore(AuroraClient aurora, Uri server, string token
                 callsign = await aurora.GetCallsignAsync(ct);
                 controlled = await aurora.GetControlledAirportsAsync(ct);
             }
-            catch (Exception e) when (e is IOException or AuroraException) { LastError = e.Message; }
             catch (OperationCanceledException) { return; }
+            catch (Exception e) { LastError = e.Message; }   // any failure: keep polling, never end this loop silently
 
             var changed = callsign != Callsign;
             _controlled = controlled;
             AuroraConnected = callsign is not null;
             Callsign = callsign;
-            if (changed) _session?.Cancel(); // re-login with the new callsign (or log out)
+            if (changed) { try { _session?.Cancel(); } catch (ObjectDisposedException) { } } // re-login with the new callsign (or log out); the old session may already be disposed
             Changed?.Invoke();
             try { await Task.Delay(_poll, ct); } catch (OperationCanceledException) { return; }
         }
@@ -129,7 +129,7 @@ public sealed class ControllerCore(AuroraClient aurora, Uri server, string token
                     await Send(ws, new Auth(token, Callsign!) { Airport = airport });
                     await ReceiveLoop(ws, session.Token);
                 }
-                catch (Exception e) when (e is WebSocketException or IOException or OperationCanceledException) { LastError ??= e.Message; }
+                catch (Exception e) { LastError ??= e.Message; }   // any failure ends this session only; the loop reconnects on the next poll
                 finally
                 {
                     _ws = null; ServerConnected = LoggedIn = ControllerOnline = false;
@@ -143,7 +143,7 @@ public sealed class ControllerCore(AuroraClient aurora, Uri server, string token
 
     async Task ReceiveLoop(ClientWebSocket ws, CancellationToken ct)
     {
-        var buf = new byte[64 * 1024];
+        var buf = new byte[256 * 1024];
         while (ws.State == WebSocketState.Open)
         {
             var n = 0;
@@ -151,6 +151,7 @@ public sealed class ControllerCore(AuroraClient aurora, Uri server, string token
             do { r = await ws.ReceiveAsync(buf.AsMemory(n), ct); n += r.Count; }
             while (!r.EndOfMessage && r.MessageType != WebSocketMessageType.Close && n < buf.Length);
             if (r.MessageType == WebSocketMessageType.Close) return;
+            if (!r.EndOfMessage) throw new InvalidDataException("Server message too large.");   // never parse a truncated message
             try { Apply(Codec.Deserialize(Encoding.UTF8.GetString(buf, 0, n))); }
             catch (JsonException e) { LastError = e.Message; }
         }

@@ -60,7 +60,7 @@ public static class AirportSync
             foreach (var icao in doc.RootElement.EnumerateArray().Select(a => a.GetProperty("icao").GetString()).Where(i => ValidIcao(i) && !File.Exists(FilePath(dataDir, i!))).Select(i => i!))   // a server must not choose arbitrary file names
                 if (await EnsureAsync(icao, dataDir, server, null, ct) is null) added.Add(icao);
         }
-        catch (Exception e) when (!ct.IsCancellationRequested && e is HttpRequestException or JsonException or TaskCanceledException or IOException or UnauthorizedAccessException) { }
+        catch (Exception e) when (!ct.IsCancellationRequested && e is HttpRequestException or JsonException or TaskCanceledException or IOException or UnauthorizedAccessException or InvalidOperationException or KeyNotFoundException) { }
         return added;
     }
 
@@ -69,14 +69,31 @@ public static class AirportSync
 
     const int MaxFileBytes = 8 * 1024 * 1024;
 
+    /// <summary>Structure check so that a broken or hostile file can never be stored and then crash every client start. Null = fine.</summary>
+    public static string? Validate(JsonElement root, string icao)
+    {
+        const string bad = "The server sent a file that does not match the airport.";
+        if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("icao", out var id) || id.ValueKind != JsonValueKind.String || id.GetString() != icao
+            || !root.TryGetProperty("stopbars", out var bars) || bars.ValueKind != JsonValueKind.Array || bars.GetArrayLength() > 2000) return bad;
+        var ids = new HashSet<string>();
+        foreach (var b in bars.EnumerateArray())
+        {
+            if (b.ValueKind != JsonValueKind.Object || !b.TryGetProperty("id", out var bid) || bid.ValueKind != JsonValueKind.String || string.IsNullOrEmpty(bid.GetString())
+                || !ids.Add(bid.GetString()!) || !b.TryGetProperty("lights", out var ls) || ls.ValueKind != JsonValueKind.Array || ls.GetArrayLength() is 0 or > 200) return bad;
+            foreach (var l in ls.EnumerateArray())
+                if (l.ValueKind != JsonValueKind.Object || !l.TryGetProperty("lat", out var la) || !l.TryGetProperty("lon", out var lo)
+                    || la.ValueKind != JsonValueKind.Number || lo.ValueKind != JsonValueKind.Number || !la.TryGetDouble(out var lat) || !lo.TryGetDouble(out var lon) || Math.Abs(lat) > 90 || Math.Abs(lon) > 180) return bad;
+        }
+        return null;
+    }
+
     static async Task<string?> Save(string dataDir, string icao, HttpResponseMessage res, CancellationToken ct)
     {
         if (res.Content.Headers.ContentLength > MaxFileBytes) return "Airport file is too large.";
         var json = await res.Content.ReadAsStringAsync(ct);
         if (json.Length > MaxFileBytes) return "Airport file is too large.";
         using (var doc = JsonDocument.Parse(json))   // never store something that is not the airport asked for
-            if (!doc.RootElement.TryGetProperty("icao", out var id) || id.GetString() != icao || !doc.RootElement.TryGetProperty("stopbars", out _))
-                return "The server sent a file that does not match the airport.";
+            if (Validate(doc.RootElement, icao) is { } why) return why;
         Directory.CreateDirectory(dataDir);
         var tmp = FilePath(dataDir, icao) + ".tmp";
         await File.WriteAllTextAsync(tmp, json, ct);

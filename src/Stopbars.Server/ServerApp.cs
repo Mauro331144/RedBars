@@ -35,8 +35,15 @@ public static class ServerApp
         app.UseWebSockets(new WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(30) });   // pings detect dead connections
         // APP/CTR controllers lose an airport as soon as a more local position shows up on IVAO (checked every 30 s).
         var sweep = new PeriodicTimer(TimeSpan.FromSeconds(30));
-        _ = Task.Run(async () => { while (await sweep.WaitForNextTickAsync(app.Lifetime.ApplicationStopping)) hub.Reevaluate(); })
-            .ContinueWith(_ => { }, TaskScheduler.Default);
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                while (await sweep.WaitForNextTickAsync(app.Lifetime.ApplicationStopping))
+                    try { hub.Reevaluate(); } catch (Exception e) { Console.WriteLine($"Sweep failed (will retry): {e.Message}"); }   // one bad pass must not end the sweep for good
+            }
+            catch (OperationCanceledException) { }
+        });
         app.Map("/ws", ctx => Serve(ctx, hub));
         var started = DateTime.UtcNow;
         app.MapGet("/api/status", () => Results.Json(new { uptimeSeconds = (long)(DateTime.UtcNow - started).TotalSeconds, airports = hub.Status() },
@@ -76,14 +83,16 @@ public static class ServerApp
             if (!OsmImporter.ValidIcao(icao)) return Results.BadRequest("ICAO must be four letters.");
             if (Find(icao) is { } existing) return Results.File(Path.GetFullPath(existing), "application/json");
             if (options.GeneratedDir.Length == 0) return Results.Problem("Creating airports is switched off on this server.", statusCode: 503);
-            await gate.WaitAsync(ct);
+            // limit first, then queue: otherwise one client could line up many slow imports behind the single gate
+            var ip = ClientIp(req.HttpContext);
+            if (lastCreate.TryGetValue(ip, out var last) && DateTime.UtcNow - last < TimeSpan.FromSeconds(30))
+                return Results.Text("Please wait 30 seconds between creating airports.", statusCode: 429);
+            lastCreate[ip] = DateTime.UtcNow;
+            if (lastCreate.Count > 5000) foreach (var old in lastCreate.Where(x => DateTime.UtcNow - x.Value > TimeSpan.FromMinutes(1)).ToList()) lastCreate.TryRemove(old);   // keep the table small
+            if (!await gate.WaitAsync(TimeSpan.FromMinutes(2), ct)) return Results.Text("The server is busy creating other airports. Please try again later.", statusCode: 503);
             try
             {
                 if (Find(icao) is { } again) return Results.File(Path.GetFullPath(again), "application/json");   // created meanwhile by someone else
-                var ip = ClientIp(req.HttpContext);
-                if (lastCreate.TryGetValue(ip, out var last) && DateTime.UtcNow - last < TimeSpan.FromSeconds(30))
-                    return Results.Text("Please wait 30 seconds between creating airports.", statusCode: 429);
-                lastCreate[ip] = DateTime.UtcNow;
                 var r = await create(icao, ct);
                 if (r.Stopbars == 0) return Results.Text($"OpenStreetMap has no runway holding positions for {icao}.", statusCode: 422);
                 Directory.CreateDirectory(options.GeneratedDir);
@@ -95,7 +104,7 @@ public static class ServerApp
                 return Results.Content(r.Json, "application/json", statusCode: 201);
             }
             catch (InvalidOperationException e) { return Results.Text(e.Message, statusCode: 422); }
-            catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { return Results.Text($"Import failed: {e.Message}", statusCode: 502); }
+            catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { return Results.Text("Import failed: the map data source is not reachable right now. Please try again later.", statusCode: 502); }   // details stay out of the reply
             finally { gate.Release(); }
         });
     }
@@ -127,8 +136,16 @@ public static class ServerApp
         var peer = ctx.Connection.RemoteIpAddress;
         if (peer is not null && System.Net.IPAddress.IsLoopback(peer)
             && ctx.Request.Headers["X-Forwarded-For"].ToString().Split(',')[0].Trim() is { Length: > 0 and <= 45 } forwarded)
-            return forwarded;
-        return peer?.ToString() ?? "?";
+            return Normalize(forwarded);
+        return peer is null ? "?" : Normalize(peer.ToString());
+    }
+
+    /// <summary>IPv6 clients usually own a whole /64: count them as one address so rotating addresses does not dodge the limits.</summary>
+    static string Normalize(string ip)
+    {
+        if (!System.Net.IPAddress.TryParse(ip, out var a) || a.AddressFamily != System.Net.Sockets.AddressFamily.InterNetworkV6 || a.IsIPv4MappedToIPv6) return ip;
+        var b = a.GetAddressBytes(); Array.Clear(b, 8, 8);
+        return new System.Net.IPAddress(b).ToString() + "/64";
     }
 
     static async Task Serve(HttpContext ctx, Hub hub)
@@ -137,7 +154,7 @@ public static class ServerApp
         var ip = ClientIp(ctx);
         if (Connections.AddOrUpdate(ip, 1, (_, n) => n + 1) > MaxConnectionsPerIp) { Connections.AddOrUpdate(ip, 0, (_, n) => n - 1); ctx.Response.StatusCode = 429; return; }
         try { await ServeSocket(ctx, hub); }
-        finally { Connections.AddOrUpdate(ip, 0, (_, n) => n - 1); }
+        finally { if (Connections.AddOrUpdate(ip, 0, (_, n) => n - 1) <= 0) Connections.TryRemove(new KeyValuePair<string, int>(ip, 0)); }   // drop empty entries
     }
 
     static async Task ServeSocket(HttpContext ctx, Hub hub)

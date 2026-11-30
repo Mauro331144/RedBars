@@ -55,15 +55,17 @@ static std::string pstr(const char*& p) {
     if (*p == '"') ++p;
     return r;
 }
-static J pval(const char*& p) {
+static J pval(const char*& p, int depth = 0) {
     J j; ws(p);
+    if (!*p) return j;                                   // truncated input: never step past the terminator
+    if (depth > 32) { while (*p) ++p; return j; }        // absurd nesting (hostile input): stop parsing
     if (*p == '{') {
         j.t = J::Obj; ++p; ws(p);
-        while (*p && *p != '}') { ws(p); std::string k = pstr(p); ws(p); if (*p == ':') ++p; j.o[k] = pval(p); ws(p); if (*p == ',') ++p; ws(p); }
+        while (*p && *p != '}') { ws(p); std::string k = pstr(p); ws(p); if (*p == ':') ++p; j.o[k] = pval(p, depth + 1); ws(p); if (*p == ',') ++p; ws(p); }
         if (*p == '}') ++p;
     } else if (*p == '[') {
         j.t = J::Arr; ++p; ws(p);
-        while (*p && *p != ']') { j.a.push_back(pval(p)); ws(p); if (*p == ',') ++p; ws(p); }
+        while (*p && *p != ']') { j.a.push_back(pval(p, depth + 1)); ws(p); if (*p == ',') ++p; ws(p); }
         if (*p == ']') ++p;
     } else if (*p == '"') { j.t = J::Str; j.s = pstr(p); }
     else if (!strncmp(p, "true", 4)) { j.t = J::Bool; j.b = true; p += 4; }
@@ -91,14 +93,18 @@ static double distNm(double la1, double lo1, double la2, double lo2) {
     return 2 * 3440.065 * std::asin(std::sqrt(a));
 }
 
+static bool okCoord(double la, double lo) { return std::isfinite(la) && std::isfinite(lo) && std::fabs(la) <= 90 && std::fabs(lo) <= 180; }
 static bool parseAirport(const std::string& text, Airport& a) {
     J j = parseJson(text);
-    a = Airport(); a.icao = j["icao"].s; a.dataVersion = (int)j["dataVersion"].d;
+    a = Airport(); a.icao = j["icao"].s;
+    double dv = j["dataVersion"].d; a.dataVersion = (std::isfinite(dv) && std::fabs(dv) < 1e9) ? (int)dv : 0;
     double sl = 0, so = 0; int n = 0;
+    if (j["stopbars"].a.size() > 2000) return false;     // sanity limits against hostile or corrupt data
     for (auto& sb : j["stopbars"].a) {
-        Bar b; b.id = sb["id"].s; b.heading = sb["heading"].d;
+        Bar b; b.id = sb["id"].s; b.heading = std::isfinite(sb["heading"].d) ? sb["heading"].d : 0;
         double bl = 0, bo = 0;
-        for (auto& l : sb["lights"].a) { b.lights.push_back({ l["lat"].d, l["lon"].d }); bl += l["lat"].d; bo += l["lon"].d; sl += l["lat"].d; so += l["lon"].d; ++n; }
+        if (sb["lights"].a.size() > 200) return false;
+        for (auto& l : sb["lights"].a) { if (!okCoord(l["lat"].d, l["lon"].d)) return false; b.lights.push_back({ l["lat"].d, l["lon"].d }); bl += l["lat"].d; bo += l["lon"].d; sl += l["lat"].d; so += l["lon"].d; ++n; }
         if (!b.lights.empty()) {
             b.cLat = bl / b.lights.size(); b.cLon = bo / b.lights.size();
             for (auto& l : b.lights) b.halfWidthM = std::max(b.halfWidthM, distNm(b.cLat, b.cLon, l.lat, l.lon) * 1852);
@@ -115,7 +121,13 @@ static void loadAirports() {
     for (auto& f : fs::directory_iterator(fs::path(g_dir) / "airports", ec)) {
         if (f.path().extension() != ".json") continue;
         std::ifstream in(f.path()); std::stringstream ss; ss << in.rdbuf();
-        Airport a; if (parseAirport(ss.str(), a)) g_airports[a.icao] = a;
+        std::string stem = f.path().stem().string();
+        if (stem.size() != 4) continue;                  // e.g. _index.json
+        Airport a;
+        if (parseAirport(ss.str(), a)) g_airports[a.icao] = a;
+        else if (a.icao.size() != 4) {                   // no valid airport at all (truncated or corrupt cache): the sync thread downloads it again
+            logmsg("Removing unreadable airport file " + f.path().filename().string()); in.close(); std::error_code rc; fs::remove(f.path(), rc);
+        }                                                // (a valid airport with no stopbars is simply not used)
     }
     logmsg("Loaded " + std::to_string(g_airports.size()) + " airports");
 }
@@ -170,7 +182,7 @@ public:
         Url u; if (!parseUrl(url, u)) return false;
         ses = WinHttpOpen(L"redbar-xplane", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, nullptr, nullptr, 0);
         if (!ses) return false;
-        WinHttpSetTimeouts(ses, 10000, 10000, 10000, 10000);
+        WinHttpSetTimeouts(ses, 10000, 10000, 10000, 0);   // no receive timeout: an idle but healthy socket must not be treated as lost (abort() ends the wait)
         con = WinHttpConnect(ses, u.host.c_str(), u.port, 0);
         HINTERNET req = con ? WinHttpOpenRequest(con, L"GET", u.path.c_str(), nullptr, nullptr, nullptr, u.tls ? WINHTTP_FLAG_SECURE : 0) : nullptr;
         bool ok = req && WinHttpSetOption(req, WINHTTP_OPTION_UPGRADE_TO_WEB_SOCKET, nullptr, 0)
@@ -237,7 +249,9 @@ static void worker() {
             { std::lock_guard<std::mutex> l(g_mx); if (g_target != target) break; }
             std::string m; int r = c.recvText(m);
             if (r < 0) break;
-            std::lock_guard<std::mutex> l(g_mx); g_inbox.push_back(m);
+            std::lock_guard<std::mutex> l(g_mx);
+            if (g_inbox.size() >= 1000) { g_inbox.clear(); break; }   // flood: drop everything and reconnect for a fresh snapshot
+            g_inbox.push_back(m);
         }
         { std::lock_guard<std::mutex> l(g_cm); g_cur = nullptr; }
         g_connected = false; ++g_epoch; c.close();
@@ -262,7 +276,11 @@ static void syncWorker() {
                 std::string body; Airport a;
                 if (httpGet(base + "api/airports/" + icao, body) != 200 || !parseAirport(body, a) || a.icao != icao) continue;
                 std::error_code ec; fs::create_directories(file.parent_path(), ec);
-                { std::ofstream out(file, std::ios::binary); out << body; }
+                {   // write to a temp file first so a crash never leaves a truncated airport file
+                    fs::path tmp = file; tmp += ".tmp";
+                    { std::ofstream out(tmp, std::ios::binary); out << body; }
+                    fs::rename(tmp, file, ec); if (ec) { fs::remove(tmp, ec); continue; }
+                }
                 { std::lock_guard<std::mutex> l(g_mx); g_pending.push_back(a); }
                 logmsg("New airport from the server: " + icao);
             }
@@ -295,6 +313,7 @@ static void place(const Bar& b, XPLMObjectRef obj, std::vector<XPLMInstanceRef>&
         if (XPLMProbeTerrainXYZ(g_probe, (float)x, (float)y, (float)z, &info) == xplm_ProbeHitTerrain) y = info.locationY;
         const char* none[1] = { nullptr };
         XPLMInstanceRef inst = XPLMCreateInstance(obj, none);
+        if (!inst) continue;
         XPLMDrawInfo_t d{}; d.structSize = sizeof d; d.x = (float)x; d.y = (float)y; d.z = (float)z;
         d.heading = (float)std::fmod(b.heading + g_headingOffset + 360, 360);
         XPLMInstanceSetPosition(inst, &d, nullptr);
@@ -325,9 +344,11 @@ static void handle(const std::string& raw) {
     if (type == "snapshot") {
         g_state.clear();
         for (auto& e : j["stopbars"].a) g_state[e["id"].s] = e["state"].s == "on";
-        g_seq = (long long)j["seq"].d; g_haveSnapshot = true;
+        double sq = j["seq"].d; if (!std::isfinite(sq) || std::fabs(sq) > 9e15) return;
+        g_seq = (long long)sq; g_haveSnapshot = true;
     } else if (type == "stopbar_state") {
-        long long q = (long long)j["seq"].d; if (q <= g_seq) return;   // stale
+        double sq = j["seq"].d; if (!std::isfinite(sq) || std::fabs(sq) > 9e15) return;
+        long long q = (long long)sq; if (q <= g_seq) return;   // stale
         g_seq = q; g_state[j["stopbarId"].s] = j["state"].s == "on";
     } else if (type == "error") logmsg("Server error: " + j["code"].s + " " + j["text"].s);
 }

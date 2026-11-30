@@ -73,14 +73,16 @@ sealed class MsfsSimulator(Action<string> log, bool verbose = false) : ISimulato
             // The fixtures stay while the airport is active, so a switched-off bar still shows its (dark) lamps.
             if (!_base.ContainsKey(bar.Id))
             {
-                var fixtures = _base[bar.Id] = [];   // registered first so a half-created bar is cleaned up later
-                fixtures.AddRange(await Spawn(c, BaseTitle, bar, alt, ct));
+                var fixtures = _base[bar.Id] = [];
+                try { await Spawn(c, BaseTitle, bar, alt, fixtures, ct); }
+                catch { _base.Remove(bar.Id); throw; }   // Spawn removed what it created: the next call tries the whole bar again
                 log($"Stopbar {bar.Id}: {fixtures.Count} fixtures placed");
             }
             if (lit && !_lit.ContainsKey(bar.Id))
             {
                 var objs = _lit[bar.Id] = [];
-                objs.AddRange(await Spawn(c, await LitTitleAsync(c, ct), bar, alt, ct));     // all lamps requested at once, so the bar switches on together
+                try { await Spawn(c, await LitTitleAsync(c, ct), bar, alt, objs, ct); }     // all lamps requested at once, so the bar switches on together
+                catch { _lit.Remove(bar.Id); throw; }
                 log($"Stopbar {bar.Id}: {objs.Count} lights ON");
                 if (verbose) await ProbeAsync(c, bar.Id, objs, ct);
             }
@@ -120,10 +122,21 @@ sealed class MsfsSimulator(Action<string> log, bool verbose = false) : ISimulato
         catch (Exception e) when (e is not OperationCanceledException) { return day; }   // time unknown: the brighter one is safer (night lamps are barely visible by day)
     }
 
-    Task<SimObject[]> Spawn(SimConnectClient c, string title, StopbarGeometry bar, double altitudeFeet, CancellationToken ct) =>
-        Task.WhenAll(bar.Lights.Select(l => c.AIObjects.CreateObjectAsync(title,
-            new SimConnectDataInitPosition { Latitude = l.Lat, Longitude = l.Lon, Altitude = altitudeFeet, Heading = (bar.Heading + HeadingOffset + 360) % 360, OnGround = 1 },
-            bar.Id, ct)));
+    /// <summary>Creates every lamp of a bar. If one fails, the ones that were created are removed again (all or nothing) and the error is rethrown.</summary>
+    async Task Spawn(SimConnectClient c, string title, StopbarGeometry bar, double altitudeFeet, List<SimObject> into, CancellationToken ct)
+    {
+        var tasks = bar.Lights.Select(l => c.AIObjects.CreateObjectAsync(title,
+            new SimConnectDataInitPosition { Latitude = l.Lat, Longitude = l.Lon, Altitude = altitudeFeet, Heading = ((bar.Heading + HeadingOffset) % 360 + 360) % 360, OnGround = 1 },
+            bar.Id, ct)).ToList();
+        try { await Task.WhenAll(tasks); }
+        catch
+        {
+            foreach (var t in tasks.Where(t => t.IsCompletedSuccessfully))
+                try { await c.AIObjects.RemoveObjectAsync(t.Result, CancellationToken.None); } catch { /* best effort */ }
+            throw;
+        }
+        into.AddRange(tasks.Select(t => t.Result));
+    }
 
     /// <summary>Debug aid: checks after a moment whether the simulator still knows the objects (it may delete them on its own).</summary>
     async Task ProbeAsync(SimConnectClient c, string id, List<SimObject> objs, CancellationToken ct)

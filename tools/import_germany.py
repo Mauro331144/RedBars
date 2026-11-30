@@ -19,12 +19,15 @@ VERIFIED = {  # airport -> source
 ASSUMED = ["EDDH", "EDDL", "EDDK", "EDDS", "EDDV", "EDDW", "EDDP", "EDDC", "EDDG", "EDLW", "EDLP", "EDFH"]
 
 
-def main(only):
+def main(only, force=False):
     os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     os.makedirs("data/airports", exist_ok=True)
     index_path = "data/airports/_index.json"
     index = json.load(open(index_path, encoding="utf-8")) if os.path.exists(index_path) else {}
     for icao in only or (list(VERIFIED) + ASSUMED):
+        if os.path.exists(f"data/airports/{icao}.json") and not force:
+            print(f"== {icao}: file exists (reviewed data is never overwritten; use --force to re-import)", flush=True)
+            continue
         started = time.time()
         print(f"== {icao}", flush=True)
         try:
@@ -47,4 +50,4 @@ def main(only):
 
 
 if __name__ == "__main__":
-    main([a.upper() for a in sys.argv[1:]])
+    main([a.upper() for a in sys.argv[1:] if a != "--force"], force="--force" in sys.argv[1:])

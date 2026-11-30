@@ -65,7 +65,8 @@ public static class OsmImporter
             var u = n!.Value.U;
             if ((rn.Q.X - p.X) * u.X + (rn.Q.Y - p.Y) * u.Y < 0) u = new P(-u.X, -u.Y);   // heading points from the taxiway towards the runway
             var width = tw.Tags.TryGetValue("width", out var ws) && double.TryParse(ws.Split(' ')[0].Replace(',', '.'), inv, out var wv) ? wv : DefaultWidth;
-            width = Math.Min(width, MaxWidth);                                            // OSM width tags are sometimes wrong
+            if (!double.IsFinite(width)) width = DefaultWidth;
+            width = Math.Clamp(width, 6, MaxWidth);                                       // OSM width tags are sometimes wrong (negative, zero, NaN): never produce a bar without lights
             var count = (int)(width / Spacing);
             var bx = p.X - u.X * Offset; var by = p.Y - u.Y * Offset;
             var side = new P(-u.Y, u.X);
@@ -76,6 +77,8 @@ public static class OsmImporter
                 lights.Add(new { lat = Math.Round(la, 7), lon = Math.Round(lo, 7) });
             }
             var baseId = h.Tags.GetValueOrDefault("ref") is { Length: > 0 } r ? r : tw.Tags.GetValueOrDefault("ref") is { Length: > 0 } tr ? tr : $"HP{h.Id}";
+            baseId = new string(baseId.Where(ch => char.IsAsciiLetterOrDigit(ch) || ch is '-' or '_' or '.').Take(16).ToArray());   // the ref tag is editable by anyone on OSM
+            if (baseId.Length == 0) baseId = $"HP{h.Id}";
             var id = baseId; var k = 1;
             while (!used.Add(id)) id = $"{baseId}-{++k}";                                // several holding points may share a ref: L10, L10-2, ...
             var heading = Math.Round((Math.Atan2(u.X, u.Y) * 180 / Math.PI + 360) % 360, 1);

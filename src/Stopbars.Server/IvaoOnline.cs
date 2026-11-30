@@ -31,7 +31,7 @@ public sealed class IvaoOnline
                 _snap = new Snapshot(set, DateTime.UtcNow);
                 onUpdated();
             }
-            catch (Exception e) when (e is HttpRequestException or JsonException or KeyNotFoundException or TaskCanceledException && !ct.IsCancellationRequested)
+            catch (Exception e) when (!ct.IsCancellationRequested)   // any failure (also unexpected JSON shapes): keep polling, never end this loop
             {
                 Console.WriteLine($"IVAO online list not available: {e.Message}");
             }

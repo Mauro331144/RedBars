@@ -216,6 +216,8 @@ public sealed partial class Hub(ServerOptions opt)
         { c.Send(Err(icao, "unauthorized", "Only an authenticated controller of this airport may switch stopbars.")); return; }
         if (!r.Ids.Contains(s.StopbarId))
         { c.Send(Err(icao, "unknown_stopbar", $"Unknown stopbar {s.StopbarId}.")); return; }
+        if (s.State is not (StopbarState.On or StopbarState.Off))   // JSON numbers are accepted as enum values: never broadcast an undefined state
+        { c.Send(Err(icao, "bad_message", "State must be \"on\" or \"off\".")); return; }
         if (Effective(r, s.StopbarId) == s.State) return;
         if (s.State == StopbarState.Off) { r.Released.Add(s.StopbarId); ScheduleRelight(icao, r, s.StopbarId); }
         else { r.Released.Remove(s.StopbarId); CancelRelight(r, s.StopbarId); }

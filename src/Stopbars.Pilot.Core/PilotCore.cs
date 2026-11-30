@@ -148,7 +148,7 @@ public sealed class PilotCore(ISimulator sim, Uri server, IReadOnlyDictionary<st
             await Send(ws, new Hello(Role.Pilot, AppInfo.Version) { Airport = airport.Icao }, ct);
             await Send(ws, new Subscribe { Airport = airport.Icao }, ct);
             long seq = -1;
-            var buf = new byte[64 * 1024];
+            var buf = new byte[256 * 1024];
             while (ws.State == WebSocketState.Open)
             {
                 var n = 0;
@@ -156,6 +156,7 @@ public sealed class PilotCore(ISimulator sim, Uri server, IReadOnlyDictionary<st
                 do { r = await ws.ReceiveAsync(buf.AsMemory(n), ct); n += r.Count; }
                 while (!r.EndOfMessage && r.MessageType != WebSocketMessageType.Close && n < buf.Length);
                 if (r.MessageType == WebSocketMessageType.Close) break;
+                if (!r.EndOfMessage) throw new InvalidDataException("Server message too large.");   // never parse a truncated message
                 Message m;
                 try { m = Codec.Deserialize(Encoding.UTF8.GetString(buf, 0, n)); }
                 catch (JsonException e) { _log($"Ignoring unreadable message: {e.Message}"); continue; }
