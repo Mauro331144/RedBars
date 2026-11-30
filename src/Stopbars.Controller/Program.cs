@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -71,6 +72,13 @@ sealed class StopbarsApp(ControllerCore core, string dataDir, Uri serverUri) : A
         var scroll = new ScrollViewer { Content = groups, Margin = new Thickness(14) };
         var bodyGrid = new Grid();
         bodyGrid.Children.Add(scroll);
+        // empty state: say why there is nothing to show instead of leaving a blank panel
+        var empty = new TextBlock
+        {
+            TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, Foreground = Ui.Muted, FontSize = 14, MaxWidth = 520,
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false,
+        };
+        bodyGrid.Children.Add(empty);
         var body = new Border { Margin = new Thickness(20, 0, 20, 20), Background = Ui.Surface, BorderBrush = Ui.Border, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), ClipToBounds = true, Child = bodyGrid };
 
         var tiles = new Dictionary<string, Tile>();
@@ -126,12 +134,19 @@ sealed class StopbarsApp(ControllerCore core, string dataDir, Uri serverUri) : A
                 };
                 ToolTip.SetTip(boxTile, id);
                 var captured = id;
-                boxTile.PointerReleased += async (_, _) =>
+                async Task Toggle()
                 {
                     if (!core.CanSwitch) return;
                     var on = core.Stopbars.GetValueOrDefault(captured) == StopbarState.On;
                     await core.SetStopbarAsync(captured, on ? StopbarState.Off : StopbarState.On);
-                };
+                }
+                boxTile.PointerReleased += async (_, _) => await Toggle();
+                // keyboard and screen reader access: focusable, Enter/Space switches, visible focus ring
+                boxTile.Focusable = true;
+                boxTile.KeyDown += async (_, e) => { if (e.Key is Key.Enter or Key.Space) { e.Handled = true; await Toggle(); } };
+                boxTile.GotFocus += (_, _) => boxTile.BorderBrush = Ui.Accent;
+                boxTile.LostFocus += (_, _) => boxTile.BorderBrush = Ui.Border;
+                AutomationProperties.SetControlTypeOverride(boxTile, Avalonia.Automation.Peers.AutomationControlType.Button);
                 tiles[id] = new Tile(id, runway, boxTile, strip, sub);
                 g.Wrap.Children.Add(boxTile);
             }
@@ -166,6 +181,7 @@ sealed class StopbarsApp(ControllerCore core, string dataDir, Uri serverUri) : A
                 t.Sub.Text = on ? "ON" : $"RELEASED {(rel is { } r ? $"{(int)r.TotalSeconds} s" : "")}".Trim();
                 t.Sub.Foreground = on ? Ui.Red : Ui.Green;
                 t.Box.Opacity = core.CanSwitch ? 1.0 : 0.5;
+                AutomationProperties.SetName(t.Box, $"Stopbar {id}, {(on ? "on" : "released")}");
                 t.Box.IsVisible = (filter.Length == 0 || id.Contains(filter, StringComparison.OrdinalIgnoreCase)) && (onlyReleased.IsChecked != true || !on);
             }
             foreach (var (runway, g) in groupHeaders)
@@ -175,6 +191,11 @@ sealed class StopbarsApp(ControllerCore core, string dataDir, Uri serverUri) : A
                 g.Box.IsVisible = members.Any(t => t.Box.IsVisible);
             }
             total.Set(tiles.Count); onStat.Set(tiles.Count - released); relStat.Set(released);
+            empty.IsVisible = tiles.Count == 0 && mapView is null;
+            empty.Text = core.Callsign is null ? "Waiting for Aurora. Log in to Aurora as a TWR, GND, APP or CTR position and RedBar picks up your callsign by itself."
+                : !core.ServerConnected ? "Connecting to the RedBar server…"
+                : core.LoggedIn ? $"{core.Airport} has no stopbars in RedBar's data (its AIP lists none, or none are mapped). Nothing to switch here."
+                : "Waiting for the stopbar list of the airport…";
             mapView?.Redraw();
         }
 
@@ -189,7 +210,7 @@ sealed class StopbarsApp(ControllerCore core, string dataDir, Uri serverUri) : A
 
         var window = new Window
         {
-            Title = "RedBar – Controller", Width = 1060, Height = 760, MinWidth = 560, Background = Ui.Bg,
+            Title = "RedBar – Controller", Width = 1060, Height = 760, MinWidth = 960, MinHeight = 480, Background = Ui.Bg,
             Content = new DockPanel { Children = { Ui.Top(bar), Ui.Top(hintBox), Ui.Top(toolbar), Ui.Top(legend), body } },
         };
         Refresh();

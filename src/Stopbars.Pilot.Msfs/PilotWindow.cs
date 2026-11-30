@@ -17,7 +17,7 @@ sealed class PilotWindow : Window
     public PilotWindow(PilotCore? core, string server, int airportCount)
     {
         Title = "RedBar – Pilot";
-        Width = 760; Height = 640; MinWidth = 520; MinHeight = 420; Background = Ui.Bg;
+        Width = 780; Height = 640; MinWidth = 720; MinHeight = 420; Background = Ui.Bg;
 
         var sim = new Ui.Pill(); var srv = new Ui.Pill(); var ground = new Ui.Pill();
         var bar = Ui.AppBar("RedBar", out var sub, new StackPanel { Orientation = Orientation.Horizontal, Children = { sim, ground, srv } });
@@ -40,6 +40,7 @@ sealed class PilotWindow : Window
         });
 
         var list = new ListBox { ItemsSource = _lines, Background = Brushes.Transparent, FontFamily = Ui.Mono, FontSize = 12, Padding = new Thickness(0) };
+        Avalonia.Automation.AutomationProperties.SetName(list, "Program log");
         var log = Ui.Card(new DockPanel { Children = { Ui.Top(new Border { Margin = new Thickness(0, 0, 0, 8), Child = Ui.Caption("Log") }), list } }, 12);
 
         Content = new DockPanel
