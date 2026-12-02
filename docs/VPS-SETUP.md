@@ -23,8 +23,8 @@ chmod +x Stopbars.Server && chown -R stopbars:stopbars /opt/stopbars
 The settings are in `/opt/stopbars/stopbars-server.json` (see `docs/README-Server.txt`). Leave `controllerToken` empty in operation.
 
 ## 3. Service, HTTPS and hardening (one command from your PC)
-`python tools/setup_tls.py <name> [more names]` installs the hardened systemd unit (`deploy/redbar.service`), writes the Caddyfile
-(`deploy/Caddyfile.template`), reloads Caddy and starts the server. It rolls back the unit if the server does not start. Prerequisites and
+`python tools/setup_tls.py <name> [more names]` installs the hardened systemd unit (`deploy/redbar.service`), writes `/etc/caddy/sites/redbar.caddy`
+(`deploy/Caddyfile.template`), adds the line `import /etc/caddy/sites/*.caddy` to the shared Caddyfile if missing (it never overwrites that file, because other projects share the server), reloads Caddy (never restarts it) and starts the server. It rolls back the unit if the server does not start. Prerequisites and
 what to do for the name: `docs/ENCRYPTION-SETUP.md`.
 
 ## 4. Updates

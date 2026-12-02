@@ -1,4 +1,5 @@
-"""Sets up HTTPS/WSS on the VPS: writes the Caddyfile for the given name(s), installs the hardened systemd unit, reloads both.
+"""Sets up HTTPS/WSS on the VPS: writes /etc/caddy/sites/redbar.caddy for the given name(s) (the shared main Caddyfile is only
+given one import line, never overwritten), installs the hardened systemd unit, reloads both (Caddy: reload, never restart).
 
     python tools/setup_tls.py redbar.duckdns.org [other.name ...] [--host root@SERVER_IP] [--key ~/.ssh/stopbars_deploy] [--dry-run]
 
@@ -37,19 +38,35 @@ def main():
     caddy = open(os.path.join(ROOT, "deploy", "Caddyfile.template"), encoding="utf-8").read().replace("{NAMES}", ", ".join(names))
     unit = open(os.path.join(ROOT, "deploy", "redbar.service"), encoding="utf-8").read()
     if a.dry_run:
-        print("--- /etc/caddy/Caddyfile ---\n" + caddy + "\n--- /etc/systemd/system/stopbars.service ---\n" + unit)
+        print("--- /etc/caddy/sites/redbar.caddy ---\n" + caddy + "\n--- /etc/systemd/system/stopbars.service ---\n" + unit)
         return
     ssh = ["ssh", "-i", a.key, "-o", "BatchMode=yes", a.host]
     with tempfile.TemporaryDirectory() as tmp:
         open(os.path.join(tmp, "Caddyfile"), "w", newline="\n", encoding="utf-8").write(caddy)
         open(os.path.join(tmp, "stopbars.service"), "w", newline="\n", encoding="utf-8").write(unit)
         run(["scp", "-i", a.key, "-o", "BatchMode=yes", os.path.join(tmp, "Caddyfile"), os.path.join(tmp, "stopbars.service"), f"{a.host}:/tmp/"])
+    # The server is shared with another project: /etc/caddy/Caddyfile is never overwritten. Only our own file
+    # /etc/caddy/sites/redbar.caddy is written, and the line "import /etc/caddy/sites/*.caddy" is appended to the main file if missing.
     remote = r"""set -u
-cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.bak 2>/dev/null || true
+IMPORT='import /etc/caddy/sites/*.caddy'
+MAIN=/etc/caddy/Caddyfile
+SITE=/etc/caddy/sites/redbar.caddy
+mkdir -p /etc/caddy/sites
+cp "$MAIN" "$MAIN.redbar-bak" 2>/dev/null || true
+cp "$SITE" "$SITE.bak" 2>/dev/null || true
 cp /etc/systemd/system/stopbars.service /etc/systemd/system/stopbars.service.bak 2>/dev/null || true
-caddy validate --config /tmp/Caddyfile --adapter caddyfile || { echo "Caddyfile invalid, nothing changed"; exit 1; }
+restore_caddy() {
+  [ -f "$SITE.bak" ] && cp "$SITE.bak" "$SITE" || rm -f "$SITE"
+  [ -f "$MAIN.redbar-bak" ] && cp "$MAIN.redbar-bak" "$MAIN"
+}
+cp /tmp/Caddyfile "$SITE"
+grep -qxF "$IMPORT" "$MAIN" || printf '\n%s\n' "$IMPORT" >> "$MAIN"
+if ! caddy validate --config "$MAIN" --adapter caddyfile; then
+  echo "Caddy configuration invalid (is the old RedBar block still inside $MAIN? then move it out first): restoring, nothing changed"
+  restore_caddy
+  exit 1
+fi
 mkdir -p /opt/stopbars/.net && chown stopbars:stopbars /opt/stopbars/.net
-cp /tmp/Caddyfile /etc/caddy/Caddyfile
 cp /tmp/stopbars.service /etc/systemd/system/stopbars.service
 systemctl daemon-reload
 systemctl restart stopbars
@@ -61,9 +78,15 @@ if ! systemctl is-active --quiet stopbars; then
   journalctl -u stopbars -n 15 --no-pager | cut -c1-200
   exit 1
 fi
-systemctl reload caddy || systemctl restart caddy
+if ! systemctl reload caddy; then   # never "restart": it would drop the other project's site as well
+  echo "caddy reload failed: restoring the previous Caddy files"
+  restore_caddy
+  systemctl reload caddy || true
+  exit 1
+fi
 sleep 2
 systemctl is-active stopbars caddy
+echo "check the other project's site too after every change to the shared Caddy configuration"
 """
     run(ssh + [remote.replace(chr(13), "")])
     for n in names:
