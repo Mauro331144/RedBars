@@ -59,13 +59,19 @@ restore_caddy() {
   [ -f "$SITE.bak" ] && cp "$SITE.bak" "$SITE" || rm -f "$SITE"
   [ -f "$MAIN.redbar-bak" ] && cp "$MAIN.redbar-bak" "$MAIN"
 }
-cp /tmp/Caddyfile "$SITE"
-grep -qxF "$IMPORT" "$MAIN" || printf '\n%s\n' "$IMPORT" >> "$MAIN"
-if ! caddy validate --config "$MAIN" --adapter caddyfile; then
-  echo "Caddy configuration invalid (is the old RedBar block still inside $MAIN? then move it out first): restoring, nothing changed"
-  restore_caddy
+# Validate a copy first: nothing live is touched until the complete configuration (main file + all site files) is valid.
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+mkdir "$T/sites"
+for f in /etc/caddy/sites/*.caddy; do [ -f "$f" ] && [ "$f" != "$SITE" ] && cp "$f" "$T/sites/"; done
+cp /tmp/Caddyfile "$T/sites/redbar.caddy"
+sed "s|/etc/caddy/sites/|$T/sites/|g" "$MAIN" > "$T/Caddyfile"
+grep -qxF "import $T/sites/*.caddy" "$T/Caddyfile" || printf '\nimport %s/sites/*.caddy\n' "$T" >> "$T/Caddyfile"
+if ! caddy validate --config "$T/Caddyfile" --adapter caddyfile; then
+  echo "Caddy configuration invalid (is the old RedBar block still inside $MAIN? then move it out first): nothing changed"
   exit 1
 fi
+cp /tmp/Caddyfile "$SITE"
+grep -qxF "$IMPORT" "$MAIN" || printf '\n%s\n' "$IMPORT" >> "$MAIN"
 mkdir -p /opt/stopbars/.net && chown stopbars:stopbars /opt/stopbars/.net
 cp /tmp/stopbars.service /etc/systemd/system/stopbars.service
 systemctl daemon-reload
