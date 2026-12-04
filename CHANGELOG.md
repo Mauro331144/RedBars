@@ -11,6 +11,7 @@
 - 110+ automated tests, including malformed-input, abuse and importer tests.
 - Hardening after an independent code review: JSON parser limits in the X-Plane plugin, validation of downloaded airport files, no lamp-less stopbars from odd OSM widths, all-or-nothing lamp spawning, no silent loop failures, rollback on failed server updates.
 - Interface pass: status page with airport search, "controlled only" filter, legend, loading/empty/offline states and screen-reader labels; controller shows why it is empty and its stopbar tiles work with the keyboard; sensible minimum window sizes.
+- Status page redesigned: airports grouped by country, lamp rows per airport, monospace ICAO and UTC times, light/dark, mobile layout.
 - Airport data for 20+ airports in Germany and the European airports whose AIP states stopbars (`docs/STOPBARS-EUROPE.md`).
 
 ## 0.1.0 - internal prototype
