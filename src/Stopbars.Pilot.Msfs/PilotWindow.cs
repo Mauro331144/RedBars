@@ -39,7 +39,11 @@ sealed class PilotWindow : Window
             },
         });
 
-        var list = new ListBox { ItemsSource = _lines, Background = Brushes.Transparent, FontFamily = Ui.Mono, FontSize = 12, Padding = new Thickness(0) };
+        var list = new ListBox
+        {
+            ItemsSource = _lines, Background = Brushes.Transparent, FontFamily = Ui.Mono, FontSize = 12, Padding = new Thickness(0),
+            ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>((s, _) => new TextBlock { Text = s, TextWrapping = TextWrapping.Wrap }),   // long lines wrap instead of being cut off
+        };
         Avalonia.Automation.AutomationProperties.SetName(list, "Program log");
         var log = Ui.Card(new DockPanel { Children = { Ui.Top(new Border { Margin = new Thickness(0, 0, 0, 8), Child = Ui.Caption("Log") }), list } }, 12);
 
@@ -54,7 +58,14 @@ sealed class PilotWindow : Window
 
         void Refresh()
         {
-            if (core is null) { sim.Set("Diagnostic mode", true); srv.Set("No server (diagnostic)", true, warn: true); ground.Set("–", true, warn: true); return; }
+            if (core is null)
+            {
+                sim.Set("Diagnostic mode", true); srv.Set("No server (diagnostic)", true, warn: true);
+                ground.IsVisible = false;   // no ground state without the live core
+                state.Text = "Diagnostic mode: the lamps of one airport toggle every 10 s without a server. Close the window to stop.";
+                near.Set("–"); lit.Set("–"); total.Set("–");
+                return;
+            }
             sim.Set(core.SimConnected ? "Simulator connected" : "Waiting for the simulator", core.SimConnected, warn: true);
             ground.Set(core.OnGround ? "On the ground" : "Not on the ground", core.OnGround, warn: true);
             srv.Set(core.ServerConnected ? "Server connected" : "Server idle", core.ServerConnected, warn: true);
