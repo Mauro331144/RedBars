@@ -38,7 +38,7 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 - [x] Alle Stopbar-Flughäfen Europas importiert, soweit OSM Rollhalte hat (Import läuft, siehe `data/airports/_index.json`, Quellen in `docs/STOPBARS-EUROPE.md`).
 - [x] X-Plane-Plugin auf Stand der MSFS-Version: 400-m-Filter, Gehäuse plus rotes Licht, Lampen-Ausrichtung, automatischer Download neuer Flughäfen, Statusfenster, `wss://` über WinHTTP. Getestet mit Prüfstand gegen den echten Server.
 - [x] MSFS 2020: Installer findet die 2020-Community-Ordner (Steam und Store), gleiche Pakete und SimConnect-Weg. Ungetestet.
-- [x] Server-Härtung: systemd-Unit mit Sandbox (`deploy/redbar.service`), Caddy-Vorlage (`deploy/Caddyfile.template`), `tools/setup_tls.py` mit Rollback (noch nicht auf der VPS eingespielt).
+- [x] Server-Härtung: systemd-Unit mit Sandbox (`deploy/redbar.service`), Caddy-Vorlage (`deploy/Caddyfile.template`), `tools/setup_tls.py` mit Rollback (am 2026-12-04 auf der VPS eingespielt: Caddy valid, beide Hosts 200).
 - [x] Missbrauchsschutz: max. 40 Verbindungen pro Adresse, max. 50 Nachrichten pro Sekunde, ein neuer Flughafen pro Adresse alle 30 s, Nachrichten max. 16 KB.
 - [x] Logdateien neben den Programmen (`RedBar-Pilot.log`, `RedBar-Controller.log`), Versionsprüfung beim Start (`/api/version`).
 - [x] Anleitungen (Pilot, Controller, X-Plane, Server), MIT-Lizenz, Drittanbieter-Hinweise (inkl. OpenStreetMap ODbL), Haftungs- und Datenschutzhinweise in den Anleitungen.
