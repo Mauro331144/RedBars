@@ -2,6 +2,11 @@
 
 Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 
+## Umfang Version 1 (Entscheidung 2026-12-08): nur MSFS 2024
+- MSFS 2020 und X-Plane 12 gehören **nicht** zu Version 1 (kein Testzugang). Doku sagt das (README, README-Pilot, CHANGELOG); `RedBar-XPlane.zip` wird nicht veröffentlicht.
+- Für Version 1 bleiben offen: (1) München-Test in MSFS 2024 mit Mock-Lotse, (2) Test mit echtem Aurora, (3) Test des Karten-Imports, (4) Pilot-Fenster-Zustände im echten Sim ansehen, (5) alten SSH-Schlüssel `stopbars-deploy` entfernen lassen (Relay-Claude), (6) vor dem Öffentlichmachen: Namen `RedBars`/`RedBar`, `.xml.user` aus dem Tracking, Adresse für Feature-Requests, Entscheidung öffentlich.
+- Punkte zu X-Plane und MSFS 2020 unten sind damit **zurückgestellt**, nicht blockierend.
+
 ## Entscheidungen (getroffen)
 - [x] Name: **RedBar** (ohne IVAO im Namen; Entscheidung vom 2026-11-27). Prüfe vor dem Release selbst, ob der Name als Domain/GitHub-Name frei ist.
 - [x] Lotsen-Login über IVAOs öffentliche Online-Liste (TWR, GND, APP, CTR); APP nur ohne TWR/GND, CTR nur ohne TWR/GND/APP online. Kein Token mehr in den Paketen.
@@ -25,7 +30,7 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 - [ ] **Du** München-Test: Lampen aus dem Cockpit/von außen sichtbar, rot mit Mock-Lotse (`EDDM_TWR`), Schalten im Controller, 20-s-Relight, 400-m-Filter. Ergebnis an mich (Ausrichtung `lampHeadingOffset`, Helligkeit `lampBrightness`/`dayLampLevel`).
 - [ ] **Du** Test mit echtem Aurora: Rufzeichen und Flughafen werden erkannt, Karte erscheint (Screenshot).
 - [ ] **Du** Test des automatischen Karten-Imports mit einem Flughafen ohne Datei.
-- [ ] **Du** X-Plane 12 (`RedBar-XPlane.zip`) und MSFS 2020 testen, falls beides in Version 1 dabei sein soll (beides ungeprüft im echten Sim).
+- [~] X-Plane 12 und MSFS 2020: zurückgestellt, nicht in Version 1 (2026-12-08).
 - [x] IVAO: Nutzung von Aurora und öffentlicher Liste in Ordnung (Nutzer). Der Name IVAO soll nicht im Produktnamen/Paket auftauchen (entfernt; nur sachliche Hinweise bleiben).
 - [x] Kontakt: support@lineupandwait.de plus GitHub Issues, in README, SECURITY und allen Anleitungen.
 - [x] Repository privat auf GitHub (Mauro331144/RedBars), erster Push erledigt; öffentlich stellen entscheidest du.

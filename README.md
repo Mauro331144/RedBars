@@ -2,7 +2,7 @@
 
 Realistic runway stopbars for flight simulators, switched by real-time air traffic control.
 
-RedBar shows the red lights of a runway stopbar in **Microsoft Flight Simulator 2024 / 2020** and **X-Plane 12**. A controller switches them
+RedBar shows the red lights of a runway stopbar in **Microsoft Flight Simulator 2024** (version 1). Support for MSFS 2020 and X-Plane 12 is experimental and not part of version 1. A controller switches them
 from a small controller program that reads the callsign and airport from the controller client (IVAO Aurora). A server relays the state, so
 every pilot who runs the pilot client sees the bars switch off and on live, at any airport in the world.
 
@@ -22,7 +22,7 @@ every pilot who runs the pilot client sees the bars switch off and on live, at a
 | **Controller** | Reads callsign and airport from Aurora (127.0.0.1), logs in at the server, shows a map and a list of the airport's stopbars, switches them | `src/Stopbars.Controller*`, `src/Stopbars.Aurora` |
 | **Server** | One room per airport, in memory. Checks controllers against IVAO's public online list, relights a released bar after 20 s, serves airport files, builds missing airports from OpenStreetMap | `src/Stopbars.Server` |
 | **Pilot client (MSFS)** | Shows the bars near the aircraft (400 m): a dark fixture, plus a red light while the bar is on. Positions snap onto the loaded scenery's own hold-short points (read only through SimConnect, nothing stored) | `src/Stopbars.Pilot.*`, `msfs-package` |
-| **Plugin (X-Plane 12)** | Same behaviour, runs inside X-Plane | `xplane-plugin` |
+| **Plugin (X-Plane 12, experimental)** | Same behaviour, runs inside X-Plane; not part of version 1 | `xplane-plugin` |
 | **Airport data** | Runway holding positions, runways and taxiways drafted from OpenStreetMap | `data/airports` |
 
 Rules the project keeps: it never connects to IVAO's network, never reverse-engineers IVAO software, never reads or stores data from payware
@@ -30,7 +30,7 @@ scenery, uses only free sources (OpenStreetMap, AIP for checking) and stores no 
 online list: the callsign must be online, APP only without TWR/GND of that airport, CTR only without TWR/GND/APP.
 
 ## Using it
-- Pilots: `docs/README-Pilot.txt` (MSFS) or `docs/README-XPlane.txt`
+- Pilots: `docs/README-Pilot.txt` (MSFS 2024); `docs/README-XPlane.txt` (experimental)
 - Controllers: `docs/README-Controller.txt`
 - Hosting a server: `docs/README-Server.txt`, `docs/VPS-SETUP.md`, `docs/ENCRYPTION-SETUP.md`
 - Which airports have stopbars: `docs/STOPBARS-EUROPE.md`; adding airports: `docs/WORLDWIDE.md`

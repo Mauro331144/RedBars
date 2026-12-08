@@ -1,5 +1,5 @@
-RedBar - Pilot client for Microsoft Flight Simulator 2024 / 2020
-================================================================
+RedBar - Pilot client for Microsoft Flight Simulator 2024
+================================================
 
 What it does
   Shows the red runway stopbars in the simulator and switches them off and on as the air traffic controller (TWR, GND, APP or CTR)
@@ -8,8 +8,8 @@ What it does
 
 Setup (once)
   1. Unzip this folder anywhere (not into Program Files).
-  2. Start "RedBar Pilot.exe". It copies the lamp package into your MSFS Community folder (MSFS 2024 and MSFS 2020, Steam and Microsoft Store).
-     If MSFS was running, restart MSFS once. The MSFS 2020 copy is untested.
+  2. Start "RedBar Pilot.exe". It copies the lamp package into your MSFS Community folder (MSFS 2024, Steam and Microsoft Store).
+     If MSFS was running, restart MSFS once. MSFS 2020 is not supported in version 1 (the installer may find its folder, but this is untested).
   3. Windows may show "Windows protected your PC" because the program is not signed yet: click "More info", then "Run anyway".
   4. Optional: to start RedBar together with Windows, open stopbars.json in Notepad and set  "startWithWindows": true  (it waits for the
      simulator by itself).
