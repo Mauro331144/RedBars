@@ -1,104 +1,104 @@
 {
   "content": [
     {
-      "path": "SimObjects/GroundVehicles/Stopbars_Lamp_Base/model/Stopbars_Lamp_Base.bin",
-      "size": 840,
-      "date": 134402477902003520
-    },
-    {
-      "path": "SimObjects/GroundVehicles/Stopbars_Lamp_Base/model/Stopbars_Lamp_Base.gltf",
-      "size": 2741,
-      "date": 134403342464944064
-    },
-    {
-      "path": "SimObjects/GroundVehicles/Stopbars_Lamp_Base/model/Stopbars_Lamp_Base.xml",
-      "size": 206,
-      "date": 134402477902013504
-    },
-    {
-      "path": "SimObjects/GroundVehicles/Stopbars_Lamp_Base/model/model.CFG",
+      "path": "simobjects/groundvehicles/stopbars_lamp_base/model/model.cfg",
       "size": 41,
-      "date": 134402477902013504
+      "date": 134413019110000000
     },
     {
-      "path": "SimObjects/GroundVehicles/Stopbars_Lamp_Base/sim.cfg",
+      "path": "simobjects/groundvehicles/stopbars_lamp_base/model/stopbars_lamp_base.bin",
+      "size": 936,
+      "date": 134413019110262164
+    },
+    {
+      "path": "simobjects/groundvehicles/stopbars_lamp_base/model/stopbars_lamp_base.gltf",
+      "size": 2473,
+      "date": 134413019110262164
+    },
+    {
+      "path": "simobjects/groundvehicles/stopbars_lamp_base/model/stopbars_lamp_base.xml",
+      "size": 201,
+      "date": 134413019110000003
+    },
+    {
+      "path": "simobjects/groundvehicles/stopbars_lamp_base/sim.cfg",
       "size": 123,
-      "date": 134402477902013504
+      "date": 134413019110000000
     },
     {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red/model/Stopbars_Light_Red.bin",
-      "size": 140,
-      "date": 134402477902023504
-    },
-    {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red/model/Stopbars_Light_Red.gltf",
-      "size": 3239,
-      "date": 134403342465004048
-    },
-    {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red/model/Stopbars_Light_Red.xml",
-      "size": 206,
-      "date": 134402477902023504
-    },
-    {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red/model/model.CFG",
+      "path": "simobjects/groundvehicles/stopbars_light_red/model/model.cfg",
       "size": 41,
-      "date": 134402477902023504
+      "date": 134413019110000000
     },
     {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red/sim.cfg",
+      "path": "simobjects/groundvehicles/stopbars_light_red/model/stopbars_light_red.bin",
+      "size": 156,
+      "date": 134413019110262164
+    },
+    {
+      "path": "simobjects/groundvehicles/stopbars_light_red/model/stopbars_light_red.gltf",
+      "size": 3137,
+      "date": 134413019110262164
+    },
+    {
+      "path": "simobjects/groundvehicles/stopbars_light_red/model/stopbars_light_red.xml",
+      "size": 201,
+      "date": 134413019110000003
+    },
+    {
+      "path": "simobjects/groundvehicles/stopbars_light_red/sim.cfg",
       "size": 123,
-      "date": 134402477902033504
+      "date": 134413019110000000
     },
     {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red_Bright/model/Stopbars_Light_Red_Bright.bin",
-      "size": 140,
-      "date": 134402477902103760
-    },
-    {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red_Bright/model/Stopbars_Light_Red_Bright.gltf",
-      "size": 3258,
-      "date": 134403342465054048
-    },
-    {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red_Bright/model/Stopbars_Light_Red_Bright.xml",
-      "size": 213,
-      "date": 134402477902113776
-    },
-    {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red_Bright/model/model.CFG",
+      "path": "simobjects/groundvehicles/stopbars_light_red_bright/model/model.cfg",
       "size": 48,
-      "date": 134402477902113776
+      "date": 134413019110000000
     },
     {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red_Bright/sim.cfg",
+      "path": "simobjects/groundvehicles/stopbars_light_red_bright/model/stopbars_light_red_bright.bin",
+      "size": 156,
+      "date": 134413019110262164
+    },
+    {
+      "path": "simobjects/groundvehicles/stopbars_light_red_bright/model/stopbars_light_red_bright.gltf",
+      "size": 3156,
+      "date": 134413019110262164
+    },
+    {
+      "path": "simobjects/groundvehicles/stopbars_light_red_bright/model/stopbars_light_red_bright.xml",
+      "size": 208,
+      "date": 134413019110000003
+    },
+    {
+      "path": "simobjects/groundvehicles/stopbars_light_red_bright/sim.cfg",
       "size": 130,
-      "date": 134402477902113776
+      "date": 134413019110000000
     },
     {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red_Day/model/Stopbars_Light_Red_Day.bin",
-      "size": 140,
-      "date": 134402477902088688
-    },
-    {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red_Day/model/Stopbars_Light_Red_Day.gltf",
-      "size": 3250,
-      "date": 134403342465094048
-    },
-    {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red_Day/model/Stopbars_Light_Red_Day.xml",
-      "size": 210,
-      "date": 134402477902093760
-    },
-    {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red_Day/model/model.CFG",
+      "path": "simobjects/groundvehicles/stopbars_light_red_day/model/model.cfg",
       "size": 45,
-      "date": 134402477902093760
+      "date": 134413019110000000
     },
     {
-      "path": "SimObjects/GroundVehicles/Stopbars_Light_Red_Day/sim.cfg",
+      "path": "simobjects/groundvehicles/stopbars_light_red_day/model/stopbars_light_red_day.bin",
+      "size": 156,
+      "date": 134413019110262164
+    },
+    {
+      "path": "simobjects/groundvehicles/stopbars_light_red_day/model/stopbars_light_red_day.gltf",
+      "size": 3148,
+      "date": 134413019110262164
+    },
+    {
+      "path": "simobjects/groundvehicles/stopbars_light_red_day/model/stopbars_light_red_day.xml",
+      "size": 205,
+      "date": 134413019110000003
+    },
+    {
+      "path": "simobjects/groundvehicles/stopbars_light_red_day/sim.cfg",
       "size": 127,
-      "date": 134402477902093760
+      "date": 134413019110000000
     }
   ]
 }

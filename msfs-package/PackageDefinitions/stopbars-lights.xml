@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <AssetPackage Name="stopbars-lights" Version="0.1.0">
+  <PackageOrderHint>CUSTOM_SIMOBJECTS</PackageOrderHint>
   <ItemSettings>
     <ContentType>MISC</ContentType>
     <Title>RedBar Lights</Title>
     <Manufacturer></Manufacturer>
     <Creator>RedBar</Creator>
-    <PackageOrderHint>CUSTOM_SIMOBJECTS</PackageOrderHint>
   </ItemSettings>
   <Flags>
     <VisibleInStore>false</VisibleInStore>
@@ -19,6 +19,22 @@
       </Flags>
       <AssetDir>PackageSources\SimObjects\GroundVehicles\Stopbars_Light_Red\</AssetDir>
       <OutputDir>SimObjects\GroundVehicles\Stopbars_Light_Red\</OutputDir>
+    </AssetGroup>
+    <AssetGroup Name="SimObjectsDay">
+      <Type>SimObject</Type>
+      <Flags>
+        <FSXCompatibility>false</FSXCompatibility>
+      </Flags>
+      <AssetDir>PackageSources\SimObjects\GroundVehicles\Stopbars_Light_Red_Day\</AssetDir>
+      <OutputDir>SimObjects\GroundVehicles\Stopbars_Light_Red_Day\</OutputDir>
+    </AssetGroup>
+    <AssetGroup Name="SimObjectsBright">
+      <Type>SimObject</Type>
+      <Flags>
+        <FSXCompatibility>false</FSXCompatibility>
+      </Flags>
+      <AssetDir>PackageSources\SimObjects\GroundVehicles\Stopbars_Light_Red_Bright\</AssetDir>
+      <OutputDir>SimObjects\GroundVehicles\Stopbars_Light_Red_Bright\</OutputDir>
     </AssetGroup>
     <AssetGroup Name="SimObjectsBase">
       <Type>SimObject</Type>
