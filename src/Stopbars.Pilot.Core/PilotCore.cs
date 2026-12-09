@@ -91,7 +91,9 @@ public sealed class PilotCore(ISimulator sim, Uri server, IReadOnlyDictionary<st
             while (!ct.IsCancellationRequested)
             {
                 while (_incoming.TryDequeue(out var added)) _airports[added.Icao] = added;
-                var target = await FindAirportAsync(ct);
+                string? target = null;
+                try { target = await FindAirportAsync(ct); }
+                catch (Exception e) when (e is not OperationCanceledException) { _log($"Airport search failed: {e.Message}"); }   // never end the loop silently
                 if (_session is not { } s || s.Icao != target || s.Task.IsCompleted)
                 {
                     await StopSessionAsync();
@@ -122,8 +124,9 @@ public sealed class PilotCore(ISimulator sim, Uri server, IReadOnlyDictionary<st
         catch (Exception e) when (e is not OperationCanceledException) { _log($"Simulator position unavailable: {e.Message}"); }
         _lastPos = p;
         if (p is not { OnGround: true }) return null;
-        return _airports.Values
-            .Select(a => (a.Icao, Dist: Geo.DistanceNm(p.Lat, p.Lon, a.Centre().Lat, a.Centre().Lon)))
+        // Airports without stopbars (AIP: none) have no centre; skipping them keeps the loop alive ("Sequence contains no elements").
+        return _airports.Values.Where(a => a.Stopbars.Any(s => s.Lights.Count > 0))
+            .Select(a => { var c = a.Centre(); return (a.Icao, Dist: Geo.DistanceNm(p.Lat, p.Lon, c.Lat, c.Lon)); })
             .Where(x => x.Dist <= radiusNm).OrderBy(x => x.Dist).Select(x => x.Icao).FirstOrDefault();
     }
 

@@ -110,6 +110,20 @@ public class PilotCoreTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task AirportWithoutStopbars_DoesNotStopTheLoop()
+    {
+        // Regression: "Sequence contains no elements" killed the pilot as soon as the simulator was connected (EDDH, EDDL ... have no stopbars).
+        var logs = new ConcurrentQueue<string>();
+        var airports = new Dictionary<string, AirportData> { ["EDDH"] = new("EDDH", 1, []), ["EDDF"] = _data };
+        var core = new PilotCore(_sim, _uri, airports, TimeSpan.FromMilliseconds(100), log: logs.Enqueue);
+        using var cts = new CancellationTokenSource();
+        var run = core.RunAsync(cts.Token);
+        await WaitFor(() => core.Airport == "EDDF", "EDDF found although EDDH has no stopbars");
+        Assert.DoesNotContain(logs, l => l.Contains("no elements"));
+        cts.Cancel(); await run;
+    }
+
+    [Fact]
     public async Task DebugMode_TogglesLightsWithoutServer()
     {
         var sim = new FakeSim();
