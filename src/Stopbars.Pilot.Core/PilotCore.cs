@@ -16,6 +16,7 @@ public record AirportData(string Icao, int DataVersion, List<StopbarGeometry> St
     public static Dictionary<string, AirportData> LoadDirectory(string dir) =>
         Directory.GetFiles(dir, "*.json").Where(f => !Path.GetFileName(f).StartsWith('_'))
             .Select(f => JsonSerializer.Deserialize<AirportData>(File.ReadAllText(f), Json)!)
+            .Select(a => a with { Stopbars = a.Stopbars.Where(s => s.Lights.Count > 0).ToList() })   // a bar without lamps has no position and must never reach the logic below
             .ToDictionary(a => a.Icao);
 
     /// <summary>Mean light position, good enough as airport centre for a 10 NM radius check.</summary>
@@ -90,26 +91,24 @@ public sealed class PilotCore(ISimulator sim, Uri server, IReadOnlyDictionary<st
         {
             while (!ct.IsCancellationRequested)
             {
-                while (_incoming.TryDequeue(out var added)) _airports[added.Icao] = added;
-                string? target = null;
-                try { target = await FindAirportAsync(ct); }
-                catch (Exception e) when (e is not OperationCanceledException) { _log($"Airport search failed: {e.Message}"); }   // never end the loop silently
-                if (_session is not { } s || s.Icao != target || s.Task.IsCompleted)
+                try
                 {
-                    await StopSessionAsync();
-                    if (target is not null)
+                    while (_incoming.TryDequeue(out var added)) _airports[added.Icao] = added;
+                    var target = await FindAirportAsync(ct);
+                    if (_session is not { } s || s.Icao != target || s.Task.IsCompleted)
                     {
-                        _log($"Near {target} on the ground, connecting to server.");
-                        var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-                        _session = (target, Session(_airports[target], cts.Token), cts);
+                        await StopSessionAsync();
+                        if (target is not null)
+                        {
+                            _log($"Near {target} on the ground, connecting to server.");
+                            var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                            _session = (target, Session(_airports[target], cts.Token), cts);
+                        }
                     }
+                    if (_view is { } v && _lastPos is { } pos) await v.MoveAsync(pos, ct);
+                    Notify();
                 }
-                if (_view is { } v && _lastPos is { } pos)
-                {
-                    try { await v.MoveAsync(pos, ct); }
-                    catch (Exception e) when (e is not OperationCanceledException) { _log($"Could not update stopbars near the aircraft: {e.Message}"); }
-                }
-                Notify();
+                catch (Exception e) when (e is not OperationCanceledException) { _log($"Pilot loop error (continuing): {e.Message}"); }   // never end the loop silently
                 await Task.Delay(_poll, ct);
             }
         }
@@ -135,7 +134,9 @@ public sealed class PilotCore(ISimulator sim, Uri server, IReadOnlyDictionary<st
         if (_session is not { } s) return;
         _session = null;
         s.Cts.Cancel();
-        try { await s.Task; } catch (OperationCanceledException) { }
+        try { await s.Task; }
+        catch (OperationCanceledException) { }
+        catch (Exception e) { _log($"Session for {s.Icao} failed: {e.Message}"); }   // a faulted session must never end the main loop
         s.Cts.Dispose();
     }
 
@@ -143,9 +144,10 @@ public sealed class PilotCore(ISimulator sim, Uri server, IReadOnlyDictionary<st
     {
         airport = await SnapToSceneryAsync(airport, ct);
         using var ws = new ClientWebSocket();
-        var view = new StopbarView(sim, airport, visibleRadiusM, _lastPos);
+        StopbarView? view = null;
         try
         {
+            view = new StopbarView(sim, airport, visibleRadiusM, _lastPos);
             await ws.ConnectAsync(server, ct);
             ServerConnected = true; Total = airport.Stopbars.Count; Notify();
             await Send(ws, new Hello(Role.Pilot, AppInfo.Version) { Airport = airport.Icao }, ct);
