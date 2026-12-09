@@ -27,6 +27,7 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 ## Offen, braucht dich
 - [x] SSH-Zugang: mit deinem Einverständnis (Server ist deployt, `python tools/deploy.py --key <Schlüsselpfad>`).
 - [x] DuckDNS `redbars.duckdns.org` eingerichtet, Caddy + Zertifikat + gehärtete systemd-Unit auf der VPS, `wss://redbars.duckdns.org/ws` getestet (101 Switching Protocols). Pakete in dist/ zeigen darauf.
+- [~] Erster Sim-Lauf 2026-12-09 (MSFS 2024, EDDM): Pilot fand den Sim, las 27 Rollhalte, setzte 21 von 31 Stopbars darauf, Snapshot 31/31 an. Dabei Fehler gefunden und behoben (Flughäfen ohne Stopbars beendeten die Suche, `15a3951`). Sichtprüfung der Lampen (sichtbar, rot, Richtung) steht noch aus.
 - [ ] **Du** München-Test: Lampen aus dem Cockpit/von außen sichtbar, rot mit Mock-Lotse (`EDDM_TWR`), Schalten im Controller, 20-s-Relight, 400-m-Filter. Ergebnis an mich (Ausrichtung `lampHeadingOffset`, Helligkeit `lampBrightness`/`dayLampLevel`).
 - [ ] **Du** Test mit echtem Aurora: Rufzeichen und Flughafen werden erkannt, Karte erscheint (Screenshot).
 - [ ] **Du** Test des automatischen Karten-Imports mit einem Flughafen ohne Datei.
