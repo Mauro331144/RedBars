@@ -38,19 +38,88 @@ public static class HoldSnap
     }
 }
 
+/// <summary>A taxiway centreline segment of the scenery (TAXI_PATH between two taxi points) with its painted width in metres.</summary>
+public record TaxiSegment(double Lat1, double Lon1, double Lat2, double Lon2, double WidthM);
+
+/// <summary>Everything the pilot reads from the scenery of one airport: hold points and taxiway centrelines.</summary>
+public record SceneryData(IReadOnlyList<HoldPoint> Holds, IReadOnlyList<TaxiSegment> Segments);
+
 /// <summary>
-/// Assembles hold points from the raw SimConnect facility messages of one request (AIRPORT reference position plus a
-/// TAXI_POINT list, fields in the order LATITUDE, LONGITUDE | ORIENTATION, BIAS_X, BIAS_Z, TYPE). Hold types are 2..5
-/// (HOLD_SHORT, ILS_HOLD_SHORT and the "no draw" variants).
+/// Second placement step, after <see cref="HoldSnap"/>: moves each stopbar onto the scenery's taxiway centreline. The hold node
+/// (<see cref="HoldSnap.OffsetM"/> in front of the lamp centre) is projected onto the nearest segment that runs roughly along the bar's
+/// heading; the row is then centred on that point, turned exactly across the taxiway, and its length follows the taxiway width.
+/// Bars without a fitting segment within <c>maxM</c> keep their position. Pure function.
+/// </summary>
+public static class CentreSnap
+{
+    const double M = 111_320.0, Spacing = 3.0, MinCos = 0.82;   // segment must be within ~35 degrees of the bar's heading
+
+    public static (AirportData Data, int Centred) Apply(AirportData airport, IReadOnlyList<TaxiSegment> segments, double maxM = 12)
+    {
+        if (segments.Count == 0) return (airport, 0);
+        var centred = 0;
+        var bars = airport.Stopbars.Select(b =>
+        {
+            if (b.Lights.Count == 0) return b;
+            var lat0 = b.Lights.Average(l => l.Lat);
+            var lon0 = b.Lights.Average(l => l.Lon);
+            var cos = Math.Cos(lat0 * Math.PI / 180);
+            var h = b.Heading * Math.PI / 180;
+            double hx = Math.Sin(h), hy = Math.Cos(h);
+            double nx = HoldSnap.OffsetM * hx, ny = HoldSnap.OffsetM * hy;       // hold node, metres east/north of the lamp centre
+            (double Dist, double Px, double Py, double Dx, double Dy, double Width)? best = null;
+            foreach (var s in segments)
+            {
+                double ax = (s.Lon1 - lon0) * M * cos, ay = (s.Lat1 - lat0) * M;
+                double dx = (s.Lon2 - lon0) * M * cos - ax, dy = (s.Lat2 - lat0) * M - ay;
+                var len = Math.Sqrt(dx * dx + dy * dy);
+                if (len < 1) continue;
+                dx /= len; dy /= len;
+                if (Math.Abs(dx * hx + dy * hy) < MinCos) continue;
+                var t = Math.Clamp((nx - ax) * dx + (ny - ay) * dy, 0, len);
+                double px = ax + dx * t, py = ay + dy * t;
+                var d = Math.Sqrt((nx - px) * (nx - px) + (ny - py) * (ny - py));
+                if (d <= maxM && (best is null || d < best.Value.Dist)) best = (d, px, py, dx, dy, s.WidthM);
+            }
+            if (best is not { } r) return b;
+            centred++;
+            double ux = r.Dx, uy = r.Dy;
+            if (ux * hx + uy * hy < 0) { ux = -ux; uy = -uy; }                  // keep pointing towards the runway
+            double sx = -uy, sy = ux;                                          // across the taxiway
+            double cx = r.Px - HoldSnap.OffsetM * ux, cy = r.Py - HoldSnap.OffsetM * uy;
+            var count = r.Width > 0 && double.IsFinite(r.Width) ? (int)(Math.Clamp(r.Width, 6, 27) / Spacing) : b.Lights.Count - 1;
+            var lights = new List<Light>();
+            for (var i = -(count / 2); i <= count / 2; i++)
+            {
+                double x = cx + sx * i * Spacing, y = cy + sy * i * Spacing;
+                lights.Add(new Light(lat0 + y / M, lon0 + x / (M * cos)));
+            }
+            var heading = Math.Round((Math.Atan2(ux, uy) * 180 / Math.PI + 360) % 360, 1);
+            return b with { Heading = heading, Lights = lights };
+        }).ToList();
+        return (airport with { Stopbars = bars }, centred);
+    }
+}
+
+/// <summary>
+/// Assembles hold points and taxiway segments from the raw SimConnect facility messages of one request (AIRPORT reference position,
+/// a TAXI_POINT list with fields LATITUDE, LONGITUDE | ORIENTATION, BIAS_X, BIAS_Z, TYPE and a TAXI_PATH list with START, END, WIDTH,
+/// TYPE). Hold types are 2..5 (HOLD_SHORT, ILS_HOLD_SHORT and the "no draw" variants); path type 1 is a taxiway.
 /// </summary>
 public sealed class HoldPointCollector(uint requestId)
 {
-    const uint IdFacilityData = 28, IdFacilityDataEnd = 29, TypeAirport = 0, TypeTaxiPoint = 14;
+    const uint IdFacilityData = 28, IdFacilityDataEnd = 29, TypeAirport = 0, TypeTaxiPoint = 14, TypeTaxiPath = 16;
     (double Lat, double Lon)? _ref;
     readonly List<HoldPoint> _points = [];
+    readonly List<(double Lat, double Lon)> _all = [];
+    readonly List<(int Start, int End, double Width)> _paths = [];
     public bool Done { get; private set; }
     public int TaxiPoints { get; private set; }
     public IReadOnlyList<HoldPoint> Points => _points;
+    public int TaxiPaths => _paths.Count;
+    public IReadOnlyList<TaxiSegment> Segments => _paths
+        .Where(p => p.Start >= 0 && p.End >= 0 && p.Start < _all.Count && p.End < _all.Count && p.Start != p.End)
+        .Select(p => new TaxiSegment(_all[p.Start].Lat, _all[p.Start].Lon, _all[p.End].Lat, _all[p.End].Lon, p.Width)).ToList();
 
     public void Feed(ReadOnlySpan<byte> m)
     {
@@ -69,9 +138,15 @@ public sealed class HoldPointCollector(uint requestId)
             var bx = BinaryPrimitives.ReadSingleLittleEndian(m[44..]);
             var bz = BinaryPrimitives.ReadSingleLittleEndian(m[48..]);
             int kind = m[52];
-            if (kind is < 2 or > 5) return;
             var lat = r.Lat + bz / 111_320.0;
-            _points.Add(new HoldPoint(lat, r.Lon + bx / (111_320.0 * Math.Cos(lat * Math.PI / 180)), orient, kind));
+            var lon = r.Lon + bx / (111_320.0 * Math.Cos(lat * Math.PI / 180));
+            _all.Add((lat, lon));                                        // index in this list = the taxi point index used by TAXI_PATH
+            if (kind is >= 2 and <= 5) _points.Add(new HoldPoint(lat, lon, orient, kind));
+        }
+        else if (type == TypeTaxiPath && m.Length >= 53 && m[52] == 1)   // path type 1 = taxiway
+        {
+            var width = BinaryPrimitives.ReadSingleLittleEndian(m[48..]);
+            _paths.Add((BinaryPrimitives.ReadInt32LittleEndian(m[40..]), BinaryPrimitives.ReadInt32LittleEndian(m[44..]), double.IsFinite(width) && width is > 0 and < 100 ? width : 0));
         }
     }
 }

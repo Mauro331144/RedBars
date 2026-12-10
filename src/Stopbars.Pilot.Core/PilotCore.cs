@@ -38,7 +38,7 @@ public interface ISimulator
     Task HideAsync(StopbarGeometry bar, CancellationToken ct);
     Task RemoveAllAsync(CancellationToken ct);
     /// <summary>Hold points of the loaded scenery for this airport, or null if the simulator cannot tell (then the stored positions are used).</summary>
-    Task<IReadOnlyList<HoldPoint>?> GetHoldPointsAsync(string icao, CancellationToken ct) => Task.FromResult<IReadOnlyList<HoldPoint>?>(null);
+    Task<SceneryData?> GetSceneryAsync(string icao, CancellationToken ct) => Task.FromResult<SceneryData?>(null);
 }
 
 public static class Geo
@@ -190,12 +190,14 @@ public sealed class PilotCore(ISimulator sim, Uri server, IReadOnlyDictionary<st
         {
             using var t = CancellationTokenSource.CreateLinkedTokenSource(ct);
             t.CancelAfter(TimeSpan.FromSeconds(12));
-            var holds = await sim.GetHoldPointsAsync(airport.Icao, t.Token);
-            if (holds is null || holds.Count == 0) { Placement = "Map data (no scenery hold points readable)"; _log($"{airport.Icao}: no scenery hold points available, using the stored positions."); return airport; }
+            var scenery = await sim.GetSceneryAsync(airport.Icao, t.Token);
+            var holds = scenery?.Holds;
+            if (scenery is null || holds is null || holds.Count == 0) { Placement = "Map data (no scenery hold points readable)"; _log($"{airport.Icao}: no scenery hold points available, using the stored positions."); return airport; }
             var (data, n) = HoldSnap.Apply(airport, holds);
-            Placement = $"{n} of {airport.Stopbars.Count} stopbars placed on scenery hold points";
-            _log($"{airport.Icao}: {holds.Count} scenery hold points read, {n} of {airport.Stopbars.Count} stopbars placed on them.");
-            return data;
+            var (centred, c) = CentreSnap.Apply(data, scenery.Segments);
+            Placement = $"{n} of {airport.Stopbars.Count} stopbars placed on scenery hold points, {c} centred on the taxiway";
+            _log($"{airport.Icao}: {holds.Count} scenery hold points read, {n} of {airport.Stopbars.Count} stopbars placed on them, {c} centred on the scenery taxiway centreline.");
+            return centred;
         }
         catch (Exception e) when (!ct.IsCancellationRequested)
         {

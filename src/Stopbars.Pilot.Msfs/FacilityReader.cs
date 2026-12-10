@@ -19,13 +19,28 @@ static class FacilityReader
     const uint DefineId = 0xB0A00001;
     static uint _next = 0xB0A10000;
     static IntPtr _definedFor;
+    static uint _useId = DefineId;
 
-    public static async Task<IReadOnlyList<HoldPoint>?> ReadAsync(SimConnectClient c, string icao, Action<string> log, CancellationToken ct)
+    static bool Define(SimConnectClient c, uint id, IEnumerable<string> fields, Action<string> log)
+    {
+        foreach (var f in fields)
+            if (AddField(c.Handle, id, f) != 0) { log($"Facility definition rejected at '{f}'."); return false; }
+        return true;
+    }
+
+    public static async Task<SceneryData?> ReadAsync(SimConnectClient c, string icao, Action<string> log, CancellationToken ct)
     {
         if (_definedFor != c.Handle)   // definitions belong to the connection
         {
-            foreach (var f in new[] { "OPEN AIRPORT", "LATITUDE", "LONGITUDE", "OPEN TAXI_POINT", "ORIENTATION", "BIAS_X", "BIAS_Z", "TYPE", "CLOSE TAXI_POINT", "CLOSE AIRPORT" })
-                if (AddField(c.Handle, DefineId, f) != 0) { log($"Facility definition rejected at '{f}'."); return null; }
+            string[] points = ["OPEN AIRPORT", "LATITUDE", "LONGITUDE", "OPEN TAXI_POINT", "ORIENTATION", "BIAS_X", "BIAS_Z", "TYPE", "CLOSE TAXI_POINT"];
+            string[] paths = ["OPEN TAXI_PATH", "START", "END", "WIDTH", "TYPE", "CLOSE TAXI_PATH"];
+            // first try with the taxiway paths; if SimConnect rejects them, fall back to hold points only (own definition id)
+            if (!Define(c, DefineId, [.. points, .. paths, "CLOSE AIRPORT"], log))
+            {
+                if (!Define(c, DefineId + 1, [.. points, "CLOSE AIRPORT"], log)) return null;
+                _useId = DefineId + 1;
+            }
+            else _useId = DefineId;
             _definedFor = c.Handle;
         }
         var req = ++_next;
@@ -42,11 +57,12 @@ static class FacilityReader
         c.RawMessageReceived += On;
         try
         {
-            var rc = Request(c.Handle, DefineId, req, icao, "");
+            var rc = Request(c.Handle, _useId, req, icao, "");
             if (rc != 0) { log($"Facility request for {icao} failed (0x{rc:X})."); return null; }
             await done.Task.WaitAsync(ct);
-            log($"{icao}: scenery has {col.TaxiPoints} taxi points, {col.Points.Count} of them hold points.");
-            return col.Points;
+            var segments = col.Segments;
+            log($"{icao}: scenery has {col.TaxiPoints} taxi points ({col.Points.Count} hold points) and {segments.Count} of {col.TaxiPaths} taxiway paths usable.");
+            return new SceneryData(col.Points, segments);
         }
         finally { c.RawMessageReceived -= On; }
     }

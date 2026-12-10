@@ -166,7 +166,7 @@ sealed class MsfsSimulator(Action<string> log, bool verbose = false) : ISimulato
         finally { _gate.Release(); }
     }
 
-    public async Task<IReadOnlyList<HoldPoint>?> GetHoldPointsAsync(string icao, CancellationToken ct)
+    public async Task<SceneryData?> GetSceneryAsync(string icao, CancellationToken ct)
     {
         await _gate.WaitAsync(ct);
         try { return await ConnectedAsync(ct) is { } c ? await FacilityReader.ReadAsync(c, icao, log, ct) : null; }
