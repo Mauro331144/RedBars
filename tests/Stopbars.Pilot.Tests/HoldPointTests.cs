@@ -60,6 +60,19 @@ public class HoldPointTests
         Assert.Equal(0, CentreSnap.Apply(Airport(), []).Centred);
     }
 
+    [Theory]
+    [InlineData(3.0, 3.0)]     // positive = right: looking north that is east
+    [InlineData(-2.0, -2.0)]
+    public void Lateral_offset_shifts_the_row_to_the_right_when_looking_to_the_runway(double offset, double expectedEastM)
+    {
+        var lines = new List<string>();
+        var (data, n) = CentreSnap.Apply(Airport(), [new(49.999, 8.0, 50.001, 8.0, 18)], lateralOffsetM: offset, log: lines.Add);
+        Assert.Equal(1, n);
+        Assert.Equal(8.0 + LonOffset(expectedEastM), data.Stopbars[0].Lights.Average(l => l.Lon), 8);
+        Assert.Contains("A1:", Assert.Single(lines));
+        Assert.Contains("path width 18 m", lines[0]);
+    }
+
     [Fact]
     public void Centre_snap_keeps_the_lamp_count_without_a_width()
     {

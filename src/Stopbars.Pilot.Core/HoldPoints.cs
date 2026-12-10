@@ -54,7 +54,9 @@ public static class CentreSnap
 {
     const double M = 111_320.0, Spacing = 3.0, MinCos = 0.82;   // segment must be within ~35 degrees of the bar's heading
 
-    public static (AirportData Data, int Centred) Apply(AirportData airport, IReadOnlyList<TaxiSegment> segments, double maxM = 12)
+    /// <param name="lateralOffsetM">Extra sideways shift in metres, seen towards the runway: positive = right (for sceneries whose painted line is off the path data).</param>
+    /// <param name="log">Optional: one line per centred bar (distance to the path, path width).</param>
+    public static (AirportData Data, int Centred) Apply(AirportData airport, IReadOnlyList<TaxiSegment> segments, double maxM = 12, double lateralOffsetM = 0, Action<string>? log = null)
     {
         if (segments.Count == 0) return (airport, 0);
         var centred = 0;
@@ -86,7 +88,8 @@ public static class CentreSnap
             double ux = r.Dx, uy = r.Dy;
             if (ux * hx + uy * hy < 0) { ux = -ux; uy = -uy; }                  // keep pointing towards the runway
             double sx = -uy, sy = ux;                                          // across the taxiway
-            double cx = r.Px - HoldSnap.OffsetM * ux, cy = r.Py - HoldSnap.OffsetM * uy;
+            double cx = r.Px - HoldSnap.OffsetM * ux + uy * lateralOffsetM, cy = r.Py - HoldSnap.OffsetM * uy - ux * lateralOffsetM;   // right-hand side = (uy, -ux)
+            log?.Invoke($"{b.Id}: path {r.Dist:0.0} m from the hold node, path width {(r.Width > 0 ? $"{r.Width:0}" : "unknown")} m, extra offset {lateralOffsetM:0.0} m.");
             var count = r.Width > 0 && double.IsFinite(r.Width) ? (int)(Math.Clamp(r.Width, 6, 27) / Spacing) : b.Lights.Count - 1;
             var lights = new List<Light>();
             for (var i = -(count / 2); i <= count / 2; i++)

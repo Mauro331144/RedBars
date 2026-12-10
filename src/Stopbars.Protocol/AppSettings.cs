@@ -20,6 +20,8 @@ public sealed class AppSettings
     public bool StartWithWindows { get; set; } = false;
     /// <summary>Pilot client: rotation of the lamps in degrees. 180 = lens towards the approaching aircraft (away from the runway); use 0 if the lamps show the wrong way.</summary>
     public double LampHeadingOffset { get; set; } = 180;
+    /// <summary>Pilot client: sideways shift of every stopbar row in metres, seen from the aircraft looking towards the runway: positive = right, negative = left. 0 = centred on the scenery's taxiway path. Only needed when a scenery's painted centreline is off its path data.</summary>
+    public double LampLateralOffsetM { get; set; } = 0;
     /// <summary>Pilot client: lamp brightness. "auto" = by the sun's height in the simulator (night / day); or force "night", "day", "bright".</summary>
     public string LampBrightness { get; set; } = "auto";
     /// <summary>Pilot client: which of the brighter variants "auto" uses in daylight: "day" (4x) or "bright" (16x).</summary>

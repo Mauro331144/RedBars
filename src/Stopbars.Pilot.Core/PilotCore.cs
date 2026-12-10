@@ -58,7 +58,7 @@ public static class Geo
 /// the simulator removes all lights again.
 /// </summary>
 public sealed class PilotCore(ISimulator sim, Uri server, IReadOnlyDictionary<string, AirportData> airports,
-    TimeSpan? poll = null, double radiusNm = 10, Action<string>? log = null, double visibleRadiusM = 400)
+    TimeSpan? poll = null, double radiusNm = 10, Action<string>? log = null, double visibleRadiusM = 400, double lateralOffsetM = 0)
 {
     readonly Dictionary<string, AirportData> _airports = new(airports);                           // owned by the RunAsync loop
     readonly System.Collections.Concurrent.ConcurrentQueue<AirportData> _incoming = new();
@@ -194,7 +194,9 @@ public sealed class PilotCore(ISimulator sim, Uri server, IReadOnlyDictionary<st
             var holds = scenery?.Holds;
             if (scenery is null || holds is null || holds.Count == 0) { Placement = "Map data (no scenery hold points readable)"; _log($"{airport.Icao}: no scenery hold points available, using the stored positions."); return airport; }
             var (data, n) = HoldSnap.Apply(airport, holds);
-            var (centred, c) = CentreSnap.Apply(data, scenery.Segments);
+            var (centred, c) = CentreSnap.Apply(data, scenery.Segments, lateralOffsetM: lateralOffsetM, log: s => _log(s));
+            var shifts = data.Stopbars.Zip(centred.Stopbars, (a, b) => Geo.DistanceNm(a.Lights.Average(l => l.Lat), a.Lights.Average(l => l.Lon), b.Lights.Average(l => l.Lat), b.Lights.Average(l => l.Lon)) * 1852).Where(d => d > 0.01).ToList();
+            if (shifts.Count > 0) _log($"{airport.Icao}: centre snap moved the rows by {shifts.Average():0.0} m on average, {shifts.Max():0.0} m at most.");
             Placement = $"{n} of {airport.Stopbars.Count} stopbars placed on scenery hold points, {c} centred on the taxiway";
             _log($"{airport.Icao}: {holds.Count} scenery hold points read, {n} of {airport.Stopbars.Count} stopbars placed on them, {c} centred on the scenery taxiway centreline.");
             return centred;

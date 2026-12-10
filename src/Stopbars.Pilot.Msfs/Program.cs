@@ -40,7 +40,7 @@ sealed class PilotApp(AppSettings settings, string[] args) : Application
         if (Environment.GetEnvironmentVariable("STOPBARS_HEADING_OFFSET") is null) sim.HeadingOffset = settings.LampHeadingOffset;
         sim.Brightness = settings.LampBrightness.ToLowerInvariant(); sim.DayLevel = settings.DayLampLevel.ToLowerInvariant();
         var server = new Uri(settings.Server);
-        var core = debug ? null : new PilotCore(sim, server, airports, log: Log, visibleRadiusM: settings.VisibleRadiusM);
+        var core = debug ? null : new PilotCore(sim, server, airports, log: Log, visibleRadiusM: settings.VisibleRadiusM, lateralOffsetM: settings.LampLateralOffsetM);
         _window = new PilotWindow(core, debug ? "diagnostic mode" : server.ToString(), airports.Count);
         _window.Closed += (_, _) => { _cts.Cancel(); };
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime d) d.MainWindow = _window;
