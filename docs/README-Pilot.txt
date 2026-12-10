@@ -29,8 +29,9 @@ Settings (stopbars.json, open with Notepad)
   server              address of the RedBar server (wss://... once encrypted)
   visibleRadiusM      distance in which stopbars are shown (default 400)
   lampHeadingOffset   180 = lamps face the approaching aircraft (default); use 0 if they look the wrong way
-  lampLateralOffsetM  0 = rows centred on the scenery's taxiway path (default); shifts every row sideways in metres,
-                      seen towards the runway: positive = right, negative = left (only if a scenery's painted line is off)
+  airportOffsetsM     sideways shift of the rows per airport in metres, e.g. {"EDDM": 3.0}; positive = right, seen towards the runway.
+                      Normally you do not edit it: if the rows do not sit on the painted centreline, use the "Shift rows"
+                      buttons in the pilot window (0.1 m / 1 m steps); the value is saved for that airport.
   lampBrightness      auto = by the sun's height in the simulator (night: dim, day: brighter); or night / day / bright
   dayLampLevel        brightness 'auto' uses in daylight: day (4x) or bright (16x)
   startWithWindows    true = start together with Windows

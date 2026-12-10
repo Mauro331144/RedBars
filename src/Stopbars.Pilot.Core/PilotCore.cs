@@ -58,8 +58,23 @@ public static class Geo
 /// the simulator removes all lights again.
 /// </summary>
 public sealed class PilotCore(ISimulator sim, Uri server, IReadOnlyDictionary<string, AirportData> airports,
-    TimeSpan? poll = null, double radiusNm = 10, Action<string>? log = null, double visibleRadiusM = 400, double lateralOffsetM = 0)
+    TimeSpan? poll = null, double radiusNm = 10, Action<string>? log = null, double visibleRadiusM = 400,
+    Func<string, double>? offsetFor = null, Action<string, double>? saveOffset = null)
 {
+    long _restartAt;   // Environment.TickCount64 at which the current airport is placed again (0 = none); lets several button clicks count as one
+
+    /// <summary>Sideways offset in metres of the current airport's rows (positive = right, towards the runway).</summary>
+    public double Offset => Airport is { } a ? offsetFor?.Invoke(a) ?? 0 : 0;
+
+    /// <summary>Changes the offset of the current airport by a delta (rounded to 0.1 m), remembers it and places the rows again shortly after the last change.</summary>
+    public void AdjustOffset(double deltaM)
+    {
+        if (Airport is not { } a || saveOffset is null) return;
+        saveOffset(a, Math.Round(Offset + deltaM, 1));
+        Interlocked.Exchange(ref _restartAt, Environment.TickCount64 + 1200);
+        Notify();
+    }
+
     readonly Dictionary<string, AirportData> _airports = new(airports);                           // owned by the RunAsync loop
     readonly System.Collections.Concurrent.ConcurrentQueue<AirportData> _incoming = new();
 
@@ -95,6 +110,7 @@ public sealed class PilotCore(ISimulator sim, Uri server, IReadOnlyDictionary<st
                 {
                     while (_incoming.TryDequeue(out var added)) _airports[added.Icao] = added;
                     var target = await FindAirportAsync(ct);
+                    if (Interlocked.Read(ref _restartAt) is var at and > 0 && Environment.TickCount64 >= at) { Interlocked.Exchange(ref _restartAt, 0); await StopSessionAsync(); }
                     if (_session is not { } s || s.Icao != target || s.Task.IsCompleted)
                     {
                         await StopSessionAsync();
@@ -194,7 +210,7 @@ public sealed class PilotCore(ISimulator sim, Uri server, IReadOnlyDictionary<st
             var holds = scenery?.Holds;
             if (scenery is null || holds is null || holds.Count == 0) { Placement = "Map data (no scenery hold points readable)"; _log($"{airport.Icao}: no scenery hold points available, using the stored positions."); return airport; }
             var (data, n) = HoldSnap.Apply(airport, holds);
-            var (centred, c) = CentreSnap.Apply(data, scenery.Segments, lateralOffsetM: lateralOffsetM, log: s => _log(s));
+            var (centred, c) = CentreSnap.Apply(data, scenery.Segments, lateralOffsetM: offsetFor?.Invoke(airport.Icao) ?? 0, log: s => _log(s));
             var shifts = data.Stopbars.Zip(centred.Stopbars, (a, b) => Geo.DistanceNm(a.Lights.Average(l => l.Lat), a.Lights.Average(l => l.Lon), b.Lights.Average(l => l.Lat), b.Lights.Average(l => l.Lon)) * 1852).Where(d => d > 0.01).ToList();
             if (shifts.Count > 0) _log($"{airport.Icao}: centre snap moved the rows by {shifts.Average():0.0} m on average, {shifts.Max():0.0} m at most.");
             Placement = $"{n} of {airport.Stopbars.Count} stopbars placed on scenery hold points, {c} centred on the taxiway";

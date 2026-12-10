@@ -27,6 +27,26 @@ sealed class PilotWindow : Window
         var state = Ui.Label("", 13, color: Ui.Muted);
         var placement = Ui.Label("", 12, color: Ui.Muted);
         placement.TextWrapping = TextWrapping.Wrap;
+        // Sideways shift of the rows at this airport, saved per airport. Seen towards the runway: right = positive.
+        var offsetText = Ui.Label("", 13, FontWeight.SemiBold);
+        offsetText.MinWidth = 70; offsetText.TextAlignment = TextAlignment.Center; offsetText.VerticalAlignment = VerticalAlignment.Center;
+        Button Step(string text, double delta, string name)
+        {
+            var b = new Button { Content = text, Padding = new Thickness(10, 4) };
+            Avalonia.Automation.AutomationProperties.SetName(b, name);
+            b.Click += (_, _) => core?.AdjustOffset(delta);
+            return b;
+        }
+        var offsetRow = new StackPanel
+        {
+            Orientation = Orientation.Horizontal, Spacing = 6, IsVisible = false,
+            Children =
+            {
+                Ui.Label("Shift rows", 12, color: Ui.Muted),
+                Step("◀ 1", -1, "Shift 1 metre left"), Step("◀ 0.1", -0.1, "Shift 0.1 metre left"), offsetText,
+                Step("0.1 ▶", 0.1, "Shift 0.1 metre right"), Step("1 ▶", 1, "Shift 1 metre right"),
+            },
+        };
         var near = new Ui.Stat("Near aircraft"); var lit = new Ui.Stat("Lit (red)", Ui.Red); var total = new Ui.Stat("At airport");
         var hero = Ui.Card(new StackPanel
         {
@@ -34,7 +54,7 @@ sealed class PilotWindow : Window
             Children =
             {
                 Ui.Caption("Current airport"),
-                airport, state, placement,
+                airport, state, placement, offsetRow,
                 new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, Children = { near, lit, total } },
             },
         });
@@ -74,6 +94,8 @@ sealed class PilotWindow : Window
                 ? (core.SimConnected ? "Taxi or park at a covered airport (within 10 NM, on the ground). Stopbars appear automatically." : "Start MSFS. This program connects by itself.")
                 : "Stopbars are shown live while you are here.";
             placement.Text = core.Placement;
+            offsetRow.IsVisible = core.Airport is not null;
+            offsetText.Text = core.Offset == 0 ? "centred" : $"{Math.Abs(core.Offset):0.0} m {(core.Offset > 0 ? "right" : "left")}";
             near.Set(core.Visible); lit.Set(core.Lit); total.Set(core.Total);
         }
         if (core is not null) core.Changed += () => Dispatcher.UIThread.Post(Refresh);

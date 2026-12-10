@@ -20,8 +20,36 @@ public sealed class AppSettings
     public bool StartWithWindows { get; set; } = false;
     /// <summary>Pilot client: rotation of the lamps in degrees. 180 = lens towards the approaching aircraft (away from the runway); use 0 if the lamps show the wrong way.</summary>
     public double LampHeadingOffset { get; set; } = 180;
-    /// <summary>Pilot client: sideways shift of every stopbar row in metres, seen from the aircraft looking towards the runway: positive = right, negative = left. 0 = centred on the scenery's taxiway path. Only needed when a scenery's painted centreline is off its path data.</summary>
-    public double LampLateralOffsetM { get; set; } = 0;
+    /// <summary>Pilot client: sideways shift of the stopbar rows per airport (ICAO), in metres, seen from the aircraft looking towards the runway: positive = right, negative = left. Written by the pilot window's arrow buttons; overrides the built-in values.</summary>
+    public Dictionary<string, double> AirportOffsetsM { get; set; } = [];
+
+    /// <summary>Measured in the simulator: the painted centreline is off the scenery's path data (EDDM with Simwings: 3 m).</summary>
+    static readonly Dictionary<string, double> BuiltInOffsetsM = new() { ["EDDM"] = 3.0 };
+
+    /// <summary>Offset in metres for an airport: the user's own value, else the built-in one, else 0.</summary>
+    public double OffsetFor(string icao)
+    {
+        icao = icao.ToUpperInvariant();
+        return AirportOffsetsM.TryGetValue(icao, out var v) ? v : BuiltInOffsetsM.GetValueOrDefault(icao);
+    }
+
+    /// <summary>Remembers an offset (rounded to 0.1 m) and writes only that key into stopbars.json, so nothing else in the file changes.</summary>
+    public void SaveOffset(string icao, double metres, string fileName = "stopbars.json")
+    {
+        icao = icao.ToUpperInvariant();
+        metres = Math.Round(Math.Clamp(metres, -15, 15), 1);
+        AirportOffsetsM[icao] = metres;
+        var path = Path.Combine(AppContext.BaseDirectory, fileName);
+        try
+        {
+            var root = File.Exists(path) ? System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path)) as System.Text.Json.Nodes.JsonObject ?? [] : [];
+            var map = root["airportOffsetsM"] as System.Text.Json.Nodes.JsonObject ?? [];
+            map[icao] = metres;
+            root["airportOffsetsM"] = map;
+            File.WriteAllText(path, root.ToJsonString(Json));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { /* read-only: applies until the program closes */ }
+    }
     /// <summary>Pilot client: lamp brightness. "auto" = by the sun's height in the simulator (night / day); or force "night", "day", "bright".</summary>
     public string LampBrightness { get; set; } = "auto";
     /// <summary>Pilot client: which of the brighter variants "auto" uses in daylight: "day" (4x) or "bright" (16x).</summary>
