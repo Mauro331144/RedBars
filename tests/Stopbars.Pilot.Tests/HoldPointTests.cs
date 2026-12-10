@@ -135,7 +135,9 @@ public class HoldPointTests
         col.Feed(Msg(28, 7, 14, Tp(111.32f)));
         col.Feed(Msg(28, 7, 16, Path(0, 1, 18, 1)));       // taxiway
         col.Feed(Msg(28, 7, 16, Path(0, 1, 40, 2)));       // runway path: ignored
+        col.Feed(Msg(28, 7, 16, Path(0, 1, 40, 3)));       // parking path: ignored
         col.Feed(Msg(28, 7, 16, Path(0, 9, 18, 1)));       // index out of range: dropped
+        Assert.Equal("1:2, 2:1, 3:1", col.PathTypeSummary);
         var s = Assert.Single(col.Segments);
         Assert.Equal(50.0, s.Lat1, 6);
         Assert.Equal(50.001, s.Lat2, 6);

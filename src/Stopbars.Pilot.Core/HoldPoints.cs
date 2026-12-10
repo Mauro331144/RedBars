@@ -117,6 +117,10 @@ public sealed class HoldPointCollector(uint requestId)
     public int TaxiPoints { get; private set; }
     public IReadOnlyList<HoldPoint> Points => _points;
     public int TaxiPaths => _paths.Count;
+    readonly SortedDictionary<int, int> _pathTypes = [];
+    int Count(int kind) { _pathTypes[kind] = _pathTypes.GetValueOrDefault(kind) + 1; return kind; }
+    /// <summary>Diagnostics: how many TAXI_PATH entries of each type value arrived, e.g. "1:9, 4:310".</summary>
+    public string PathTypeSummary => string.Join(", ", _pathTypes.Select(p => $"{p.Key}:{p.Value}"));
     public IReadOnlyList<TaxiSegment> Segments => _paths
         .Where(p => p.Start >= 0 && p.End >= 0 && p.Start < _all.Count && p.End < _all.Count && p.Start != p.End)
         .Select(p => new TaxiSegment(_all[p.Start].Lat, _all[p.Start].Lon, _all[p.End].Lat, _all[p.End].Lon, p.Width)).ToList();
@@ -143,7 +147,7 @@ public sealed class HoldPointCollector(uint requestId)
             _all.Add((lat, lon));                                        // index in this list = the taxi point index used by TAXI_PATH
             if (kind is >= 2 and <= 5) _points.Add(new HoldPoint(lat, lon, orient, kind));
         }
-        else if (type == TypeTaxiPath && m.Length >= 53 && m[52] == 1)   // path type 1 = taxiway
+        else if (type == TypeTaxiPath && m.Length >= 53 && Count(m[52]) is 1 or 4)   // path types seen at EDDM: 1 taxi (9), 2 runway, 3 parking, 4 path (1521, the taxiway network)
         {
             var width = BinaryPrimitives.ReadSingleLittleEndian(m[48..]);
             _paths.Add((BinaryPrimitives.ReadInt32LittleEndian(m[40..]), BinaryPrimitives.ReadInt32LittleEndian(m[44..]), double.IsFinite(width) && width is > 0 and < 100 ? width : 0));

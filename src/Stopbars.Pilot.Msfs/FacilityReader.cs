@@ -61,7 +61,7 @@ static class FacilityReader
             if (rc != 0) { log($"Facility request for {icao} failed (0x{rc:X})."); return null; }
             await done.Task.WaitAsync(ct);
             var segments = col.Segments;
-            log($"{icao}: scenery has {col.TaxiPoints} taxi points ({col.Points.Count} hold points) and {segments.Count} of {col.TaxiPaths} taxiway paths usable.");
+            log($"{icao}: scenery has {col.TaxiPoints} taxi points ({col.Points.Count} hold points) and {segments.Count} of {col.TaxiPaths} taxiway paths usable (path types seen: {col.PathTypeSummary}).");
             return new SceneryData(col.Points, segments);
         }
         finally { c.RawMessageReceived -= On; }
