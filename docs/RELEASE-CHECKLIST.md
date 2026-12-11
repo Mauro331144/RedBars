@@ -32,7 +32,7 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 - [x] Mittellinien-Positionierung (2026-12-10): Reihen werden auf die Taxiway-Mittellinie der Szenerie gesetzt; EDDM (Simwings) braucht +3 m, im Simulator als passend bestätigt und fest hinterlegt. Für andere Airports im Pilot fenster per "Shift rows" in 0,1-m-Schritten einstellbar, pro Airport in `airportOffsetsM` gespeichert.
 - [ ] **Du** München-Test: Lampen aus dem Cockpit/von außen sichtbar, rot mit Mock-Lotse (`EDDM_TWR`), Schalten im Controller, 20-s-Relight, 400-m-Filter. Ergebnis an mich (Ausrichtung `lampHeadingOffset`, Helligkeit `lampBrightness`/`dayLampLevel`).
 - [x] Test mit echtem Aurora: vom Nutzer am 2026-12-11 bestätigt ("funktioniert"); Screenshot nicht abgelegt.
-- [ ] **Du** Test des automatischen Karten-Imports mit einem Flughafen ohne Datei.
+- [x] Test des automatischen Karten-Imports (2026-12-11, LIMC): Server baute die Karte in ca. 85 s, Nutzer: "sieht anständig aus"; Zweitstart ohne neuen Import, Login in 2 s.
 - [~] X-Plane 12 und MSFS 2020: zurückgestellt, nicht in Version 1 (2026-12-08).
 - [x] IVAO: Nutzung von Aurora und öffentlicher Liste in Ordnung (Nutzer). Der Name IVAO soll nicht im Produktnamen/Paket auftauchen (entfernt; nur sachliche Hinweise bleiben).
 - [x] Kontakt: support@lineupandwait.de plus GitHub Issues, in README, SECURITY und allen Anleitungen.
