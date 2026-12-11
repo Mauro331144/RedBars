@@ -1,7 +1,7 @@
 {
   "icao": "EDDF",
   "dataVersion": 1,
-  "source": "OpenStreetMap (ODbL), 2026-11-17, automatic import, NOT checked against the AIP. Lamps 3.0 m apart, 3.0 m before the OSM holding point.",
+  "source": "OpenStreetMap (ODbL), 2026-11-17, automatic import, NOT checked against the AIP. Lamps 3.0 m apart, 3.0 m before the OSM holding point. L1 and L3 added by hand from untyped OSM holding points (nodes 2175034469, 1702855657); not checked against the AIP.",
   "layout": {
     "runways": [
       {
@@ -14528,6 +14528,43 @@
       "osm": 5247651508
     },
     {
+      "id": "L1",
+      "runway": "07C/25C",
+      "type": "runway",
+      "heading": 200.2,
+      "lights": [
+        {
+          "lat": 50.0461764,
+          "lon": 8.587387
+        },
+        {
+          "lat": 50.046167,
+          "lon": 8.5874263
+        },
+        {
+          "lat": 50.0461576,
+          "lon": 8.5874657
+        },
+        {
+          "lat": 50.0461483,
+          "lon": 8.5875051
+        },
+        {
+          "lat": 50.0461389,
+          "lon": 8.5875444
+        },
+        {
+          "lat": 50.0461295,
+          "lon": 8.5875838
+        },
+        {
+          "lat": 50.0461202,
+          "lon": 8.5876232
+        }
+      ],
+      "osm": 2175034469
+    },
+    {
       "id": "L10",
       "runway": "07C/25C",
       "type": "runway",
@@ -15155,6 +15192,43 @@
         }
       ],
       "osm": 252802103
+    },
+    {
+      "id": "L3",
+      "runway": "07C/25C",
+      "type": "runway",
+      "heading": 159.8,
+      "lights": [
+        {
+          "lat": 50.0457652,
+          "lon": 8.585845
+        },
+        {
+          "lat": 50.0457746,
+          "lon": 8.5858844
+        },
+        {
+          "lat": 50.0457839,
+          "lon": 8.5859238
+        },
+        {
+          "lat": 50.0457933,
+          "lon": 8.5859631
+        },
+        {
+          "lat": 50.0458026,
+          "lon": 8.5860025
+        },
+        {
+          "lat": 50.045812,
+          "lon": 8.5860419
+        },
+        {
+          "lat": 50.0458213,
+          "lon": 8.5860813
+        }
+      ],
+      "osm": 1702855657
     },
     {
       "id": "L4",

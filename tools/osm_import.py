@@ -80,9 +80,12 @@ def main(icao):
     lat0, lon0 = (c["lat"], c["lon"]) if "lat" in c else (c["center"]["lat"], c["center"]["lon"])
     dlat, dlon = RADIUS_M / 110540, RADIUS_M / (111320 * math.cos(math.radians(lat0)))
     around = f"({lat0 - dlat:.5f},{lon0 - dlon:.5f},{lat0 + dlat:.5f},{lon0 + dlon:.5f})"    # bounding box: much cheaper for Overpass than "around"
-    data = overpass(f'[out:json][timeout:240];(node["aeroway"="holding_position"]["holding_position:type"="runway"]{around};'
+    # --extra-refs=L1,L3: also take UNTYPED holding points with these refs (OSM sometimes lacks holding_position:type=runway on a real runway hold)
+    extra = {r.strip() for a in sys.argv if a.startswith("--extra-refs=") for r in a.split("=", 1)[1].split(",") if r.strip()}
+    data = overpass(f'[out:json][timeout:240];(node["aeroway"="holding_position"]{around};'
                     f'way["aeroway"="taxiway"]{around};way["aeroway"="runway"]{around};);out geom qt;')["elements"]
-    holds = [e for e in data if e["type"] == "node"]
+    holds = [e for e in data if e["type"] == "node" and (e["tags"].get("holding_position:type") == "runway"
+                                                         or (e["tags"].get("ref") in extra and "holding_position:type" not in e["tags"]))]
     taxiways = [[to_xy(p["lat"], p["lon"], lat0, lon0) for p in e["geometry"]] for e in data if e["type"] == "way" and e["tags"].get("aeroway") == "taxiway"]
     taxi_tags = [e["tags"] for e in data if e["type"] == "way" and e["tags"].get("aeroway") == "taxiway"]
     runways = [(e["tags"].get("ref", "?"), [to_xy(p["lat"], p["lon"], lat0, lon0) for p in e["geometry"]]) for e in data if e["type"] == "way" and e["tags"].get("aeroway") == "runway"]
