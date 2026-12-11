@@ -13,11 +13,14 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DIST = os.path.join(ROOT, "dist")
 
 
+COMPRESS = "true"   # "false" with --no-compress: larger files, but a packed single file looks more suspicious to heuristic virus scanners
+
+
 def publish(project, name, rid="win-x64"):
     out = os.path.join(DIST, "_build", name)
     shutil.rmtree(out, ignore_errors=True)
     cmd = ["dotnet", "publish", os.path.join(ROOT, "src", project), "-c", "Release", "-r", rid, "--self-contained", "true",
-           "-p:PublishSingleFile=true", "-p:IncludeNativeLibrariesForSelfExtract=true", "-p:EnableCompressionInSingleFile=true",
+           "-p:PublishSingleFile=true", "-p:IncludeNativeLibrariesForSelfExtract=true", f"-p:EnableCompressionInSingleFile={COMPRESS}",
            "-p:DebugType=none", "-p:DebugSymbols=false", "-o", out]
     print(">", " ".join(cmd[:4]), flush=True)
     subprocess.run(cmd, check=True)
@@ -47,7 +50,10 @@ def main():
     ap.add_argument("--server", default="ws://127.0.0.1:5080/ws", help="address the clients connect to")
     ap.add_argument("--token", default=None, help="test token for the server owner (default: none; never written into the client packages)")
     ap.add_argument("--linux-server", action="store_true", help="also build the server for Linux (VPS) as dist/RedBars-Server-Linux.zip")
+    ap.add_argument("--no-compress", action="store_true", help="do not compress the single-file executables (fewer false positives from heuristic virus scanners)")
     a = ap.parse_args()
+    global COMPRESS
+    if a.no_compress: COMPRESS = "false"
     token = a.token or ""
     os.makedirs(DIST, exist_ok=True)
 
