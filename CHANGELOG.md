@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 - first public test release (unreleased)
+## 0.2.0 - first public test release (2026-12-11)
 - Renamed to **RedBars**.
 - Controller login through IVAO's public online list (TWR, GND, APP, CTR with priority TWR/GND > APP > CTR); no shared token in the packages.
 - Airports can be created on demand from OpenStreetMap by an online controller and are then downloaded by every client automatically.
