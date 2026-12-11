@@ -1,7 +1,7 @@
 """Sets up HTTPS/WSS on the VPS: writes /etc/caddy/sites/redbar.caddy for the given name(s) (the shared main Caddyfile is only
 given one import line, never overwritten), installs the hardened systemd unit, reloads both (Caddy: reload, never restart).
 
-    python tools/setup_tls.py redbar.duckdns.org [other.name ...] [--host root@SERVER_IP] [--key ~/.ssh/stopbars_deploy] [--dry-run]
+    python tools/setup_tls.py redbars.duckdns.org [other.name ...] [--host root@SERVER_IP] [--key ~/.ssh/stopbars_deploy] [--dry-run]
 
 Prerequisites (see docs/ENCRYPTION-SETUP.md): the name points to the VPS, ports 80 and 443 are open, SSH key access works.
 --dry-run prints what would be uploaded and changes nothing."""
@@ -26,7 +26,7 @@ def default_host():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("names", nargs="+", help="server name(s), e.g. redbar.duckdns.org")
+    ap.add_argument("names", nargs="+", help="server name(s), e.g. redbars.duckdns.org")
     ap.add_argument("--host", default=default_host(), required=default_host() is None, help="user@server; default: environment REDBAR_HOST or the first line of tools/host.txt (not committed)")
     ap.add_argument("--key", default=os.path.join(os.path.expanduser("~"), ".ssh", "stopbars_deploy"))
     ap.add_argument("--dry-run", action="store_true")

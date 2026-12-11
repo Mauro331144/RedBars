@@ -21,4 +21,4 @@ Settings (stopbars.cfg, Notepad)
 
 Troubleshooting: X-Plane's Log.txt contains lines starting with [RedBars]; send them with your question.
 Map data (c) OpenStreetMap contributors (ODbL). See LICENSE and THIRD-PARTY-NOTICES.txt.
-Support: support@lineupandwait.de or GitHub Issues (https://github.com/Mauro331144/RedBars/issues). Please attach the program's log file.
+Support: support@lineupandwait.de or GitHub Issues (https://github.com/Mauro331144/RedBars/issues). Please attach the program's log file. Feature requests: featurerequest@lineupandwait.de.

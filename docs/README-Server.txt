@@ -16,4 +16,4 @@ Settings: stopbars-server.json next to the program
 
 Pages: /  status dashboard, /api/status, /api/airports, /api/version.
 The server stores no personal data. Callsigns exist only in memory while connected.
-Support: support@lineupandwait.de or GitHub Issues (https://github.com/Mauro331144/RedBars/issues). Please attach the program's log file.
+Support: support@lineupandwait.de or GitHub Issues (https://github.com/Mauro331144/RedBars/issues). Please attach the program's log file. Feature requests: featurerequest@lineupandwait.de.

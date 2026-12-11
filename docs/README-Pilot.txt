@@ -43,4 +43,4 @@ Troubleshooting
 
 Privacy: the program sends only the airport you are at and receives stopbar states. No account, no personal data is stored.
 Map data (c) OpenStreetMap contributors (ODbL). See LICENSE and THIRD-PARTY-NOTICES.txt.
-Support: support@lineupandwait.de or GitHub Issues (https://github.com/Mauro331144/RedBars/issues). Please attach the program's log file.
+Support: support@lineupandwait.de or GitHub Issues (https://github.com/Mauro331144/RedBars/issues). Please attach the program's log file. Feature requests: featurerequest@lineupandwait.de.

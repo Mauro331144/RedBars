@@ -48,7 +48,7 @@ xplane-plugin\compile_here.cmd    # X-Plane plugin
 Python 3 is used for the tools in `tools/` (standard library only).
 
 ## Contributing and security
-Support: support@lineupandwait.de, or open a GitHub issue. Issues and pull requests are welcome. Please read `SECURITY.md` before reporting a vulnerability. Data fixes are especially valuable: improving
+Support: support@lineupandwait.de, or open a GitHub issue. Feature requests: featurerequest@lineupandwait.de. Issues and pull requests are welcome. Please read `SECURITY.md` before reporting a vulnerability. Data fixes are especially valuable: improving
 OpenStreetMap helps every user of every tool that uses it.
 
 ## Licence

@@ -27,4 +27,4 @@ A mock controller (`EDDM_TWR`) is run by the developer at a time you agree on.
 ## If the lights face the wrong way
 Open `stopbars.json` (next to the program) in Notepad, set `"lampHeadingOffset": 0` (or 180 if it is already 0), save, restart RedBars Pilot, and report which value looked right.
 
-Privacy: the program stores no personal data. Contact: support@lineupandwait.de or GitHub Issues.
+Privacy: the program stores no personal data. Contact: support@lineupandwait.de or GitHub Issues. Feature requests: featurerequest@lineupandwait.de.
