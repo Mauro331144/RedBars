@@ -53,7 +53,7 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 - [x] Fehlerprotokoll/Stopbar-Liste Europa: `docs/STOPBARS-EUROPE.md`.
 
 ## Offen, kann ich später tun
-- [x] Stopbar-Positionen gegen die AIP-Karten: bewusst nicht vollständig geprüft (Einzelpositionen stehen nur als Bild auf den Rollkarten). Entscheidung des Nutzers 2026-12-11: Rückmeldungen von Nutzern abwarten. Als bekannte Einschränkung in den Release-Notes: Daten aus OpenStreetMap, nicht gegen die AIP geprüft.
+- [~] Stopbar-Positionen gegen die AIP-Karten: **nicht geprüft**, nur als bekannte Einschränkung akzeptiert (Entscheidung des Nutzers 2026-12-11: Rückmeldungen von Nutzern abwarten; Einzelpositionen stehen nur als Bild auf den Rollkarten). In den Release-Notes und im Listing-Text als "nicht gegen die AIP geprüft" genannt.
 - [ ] Erkennung „Flugzeug hat die Stopbar passiert" statt des 20-s-Timers.
 - [ ] Hold-Point-Auslese für X-Plane (nur aus Standard-Szenerie möglich; Payware-Szenerien sind tabu).
 - [ ] Italien/Griechenland/weitere Länder in der Stopbar-Liste (AIP-PDFs verschlüsselt).
