@@ -16,11 +16,11 @@ sealed class PilotWindow : Window
 
     public PilotWindow(PilotCore? core, string server, int airportCount)
     {
-        Title = "RedBar – Pilot";
+        Title = "RedBars – Pilot";
         Width = 780; Height = 640; MinWidth = 720; MinHeight = 420; Background = Ui.Bg;
 
         var sim = new Ui.Pill(); var srv = new Ui.Pill(); var ground = new Ui.Pill();
-        var bar = Ui.AppBar("RedBar", out var sub, new StackPanel { Orientation = Orientation.Horizontal, Children = { sim, ground, srv } });
+        var bar = Ui.AppBar("RedBars", out var sub, new StackPanel { Orientation = Orientation.Horizontal, Children = { sim, ground, srv } });
         sub.Text = $"Pilot · {airportCount} airports · {server}";
 
         var airport = Ui.Label("–", 28, FontWeight.SemiBold);

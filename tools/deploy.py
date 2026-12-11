@@ -1,4 +1,4 @@
-"""Updates the stopbar server on the VPS: uploads dist/RedBar-Server-Linux.zip and restarts the service.
+"""Updates the stopbar server on the VPS: uploads dist/RedBars-Server-Linux.zip and restarts the service.
 Settings on the server (stopbars-server.json, including the token) are kept; program and airport data are replaced.
 
     python tools/deploy.py [--host root@SERVER_IP] [--key ~/.ssh/stopbars_deploy]
@@ -13,15 +13,15 @@ REMOTE = r"""set -eu
 umask 077
 WORK=$(mktemp -d /tmp/redbar.XXXXXX)
 BACKUP=/opt/stopbars-backup-$(date +%Y%m%d%H%M%S)
-trap 'rm -rf "$WORK" /tmp/RedBar-Server-Linux.zip' EXIT
-unzip -o -q /tmp/RedBar-Server-Linux.zip -d "$WORK"
-test -f "$WORK/RedBar-Server-Linux/Stopbars.Server"
+trap 'rm -rf "$WORK" /tmp/RedBars-Server-Linux.zip' EXIT
+unzip -o -q /tmp/RedBars-Server-Linux.zip -d "$WORK"
+test -f "$WORK/RedBars-Server-Linux/Stopbars.Server"
 cp -a /opt/stopbars "$BACKUP" && chmod 700 "$BACKUP"
 rollback() { echo "DEPLOY FAILED - restoring the previous version" >&2; systemctl stop stopbars || true; rm -rf /opt/stopbars; cp -a "$BACKUP" /opt/stopbars; systemctl start stopbars || true; }
 trap 'rollback' ERR
 systemctl stop stopbars
 rm -rf /opt/stopbars/data
-cp -r "$WORK"/RedBar-Server-Linux/* /opt/stopbars/
+cp -r "$WORK"/RedBars-Server-Linux/* /opt/stopbars/
 cp "$BACKUP/stopbars-server.json" /opt/stopbars/stopbars-server.json
 chmod +x /opt/stopbars/Stopbars.Server && chown -R stopbars:stopbars /opt/stopbars
 systemctl start stopbars
@@ -54,12 +54,12 @@ def main():
     ap.add_argument("--key", default=os.path.join(os.path.expanduser("~"), ".ssh", "stopbars_deploy"))
     ap.add_argument("--allow-old", action="store_true", help="deploy a zip older than 24 hours")
     a = ap.parse_args()
-    zip_path = os.path.join(ROOT, "dist", "RedBar-Server-Linux.zip")
+    zip_path = os.path.join(ROOT, "dist", "RedBars-Server-Linux.zip")
     if not os.path.exists(zip_path):
-        sys.exit("dist/RedBar-Server-Linux.zip not found. Run tools/publish.py --linux-server first.")
+        sys.exit("dist/RedBars-Server-Linux.zip not found. Run tools/publish.py --linux-server first.")
     age_h = (time.time() - os.path.getmtime(zip_path)) / 3600
     if age_h > 24 and not a.allow_old:
-        sys.exit(f"dist/RedBar-Server-Linux.zip is {age_h:.0f} h old. Rebuild it with tools/publish.py --linux-server (or pass --allow-old).")
+        sys.exit(f"dist/RedBars-Server-Linux.zip is {age_h:.0f} h old. Rebuild it with tools/publish.py --linux-server (or pass --allow-old).")
     ssh = ["ssh", "-i", a.key, "-o", "BatchMode=yes", a.host]
     run(["scp", "-i", a.key, "-o", "BatchMode=yes", zip_path, f"{a.host}:/tmp/"])
     run(ssh + [REMOTE.replace("\r", "")])

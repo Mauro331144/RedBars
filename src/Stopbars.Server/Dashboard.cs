@@ -6,7 +6,7 @@ static class Dashboard
     public const string Html = """
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RedBar · Status</title>
+<title>RedBars · Status</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23200c0e'/%3E%3Cg fill='%23ff4d3f'%3E%3Ccircle cx='6' cy='16' r='2.4'/%3E%3Ccircle cx='11' cy='16' r='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.4'/%3E%3Ccircle cx='21' cy='16' r='2.4'/%3E%3Ccircle cx='26' cy='16' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{--bg:#0b0e13;--surface:#11161d;--raised:#171e27;--line:#222b36;--text:#e8edf3;--muted:#8793a3;--red:#ff4d3f;--green:#2fd27f;--amber:#f5a524;--off:#2b3541;--mono:"Cascadia Mono","SF Mono",Consolas,ui-monospace,Menlo,monospace}
@@ -62,7 +62,7 @@ footer{max-width:1040px;margin:0 auto;padding:12px 24px 32px;color:var(--muted);
 }
 </style></head><body>
 <header><div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<div><h1>RedBar</h1><div class="sub">Stopbar status</div></div><div class="grow"></div>
+<div><h1>RedBars</h1><div class="sub">Stopbar status</div></div><div class="grow"></div>
 <span class="pill" id="conn" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span>Connecting…</span></span></header>
 <main>
 <noscript><div class="msg">This status page needs JavaScript to show live data.</div></noscript>

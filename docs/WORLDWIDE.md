@@ -1,4 +1,4 @@
-# Using RedBar at any airport in the world
+# Using RedBars at any airport in the world
 
 ## How placement works
 1. **Stored data** (`data/airports/<ICAO>.json`): for every runway holding position a stopbar with its lamp positions, drafted from OpenStreetMap (free, ODbL). This gives a position everywhere OSM has the holding points mapped.

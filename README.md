@@ -1,19 +1,19 @@
-# RedBar
+# RedBars
 
 Realistic runway stopbars for flight simulators, switched by real-time air traffic control.
 
-RedBar shows the red lights of a runway stopbar in **Microsoft Flight Simulator 2024** (version 1). Support for MSFS 2020 and X-Plane 12 is experimental and not part of version 1. A controller switches them
+RedBars shows the red lights of a runway stopbar in **Microsoft Flight Simulator 2024** (version 1). Support for MSFS 2020 and X-Plane 12 is experimental and not part of version 1. A controller switches them
 from a small controller program that reads the callsign and airport from the controller client (IVAO Aurora). A server relays the state, so
 every pilot who runs the pilot client sees the bars switch off and on live, at any airport in the world.
 
-> **Training aid for flight simulation only.** Radio clearance always counts. Not for real-world aviation. RedBar is independent and not
+> **Training aid for flight simulation only.** Radio clearance always counts. Not for real-world aviation. RedBars is independent and not
 > affiliated with, endorsed or sponsored by IVAO, Microsoft, Laminar Research or any other company named here.
 
 ## How it works
 
 ```
- Aurora (local 3rd-party interface) --> RedBar Controller --\
-                                                              >-- RedBar Server (WebSocket) --> Pilot client / plugin --> simulator
+ Aurora (local 3rd-party interface) --> RedBars Controller --\
+                                                              >-- RedBars Server (WebSocket) --> Pilot client / plugin --> simulator
  IVAO public online list (read only) -----------------------/
 ```
 

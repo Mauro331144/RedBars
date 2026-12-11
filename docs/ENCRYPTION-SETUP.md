@@ -1,4 +1,4 @@
-# Encryption (wss://) for the RedBar server
+# Encryption (wss://) for the RedBars server
 
 Why: until now the clients talk to `ws://<server IP>/ws` unencrypted. Browsers and many networks warn about that, and callsigns and
 airport names travel in plain text. With a name for the server and a free certificate everything goes over `wss://` (HTTPS).

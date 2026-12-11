@@ -1,4 +1,4 @@
-// RedBar - X-Plane 12 pilot plugin (Windows).
+// RedBars - X-Plane 12 pilot plugin (Windows).
 // Mirrors the stopbar state of the nearest airport (server protocol v1) into the sim as object instances: a dark fixture for every
 // stopbar near the aircraft (always, once the server connection is up) and a red light on top of it while the bar is on.
 // Status: compiled against the XPLM SDK 4.1.1 and tested with the stub harness (harness/) against the real server; NOT yet run in X-Plane.
@@ -85,7 +85,7 @@ static std::string g_dir, g_server = "ws://127.0.0.1:5080/ws";
 static double g_radiusM = 400, g_headingOffset = 0;
 static bool g_sync = true, g_showWindow = false;
 static std::map<std::string, Airport> g_airports;          // main thread only
-static void logmsg(const std::string& m) { XPLMDebugString(("[RedBar] " + m + "\n").c_str()); }
+static void logmsg(const std::string& m) { XPLMDebugString(("[RedBars] " + m + "\n").c_str()); }
 
 static double distNm(double la1, double lo1, double la2, double lo2) {
     auto r = [](double d) { return d * 3.14159265358979 / 180; };
@@ -368,13 +368,13 @@ static float flightLoop(float, float, int, void*) {
     return 0.5f;
 }
 
-// ---------------------------------------------------------------- status window (menu Plugins > RedBar > Show status window)
+// ---------------------------------------------------------------- status window (menu Plugins > RedBars > Show status window)
 static void drawWin(XPLMWindowID w, void*) {
     int l, t, r, b; XPLMGetWindowGeometry(w, &l, &t, &r, &b);
     XPLMDrawTranslucentDarkBox(l, t, r, b);
     float white[3] = { 1.f, 1.f, 1.f }, red[3] = { 1.f, 0.35f, 0.3f }, green[3] = { 0.3f, 0.9f, 0.5f };
     char line[160]; int y = t - 18;
-    XPLMDrawString(white, l + 10, y, "RedBar", nullptr, xplmFont_Proportional); y -= 18;
+    XPLMDrawString(white, l + 10, y, "RedBars", nullptr, xplmFont_Proportional); y -= 18;
     bool conn = g_connected;
     snprintf(line, sizeof line, "Server: %s", conn ? "connected" : (g_activeAirport.empty() ? "idle (not near an airport on the ground)" : "connecting..."));
     XPLMDrawString(conn ? green : white, l + 10, y, line, nullptr, xplmFont_Proportional); y -= 14;
@@ -401,14 +401,14 @@ static void createUi() {
     p.handleCursorFunc = winCursor; p.handleMouseWheelFunc = winWheel; p.refcon = nullptr; p.decorateAsFloatingWindow = xplm_WindowDecorationRoundRectangle;
     p.layer = xplm_WindowLayerFloatingWindows; p.handleRightClickFunc = winClick;
     g_win = XPLMCreateWindowEx(&p);
-    int item = XPLMAppendMenuItem(XPLMFindPluginsMenu(), "RedBar", nullptr, 1);
-    g_menu = XPLMCreateMenu("RedBar", XPLMFindPluginsMenu(), item, menuHandler, nullptr);
+    int item = XPLMAppendMenuItem(XPLMFindPluginsMenu(), "RedBars", nullptr, 1);
+    g_menu = XPLMCreateMenu("RedBars", XPLMFindPluginsMenu(), item, menuHandler, nullptr);
     XPLMAppendMenuItem(g_menu, "Show / hide status window", nullptr, 1);
 }
 
 // ---------------------------------------------------------------- plugin entry points
 PLUGIN_API int XPluginStart(char* name, char* sig, char* desc) {
-    strcpy(name, "RedBar"); strcpy(sig, "redbar.pilot"); strcpy(desc, "Mirrors stopbar state from the Stopbars server.");
+    strcpy(name, "RedBars"); strcpy(sig, "redbar.pilot"); strcpy(desc, "Mirrors stopbar state from the Stopbars server.");
     char path[512]; XPLMGetPluginInfo(XPLMGetMyID(), nullptr, path, nullptr, nullptr);
     g_dir = fs::path(path).parent_path().parent_path().string();   // .../Stopbars/64/win.xpl -> .../Stopbars
     std::ifstream cfg(fs::path(g_dir) / "stopbars.cfg"); std::string line;

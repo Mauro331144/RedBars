@@ -67,7 +67,7 @@ cp /tmp/Caddyfile "$T/sites/redbar.caddy"
 sed "s|/etc/caddy/sites/|$T/sites/|g" "$MAIN" > "$T/Caddyfile"
 grep -qxF "import $T/sites/*.caddy" "$T/Caddyfile" || printf '\nimport %s/sites/*.caddy\n' "$T" >> "$T/Caddyfile"
 if ! caddy validate --config "$T/Caddyfile" --adapter caddyfile; then
-  echo "Caddy configuration invalid (is the old RedBar block still inside $MAIN? then move it out first): nothing changed"
+  echo "Caddy configuration invalid (is the old RedBars block still inside $MAIN? then move it out first): nothing changed"
   exit 1
 fi
 cp /tmp/Caddyfile "$SITE"

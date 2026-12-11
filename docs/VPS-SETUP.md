@@ -1,4 +1,4 @@
-# Setting up the RedBar server on a Linux VPS (Ubuntu 24.04)
+# Setting up the RedBars server on a Linux VPS (Ubuntu 24.04)
 
 A 1 vCPU / 1 GB VPS is plenty. This guide assumes SSH access as root with a key (password logins should be off).
 
@@ -13,11 +13,11 @@ adduser --system --group --home /opt/stopbars stopbars
 Also open TCP 80 and 443 in the provider's firewall (for IONOS: Cloud Panel > Network > Firewall policies).
 
 ## 2. First installation of the server
-On your PC: `python tools/publish.py --linux-server --server wss://<name>/ws` (creates `dist/RedBar-Server-Linux.zip`). Then:
+On your PC: `python tools/publish.py --linux-server --server wss://<name>/ws` (creates `dist/RedBars-Server-Linux.zip`). Then:
 ```
-scp dist/RedBar-Server-Linux.zip root@SERVER_IP:/tmp/
+scp dist/RedBars-Server-Linux.zip root@SERVER_IP:/tmp/
 ssh root@SERVER_IP
-cd /opt/stopbars && unzip -o /tmp/RedBar-Server-Linux.zip && cp -r RedBar-Server-Linux/* . && rm -r RedBar-Server-Linux
+cd /opt/stopbars && unzip -o /tmp/RedBars-Server-Linux.zip && cp -r RedBars-Server-Linux/* . && rm -r RedBars-Server-Linux
 chmod +x Stopbars.Server && chown -R stopbars:stopbars /opt/stopbars
 ```
 The settings are in `/opt/stopbars/stopbars-server.json` (see `docs/README-Server.txt`). Leave `controllerToken` empty in operation.

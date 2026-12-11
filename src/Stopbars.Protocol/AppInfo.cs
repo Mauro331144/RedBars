@@ -5,7 +5,7 @@ namespace Stopbars.Protocol;
 /// <summary>Product name and version, plus a simple log file and update check shared by the programs.</summary>
 public static class AppInfo
 {
-    public const string Name = "RedBar";
+    public const string Name = "RedBars";
     public const string Version = "0.2.0";
 }
 

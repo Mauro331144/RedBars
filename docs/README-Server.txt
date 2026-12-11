@@ -1,4 +1,4 @@
-RedBar - Server (for the host)
+RedBars - Server (for the host)
 ===============================
 
 Runs the stopbar rooms (one per airport), checks controllers against IVAO's public online list, serves airport files and builds missing

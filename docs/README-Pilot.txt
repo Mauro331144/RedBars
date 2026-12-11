@@ -1,22 +1,22 @@
-RedBar - Pilot client for Microsoft Flight Simulator 2024
+RedBars - Pilot client for Microsoft Flight Simulator 2024
 ================================================
 
 What it does
   Shows the red runway stopbars in the simulator and switches them off and on as the air traffic controller (TWR, GND, APP or CTR)
   releases them. A stopbar that was released switches itself on again after 20 seconds. Without a controller online all stopbars stay dark.
-  Radio clearance always counts. RedBar is a training aid for flight simulation, not for real aviation.
+  Radio clearance always counts. RedBars is a training aid for flight simulation, not for real aviation.
 
 Setup (once)
   1. Unzip this folder anywhere (not into Program Files).
-  2. Start "RedBar Pilot.exe". It copies the lamp package into your MSFS Community folder (MSFS 2024, Steam and Microsoft Store).
+  2. Start "RedBars Pilot.exe". It copies the lamp package into your MSFS Community folder (MSFS 2024, Steam and Microsoft Store).
      If MSFS was running, restart MSFS once. MSFS 2020 is not supported in version 1 (the installer may find its folder, but this is untested).
   3. Windows may show "Windows protected your PC" because the program is not signed yet: click "More info", then "Run anyway".
-  4. Optional: to start RedBar together with Windows, open stopbars.json in Notepad and set  "startWithWindows": true  (it waits for the
+  4. Optional: to start RedBars together with Windows, open stopbars.json in Notepad and set  "startWithWindows": true  (it waits for the
      simulator by itself).
 
 Every flight
   1. Start MSFS and load a flight on the ground at an airport that has stopbars.
-  2. Start "RedBar Pilot.exe" and keep the window open.
+  2. Start "RedBars Pilot.exe" and keep the window open.
   3. Stopbars within about 400 m of your aircraft appear: a dark lamp housing, and the red light while the bar is on.
      Close the window to remove them. New airports are downloaded from the server automatically.
 
@@ -26,7 +26,7 @@ How the positions are found
   the position from OpenStreetMap is used. The window says which case applies.
 
 Settings (stopbars.json, open with Notepad)
-  server              address of the RedBar server (wss://... once encrypted)
+  server              address of the RedBars server (wss://... once encrypted)
   visibleRadiusM      distance in which stopbars are shown (default 400)
   lampHeadingOffset   180 = lamps face the approaching aircraft (default); use 0 if they look the wrong way
   airportOffsetsM     sideways shift of the rows per airport in metres, e.g. {"EDDM": 3.0}; positive = right, seen towards the runway.
@@ -39,7 +39,7 @@ Settings (stopbars.json, open with Notepad)
 Troubleshooting
   - No lights at all: is a controller online? Without a controller the stopbars stay dark by design.
   - Lamps not visible after the first start: restart MSFS once so it loads the lamp package.
-  - Something else: send the file "RedBar-Pilot.log" (next to the program) with your question.
+  - Something else: send the file "RedBars-Pilot.log" (next to the program) with your question.
 
 Privacy: the program sends only the airport you are at and receives stopbar states. No account, no personal data is stored.
 Map data (c) OpenStreetMap contributors (ODbL). See LICENSE and THIRD-PARTY-NOTICES.txt.

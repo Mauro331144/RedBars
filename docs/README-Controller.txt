@@ -1,14 +1,14 @@
-RedBar - Controller (for online air traffic controllers)
+RedBars - Controller (for online air traffic controllers)
 =======================================================
 
 What it does
   Reads your callsign and airport from Aurora (its local 3rd-party interface, 127.0.0.1) and lets you switch the stopbars of your airport on
-  a map or a list. A released stopbar switches itself on again after 20 seconds. Pilots with the RedBar pilot client see the result in
-  their simulator. RedBar never connects to IVAO's network and does not read IVAO software internals.
+  a map or a list. A released stopbar switches itself on again after 20 seconds. Pilots with the RedBars pilot client see the result in
+  their simulator. RedBars never connects to IVAO's network and does not read IVAO software internals.
 
 Setup (once)
   1. In Aurora open PVD > Settings (F7) > Other and set "3rd Party Software Access" to YES.
-  2. Unzip this folder anywhere and start "RedBar Controller.exe".
+  2. Unzip this folder anywhere and start "RedBars Controller.exe".
      Windows may show "Windows protected your PC" because the program is not signed yet: "More info", then "Run anyway".
 
 Using it
@@ -25,7 +25,7 @@ Who may switch
 Troubleshooting
   - "Aurora offline": check the setting above and the port (stopbars.json, auroraPort, default 1130).
   - "Not logged in": your callsign must be online on IVAO and match the airport.
-  - Something else: send the file "RedBar-Controller.log" (next to the program) with your question.
+  - Something else: send the file "RedBars-Controller.log" (next to the program) with your question.
 
 Privacy: the server keeps your callsign only in memory while you are connected. Nothing is stored.
 Map data (c) OpenStreetMap contributors (ODbL). See LICENSE and THIRD-PARTY-NOTICES.txt.

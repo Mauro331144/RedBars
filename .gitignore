@@ -25,3 +25,5 @@ xplane-plugin/*.obj
 third_party/
 tools/host.txt
 docs/internal/
+
+*.xml.user

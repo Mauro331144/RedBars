@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 Please do not open a public issue for a security problem. Use GitHub's private "Report a vulnerability" (Security tab) once the repository is
-public, or write to support@lineupandwait.de. Include what you found, how to reproduce it and the version (`RedBar-Pilot.log` shows it).
+public, or write to support@lineupandwait.de. Include what you found, how to reproduce it and the version (`RedBars-Pilot.log` shows it).
 You will get an answer within a few days; fixes ship as a new release with a note in `CHANGELOG.md`.
 
 ## What the system trusts, and what it does not

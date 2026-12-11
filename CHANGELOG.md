@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.2.0 - first public test release (unreleased)
-- Renamed to **RedBar**.
+- Renamed to **RedBars**.
 - Controller login through IVAO's public online list (TWR, GND, APP, CTR with priority TWR/GND > APP > CTR); no shared token in the packages.
 - Airports can be created on demand from OpenStreetMap by an online controller and are then downloaded by every client automatically.
 - Pilot client (MSFS 2024; MSFS 2020 not supported in this version): stopbars snap onto the loaded scenery's hold-short points; fixture plus red light; lamp direction and

@@ -26,7 +26,7 @@ sealed class PilotApp(AppSettings settings, string[] args) : Application
     {
         var line = $"{DateTime.Now:HH:mm:ss} {m}";
         Console.WriteLine(line);
-        FileLog.Write("RedBar-Pilot", m);
+        FileLog.Write("RedBars-Pilot", m);
         _window?.AddLog(line);
     }
 
@@ -48,7 +48,7 @@ sealed class PilotApp(AppSettings settings, string[] args) : Application
 
         _ = Task.Run(async () =>
         {
-            Log("RedBar pilot client. Keep this window open while you fly; close it to remove the lights.");
+            Log("RedBars pilot client. Keep this window open while you fly; close it to remove the lights.");
             PackageInstaller.EnsureInstalled(Log);
             Log(airports.Count == 0 ? $"No airport data found in {dataDir}." : $"{airports.Count} airports loaded: {string.Join(", ", airports.Keys.Order())}");
             if (core is not null) _ = SyncAirports(core, dataDir, server);
@@ -87,9 +87,9 @@ sealed class PilotApp(AppSettings settings, string[] args) : Application
             using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", writable: true);
             if (key is null) return;
             var exe = Environment.ProcessPath;
-            if (on && exe is not null) { if (key.GetValue("RedBar") as string != $"\"{exe}\"") { key.SetValue("RedBar", $"\"{exe}\""); Log("Autostart with Windows enabled."); } }
-            else if (key.GetValue("RedBar") is not null) { key.DeleteValue("RedBar"); Log("Autostart with Windows disabled."); }
-            if (key.GetValue("IvaoStopbars") is not null) key.DeleteValue("IvaoStopbars");   // entry of the pre-release name
+            if (on && exe is not null) { if (key.GetValue("RedBars") as string != $"\"{exe}\"") { key.SetValue("RedBars", $"\"{exe}\""); Log("Autostart with Windows enabled."); } }
+            else if (key.GetValue("RedBars") is not null) { key.DeleteValue("RedBars"); Log("Autostart with Windows disabled."); }
+            foreach (var old in new[] { "IvaoStopbars", "RedBar" }) if (key.GetValue(old) is not null) key.DeleteValue(old);   // entries of the pre-release names
         }
         catch (Exception e) { Log($"Autostart setting failed: {e.Message}"); }
     }

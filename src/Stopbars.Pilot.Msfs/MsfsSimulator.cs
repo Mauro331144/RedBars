@@ -191,7 +191,7 @@ sealed class MsfsSimulator(Action<string> log, bool verbose = false) : ISimulato
     {
         if (_client is { IsConnected: true } ok) return ok;
         Reset();
-        var c = new SimConnectClient("RedBar");
+        var c = new SimConnectClient("RedBars");
         try
         {
             await c.ConnectAsync(cancellationToken: ct);

@@ -38,7 +38,7 @@ sealed class StopbarsApp(ControllerCore core, string dataDir, Uri serverUri) : A
 
         // ---- app bar with status pills
         var aurora = new Ui.Pill(); var server = new Ui.Pill(); var login = new Ui.Pill();
-        var bar = Ui.AppBar("RedBar", out var subtitle, new StackPanel { Orientation = Orientation.Horizontal, Children = { aurora, server, login } });
+        var bar = Ui.AppBar("RedBars", out var subtitle, new StackPanel { Orientation = Orientation.Horizontal, Children = { aurora, server, login } });
 
         // ---- hint banner
         var hint = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 13, Foreground = Ui.Text };
@@ -160,7 +160,7 @@ sealed class StopbarsApp(ControllerCore core, string dataDir, Uri serverUri) : A
             login.Set(core.LoggedIn ? "Logged in" : "Not logged in", core.LoggedIn, warn: true);
             subtitle.Text = $"Controller · {(core.Callsign is { } c ? c : "no callsign from Aurora")}";
             var state = $"aurora={core.AuroraConnected} server={core.ServerConnected} login={core.LoggedIn} callsign={core.Callsign} airport={core.Airport} busy={core.Busy} error={core.LastError}";
-            if (state != lastLogged) { lastLogged = state; FileLog.Write("RedBar-Controller", state); }   // log file for bug reports
+            if (state != lastLogged) { lastLogged = state; FileLog.Write("RedBars-Controller", state); }   // log file for bug reports
             hintBox.IsVisible = !core.CanSwitch || core.LastError is not null || core.Busy is not null || core.Notice is not null;
             hint.Text = core.Busy is { } busy ? busy : core.CanSwitch && core.LastError is null && core.Notice is { } note ? note : !core.CanSwitch
                 ? (core.AuroraConnected
@@ -192,9 +192,9 @@ sealed class StopbarsApp(ControllerCore core, string dataDir, Uri serverUri) : A
             }
             total.Set(tiles.Count); onStat.Set(tiles.Count - released); relStat.Set(released);
             empty.IsVisible = tiles.Count == 0 && mapView is null;
-            empty.Text = core.Callsign is null ? "Waiting for Aurora. Log in to Aurora as a TWR, GND, APP or CTR position and RedBar picks up your callsign by itself."
-                : !core.ServerConnected ? "Connecting to the RedBar server…"
-                : core.LoggedIn ? $"{core.Airport} has no stopbars in RedBar's data (its AIP lists none, or none are mapped). Nothing to switch here."
+            empty.Text = core.Callsign is null ? "Waiting for Aurora. Log in to Aurora as a TWR, GND, APP or CTR position and RedBars picks up your callsign by itself."
+                : !core.ServerConnected ? "Connecting to the RedBars server…"
+                : core.LoggedIn ? $"{core.Airport} has no stopbars in RedBars' data (its AIP lists none, or none are mapped). Nothing to switch here."
                 : "Waiting for the stopbar list of the airport…";
             mapView?.Redraw();
         }
@@ -210,7 +210,7 @@ sealed class StopbarsApp(ControllerCore core, string dataDir, Uri serverUri) : A
 
         var window = new Window
         {
-            Title = "RedBar – Controller", Width = 1060, Height = 760, MinWidth = 960, MinHeight = 480, Background = Ui.Bg,
+            Title = "RedBars – Controller", Width = 1060, Height = 760, MinWidth = 960, MinHeight = 480, Background = Ui.Bg,
             Content = new DockPanel { Children = { Ui.Top(bar), Ui.Top(hintBox), Ui.Top(toolbar), Ui.Top(legend), body } },
         };
         Refresh();

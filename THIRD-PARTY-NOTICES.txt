@@ -1,6 +1,6 @@
-RedBar - third-party notices
+RedBars - third-party notices
 ============================
-RedBar itself is MIT licensed (see LICENSE). It includes or uses the following components. Their licences require that these notices travel with the programs.
+RedBars itself is MIT licensed (see LICENSE). It includes or uses the following components. Their licences require that these notices travel with the programs.
 
 ------------------------------------------------------------------------------
 Map data: OpenStreetMap
@@ -2789,4 +2789,4 @@ X-Plane SDK (XPLM headers and import libraries, used only to build the X-Plane p
 Trademarks
 ------------------------------------------------------------------------------
 Microsoft Flight Simulator is a trademark of Microsoft. X-Plane is a trademark of Laminar Research. IVAO and Aurora are names of their respective
-owners. RedBar is an independent training aid and is not affiliated with, endorsed by or sponsored by any of them.
+owners. RedBars is an independent training aid and is not affiliated with, endorsed by or sponsored by any of them.
