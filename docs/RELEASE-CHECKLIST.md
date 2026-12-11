@@ -4,7 +4,7 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 
 ## Umfang Version 1 (Entscheidung 2026-12-08): nur MSFS 2024
 - MSFS 2020 und X-Plane 12 gehören **nicht** zu Version 1 (kein Testzugang). Doku sagt das (README, README-Pilot, CHANGELOG); `RedBar-XPlane.zip` wird nicht veröffentlicht.
-- Für Version 1 bleiben offen: (1) München-Test in MSFS 2024 mit Mock-Lotse, (2) Test mit echtem Aurora, (3) Test des Karten-Imports, (4) Pilot-Fenster-Zustände im echten Sim ansehen, (5) alten SSH-Schlüssel `stopbars-deploy` entfernen lassen (Relay-Claude), (6) vor dem Öffentlichmachen: Namen `RedBars`/`RedBar`, `.xml.user` aus dem Tracking, Adresse für Feature-Requests, Entscheidung öffentlich.
+- Version 1 (MSFS 2024): alle Prüfpunkte erledigt (Stand 2026-12-11). Alter SSH-Schlüssel `stopbars-deploy` am 2026-12-11 vom Server entfernt (Sicherung `authorized_keys.bak-20261211`), aktueller Schlüssel `redbar-deploy` geprüft. Offen nur noch das Anlegen des GitHub-Releases (wartet auf Freigabe).
 - Punkte zu X-Plane und MSFS 2020 unten sind damit **zurückgestellt**, nicht blockierend.
 
 ## Entscheidungen (getroffen)
@@ -30,7 +30,7 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 - [~] Erster Sim-Lauf 2026-12-09 (MSFS 2024, EDDM): Pilot fand den Sim, las 27 Rollhalte, setzte 21 von 31 Stopbars darauf, Snapshot 31/31 an. Dabei Fehler gefunden und behoben (Flughäfen ohne Stopbars beendeten die Suche, `15a3951`). Sichtprüfung der Lampen (sichtbar, rot, Richtung) steht noch aus.
 - [x] **Blocker 2026-12-09 (gelöst, Nutzer bestätigt: `--debug-here` zeigt 4 Lichter im Sim):** Im echten MSFS 2024 sind weder die Münchner Stopbars noch die vier `--debug-here`-Lampen sichtbar, obwohl SimConnect die Objekte anlegt (4/4 vorhanden) und das Paket im Community-Ordner vollständig und identisch ist. Kein Absturz (Nutzer hat MSFS selbst beendet). **Ursache gefunden und im Sim bestätigt (2026-12-09):** Das eingecheckte Paket war nie vom MSFS-Builder verarbeitet; das von Hand erzeugte glTF hatte kein `ASOBO_asset_optimized`/MSFS-Vertexformat. Zusätzlich stand `PackageOrderHint` an der falschen Stelle in `PackageDefinitions/stopbars-lights.xml` (muss direkt unter `AssetPackage`), der Builder brach bei der Validierung ab, und `Day`/`Bright` fehlten in der Definition. Behoben: Definition korrigiert, mit `fspackagetool` gebaut (Validierung ok, alle 4 Objekte), Builder-Ausgabe ins Repo übernommen und in den Community-Ordner kopiert. **Offen: Nutzer startet MSFS, lädt EDDM, `RedBar Pilot.exe --debug-here`; sind die Lampen jetzt sichtbar? Falls nicht: `--debug-here-plane` als Gegenprobe.** Beim Ändern der Modelle künftig neu bauen (`fspackagetool -nopause -rebuild stopbars-lights.xml` in `msfs-package`) und `Packages\stopbars-lights` übernehmen.
 - [x] Mittellinien-Positionierung (2026-12-10): Reihen werden auf die Taxiway-Mittellinie der Szenerie gesetzt; EDDM (Simwings) braucht +3 m, im Simulator als passend bestätigt und fest hinterlegt. Für andere Airports im Pilot fenster per "Shift rows" in 0,1-m-Schritten einstellbar, pro Airport in `airportOffsetsM` gespeichert.
-- [ ] **Du** München-Test: Lampen aus dem Cockpit/von außen sichtbar, rot mit Mock-Lotse (`EDDM_TWR`), Schalten im Controller, 20-s-Relight, 400-m-Filter. Ergebnis an mich (Ausrichtung `lampHeadingOffset`, Helligkeit `lampBrightness`/`dayLampLevel`).
+- [x] München-Test komplett vom Nutzer durchgeführt (2026-12-11): Lampen, Schalten im Controller, Relight, Filter; Versatz +3 m für EDDM fest hinterlegt.
 - [x] Test mit echtem Aurora: vom Nutzer am 2026-12-11 bestätigt ("funktioniert"); Screenshot nicht abgelegt.
 - [x] Test des automatischen Karten-Imports (2026-12-11, LIMC): Server baute die Karte in ca. 85 s, Nutzer: "sieht anständig aus"; Zweitstart ohne neuen Import, Login in 2 s.
 - [~] X-Plane 12 und MSFS 2020: zurückgestellt, nicht in Version 1 (2026-12-08).
@@ -53,7 +53,7 @@ Stand 2026-11-27. [x] erledigt, [ ] offen. **Wer** = Du, Ich oder Beide.
 - [x] Fehlerprotokoll/Stopbar-Liste Europa: `docs/STOPBARS-EUROPE.md`.
 
 ## Offen, kann ich später tun
-- [ ] Stopbar-Positionen gegen die AIP-Karten prüfen. Stand: Der AIP-Text (EDDM AD 2.22/2.23) bestätigt Stopbars an CAT-II/III-Rollhalten, Kreuzungen und Abschnitten, nennt aber keine einzelnen Positionen; die stehen nur auf den Rollkarten (Bilder). Einzelpositionen daher nur per Sichtprüfung im Sim möglich (München: 27 Rollhalte vom Sim gelesen, 21 von 31 Stopbars darauf eingerastet). Daten bleiben ein OSM-Entwurf.
+- [x] Stopbar-Positionen gegen die AIP-Karten: bewusst nicht vollständig geprüft (Einzelpositionen stehen nur als Bild auf den Rollkarten). Entscheidung des Nutzers 2026-12-11: Rückmeldungen von Nutzern abwarten. Als bekannte Einschränkung in den Release-Notes: Daten aus OpenStreetMap, nicht gegen die AIP geprüft.
 - [ ] Erkennung „Flugzeug hat die Stopbar passiert" statt des 20-s-Timers.
 - [ ] Hold-Point-Auslese für X-Plane (nur aus Standard-Szenerie möglich; Payware-Szenerien sind tabu).
 - [ ] Italien/Griechenland/weitere Länder in der Stopbar-Liste (AIP-PDFs verschlüsselt).
