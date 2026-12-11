@@ -36,7 +36,7 @@ public static class AirportSync
             using var get = await Http.GetAsync(url, ct);
             if (get.IsSuccessStatusCode) return await Save(dataDir, icao, get, ct);
             if (string.IsNullOrEmpty(callsign) && string.IsNullOrEmpty(testToken)) return $"The server has no data for {icao}.";
-            busy?.Invoke($"Building the map for {icao} from OpenStreetMap, this can take a few minutes (only the first time anyone lotses this airport)…");
+            busy?.Invoke($"Building the map for {icao} from OpenStreetMap, this can take a few minutes (only the first time anyone controls this airport)…");
             using var post = new HttpRequestMessage(HttpMethod.Post, url);
             if (!string.IsNullOrEmpty(callsign)) post.Headers.Add("X-Callsign", callsign);
             if (!string.IsNullOrEmpty(testToken)) post.Headers.Add("X-Controller-Token", testToken);

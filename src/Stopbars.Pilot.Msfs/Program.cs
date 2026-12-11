@@ -64,7 +64,7 @@ sealed class PilotApp(AppSettings settings, string[] args) : Application
         });
     }
 
-    /// <summary>Airports that lotses created on the server after this program was built are downloaded (at start, then every 10 minutes).</summary>
+    /// <summary>Airports that controllers created on the server after this program was built are downloaded (at start, then every 10 minutes).</summary>
     async Task SyncAirports(PilotCore core, string dataDir, Uri server)
     {
         while (!_cts.IsCancellationRequested)
